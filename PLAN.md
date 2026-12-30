@@ -1,10 +1,10 @@
 # Plan: Rocky Mountain Revels website in Astro
 
-Status: proposed, not started (2026-12-29).
+Status: in progress. Step 1 (scaffold) done 2026-12-29.
 
 ## Context
 
-The repo holds only a README and CLAUDE.md. The [design canvas](https://claude.ai/code/artifact/1db8a5a7-1336-4757-b6a3-6ae55c612036) (two home pages, header, footer, pattern band, dancers illustration, three styleguide boards) is to become a static Astro site, replacing the current WordPress site and eventually served from S3 + CloudFront. The stack follows the Universal Palaeography site (`adamgibbons/universal-paleography`), called "the reference" below.
+The repo started with only a README and CLAUDE.md. The [design canvas](https://claude.ai/code/artifact/1db8a5a7-1336-4757-b6a3-6ae55c612036) (two home pages, header, footer, pattern band, dancers illustration, three styleguide boards) is to become a static Astro site, replacing the current WordPress site and eventually served from S3 + CloudFront. The stack follows the Universal Palaeography site (`adamgibbons/universal-paleography`), called "the reference" below.
 
 Decisions made:
 - **Scope:** home, Shows, Join in, Our story, 404.
@@ -14,11 +14,26 @@ Decisions made:
 
 ## Stack
 
-- Astro 7, strict TypeScript, npm, `.nvmrc` 22.23.5 (as in the reference; installed). Site at the repo root.
-- Plain CSS: tokens and shared classes in global CSS, scoped `<style>` in components. No Tailwind, no UI framework.
+- Astro 7, strict TypeScript, npm, `.nvmrc` 24.14.0 (the reference uses 22.23.5). Site at the repo root.
+- **SCSS** through `sass-embedded` (dev dependency; Astro compiles it with no plugin or config). This is a deliberate difference from the reference, which uses plain CSS. No Tailwind, no UI framework.
+  - Components keep scoped styles, written as `<style lang="scss">`, with `@use '../styles/abstracts' as *;` where they need shared values.
+  - Shared values live once in `src/styles/abstracts/`, which outputs no CSS: colors, ink border, page width and breakpoints as variables; `display-type`, `wrap`, `focus-ring` and `below($breakpoint)` as mixins.
+  - `global.scss` also emits the colors as CSS custom properties, so inline SVG (dancers, pattern bands, ornaments) uses the same palette.
+  - Modules use `@use`/`@forward`, never the deprecated `@import`. Nesting stays shallow: states, modifiers and media queries.
 - Fonts self-hosted through `@fontsource/amarante` and `@fontsource/alegreya-sans` (400, 400 italic, 700, 800), replacing the design's Google Fonts link.
 - `site: 'https://rockymountainrevels.org'`, default directory-style output (`/shows/index.html`), internal links with trailing slashes. This matches the reference's CloudFront index-rewrite function.
 - Photos in `src/assets/`, through Astro's `<Picture>`/`<Image>` for responsive WebP.
+
+## Commands
+
+| Command | Does |
+| --- | --- |
+| `npm run dev` | Local dev server with live reload, at `http://localhost:4321`. Both home pages can be viewed at `/preview/show/` and `/preview/after/`, whatever the `season` setting. |
+| `npm run build` | Static build to `dist/` |
+| `npm run preview` | Serves the built `dist/` locally |
+| `npm run check` | Type-checks with `astro check` (needs `@astrojs/check` and `typescript` as dev dependencies) |
+
+Run `nvm use` first, since Astro 7 refuses older Node versions.
 
 ## Files
 
@@ -27,7 +42,8 @@ package.json  astro.config.mjs  tsconfig.json  .nvmrc  .gitignore
 public/favicon.svg                 jester's cap
 src/assets/logo/                   open green, reversed white
 src/assets/photos/                 7 show photos, descriptive names
-src/styles/global.css              tokens, base, .wrap, .display, focus ring
+src/styles/abstracts/              _tokens.scss, _mixins.scss, _index.scss (forwards both)
+src/styles/global.scss             color custom properties, base elements, links, focus ring
 src/data/site.ts                   season setting, per-season header button, nav, contact, external links
 src/data/shows.ts                  2026 show and its performances; 2025 show and video
 src/layouts/Base.astro             head, header, main, footer
@@ -65,15 +81,56 @@ The home pages' `#` links go to `/join-in/`. Donate goes straight to PayPal, as 
 
 ## Steps
 
-1. Scaffold and install.
-2. Save the design's images (photos already save to disk through the asset tool), check them against the listed SHA-256 values, and rename.
-3. Tokens, layout, header, footer, shared components.
-4. Both home pages, then Shows, Join in, Our story, 404.
-5. Verify, fix, write docs. No commit unless asked.
+No commits unless asked.
 
-## Verification
+### 1. Scaffold
 
-- `npm run build` and `npx astro check` pass; `dist/` has only the five intended pages, with no `/preview/`.
-- In Chrome, compare both home pages with the design at 1440px, then check every page at 860, 768, 390 and 320px: no horizontal overflow, header switches correctly, menu opens, closes and works by keyboard.
-- Build with `season` set to each value; confirm the header button and performance list change, then leave it at `after`.
-- Check every internal link and anchor in `dist/` resolves, external links match the design, and no request goes to Google Fonts.
+- [x] Astro 7 project with strict TypeScript, on Node 24.14.0
+- [x] Install SCSS (`sass-embedded`), the two fonts and the type-checker
+- [x] `npm run dev`, `build`, `preview` and `check` scripts
+- [x] Placeholder home page, confirming SCSS compiles
+
+### 2. Images
+
+- [ ] Save the 7 photos to `src/assets/photos/` with descriptive names
+- [ ] Save the open green and reversed white logos to `src/assets/logo/`
+- [ ] Save the jester's cap as `public/favicon.svg`
+- [ ] Check each file against the design's listed SHA-256
+
+### 3. Foundations and shared components
+
+- [ ] SCSS abstracts (tokens, mixins) and `global.scss`, with the fonts loaded
+- [ ] Data files: `site.ts` (including `season`) and `shows.ts`
+- [ ] `Base.astro` layout
+- [ ] `SiteHeader`, including the phone menu
+- [ ] `PatternBand` and `SiteFooter`
+- [ ] `Dancers` and `Ornament`
+- [ ] `Button`, `PerformanceList`, `FramedCard`, `JoinBand`, `PageTitle`
+
+### 4. Pages
+
+- [ ] Home, after the show
+- [ ] Home, show season
+- [ ] `index.astro` picks the home page by `season`, plus the dev-only `/preview/` pages
+- [ ] Shows
+- [ ] Join in
+- [ ] Our story
+- [ ] 404
+
+### 5. Verify
+
+- [ ] `npm run dev` reloads on an SCSS edit and serves both `/preview/` home pages
+- [ ] `npm run build` and `npm run check` pass on the finished site, with no Sass deprecation warnings
+- [ ] `dist/` has only the five intended pages, with no `/preview/`
+- [ ] Both home pages match the design at 1440px in Chrome
+- [ ] Every page at 860, 768, 390 and 320px: no horizontal overflow, and the header switches correctly
+- [ ] The menu opens, closes and works by keyboard
+- [ ] Build with `season` set to each value: the header button and performance list change. Leave it at `after`.
+- [ ] Every internal link and anchor in `dist/` resolves, and external links match the design
+- [ ] No request goes to Google Fonts
+
+### 6. Docs
+
+- [ ] README: commands, changing the season and performances, and "Before moving the domain"
+- [ ] CLAUDE.md: replace the placeholder Status section
+- [ ] List the facts still missing from the inner pages
