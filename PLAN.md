@@ -1,6 +1,6 @@
 # Plan: Rocky Mountain Revels website in Astro
 
-Status: in progress. Steps 1 and 2 (scaffold, images) done 2026-12-29.
+Status: in progress. Steps 1 to 3 (scaffold, images, shared components) done 2026-12-29.
 
 ## Context
 
@@ -10,6 +10,7 @@ Decisions made:
 - **Scope:** home, Shows, Join in, Our story, 404.
 - **Home page:** both versions built, chosen by one `season` setting, starting at "after the show".
 - **AWS:** no deploy tooling this round, but the output must suit it.
+- **Photos:** kept out of git and uploaded to S3 separately from the site.
 - **Old URLs:** decided at cutover; documented in the README only.
 
 ## Stack
@@ -22,7 +23,11 @@ Decisions made:
   - Modules use `@use`/`@forward`, never the deprecated `@import`. Nesting stays shallow: states, modifiers and media queries.
 - Fonts self-hosted through `@fontsource/amarante` and `@fontsource/alegreya-sans` (400, 400 italic, 700, 800), replacing the design's Google Fonts link.
 - `site: 'https://rockymountainrevels.org'`, default directory-style output (`/shows/index.html`), internal links with trailing slashes. This matches the reference's CloudFront index-rewrite function.
-- Photos in `src/assets/`, through Astro's `<Picture>`/`<Image>` for responsive WebP.
+- **Photos are not in git.** They live in a gitignored `images/` folder that mirrors S3, as in the reference, so a photo has the same path locally, in the bucket and on the site: `images/photos/2026/young-players-768.webp`.
+  - `images/originals/` holds the originals, `images/photos/` the WebP sizes that `npm run images` makes from them. Only `images/photos/` is ever published.
+  - `src/data/photos.ts` (in git) lists each photo's name, dimensions and alt text, and `Photo.astro` builds the responsive `<img>` from it. The site builds without the files, so `npm run images:check` must pass before a deploy.
+  - To replace a photo, give the new one a new name.
+  - Logos and the favicon stay in git.
 
 ## Commands
 
@@ -30,7 +35,9 @@ Decisions made:
 | --- | --- |
 | `npm run dev` | Local dev server with live reload, at `http://localhost:4321`. Both home pages can be viewed at `/preview/show/` and `/preview/after/`, whatever the `season` setting. |
 | `npm run build` | Static build to `dist/` |
-| `npm run preview` | Serves the built `dist/` locally |
+| `npm run preview` | Serves the built `dist/` locally. Photos don't show, since they aren't part of the build. |
+| `npm run images` | Makes any missing or out-of-date photo sizes. For a new original, prints the entry to add to `photos.ts`. |
+| `npm run images:check` | Fails if a photo the site uses is missing |
 | `npm run check` | Type-checks with `astro check` (needs `@astrojs/check` and `typescript` as dev dependencies) |
 
 Run `nvm use` first, since Astro 7 refuses older Node versions.
@@ -41,13 +48,17 @@ Run `nvm use` first, since Astro 7 refuses older Node versions.
 package.json  astro.config.mjs  tsconfig.json  .nvmrc  .gitignore
 public/favicon.svg                 jester's cap
 src/assets/logo/                   open green, reversed white
-src/assets/photos/                 7 show photos, descriptive names
+images/                            photos, gitignored: originals/<year>/ and photos/<year>/
+scripts/images.mjs                 makes the photo sizes, and checks they are all there
+src/lib/photo-widths.ts            the widths and file names, shared by the script and Photo.astro
+src/data/photos.ts                 every photo's dimensions and alt text
 src/styles/abstracts/              _tokens.scss, _mixins.scss, _index.scss (forwards both)
 src/styles/global.scss             color custom properties, base elements, links, focus ring
 src/data/site.ts                   season setting, per-season header button, nav, contact, external links
 src/data/shows.ts                  2026 show and its performances; 2025 show and video
+src/data/patterns.ts               the nine border patterns' artwork
 src/layouts/Base.astro             head, header, main, footer
-src/components/  SiteHeader  SiteFooter  Button  PatternBand  Dancers  Ornament
+src/components/  SiteHeader  SiteFooter  Button  Photo  PatternBand  Dancers  Ornament
                  PerformanceList  FramedCard  JoinBand  PageTitle
 src/components/home/  HomeShowSeason.astro  HomeAfterShow.astro
 src/pages/  index  shows  join-in  our-story  404
@@ -92,20 +103,21 @@ No commits unless asked.
 
 ### 2. Images
 
-- [x] Save the 7 photos to `src/assets/photos/` with descriptive names
+- [x] Save the 7 photos to `images/originals/2026/` with descriptive names
 - [x] Save the open green and reversed white logos to `src/assets/logo/`
 - [x] Save the jester's cap as `public/favicon.svg`
 - [x] Check each file against the design's listed SHA-256
+- [x] Keep photos out of git: `images/`, `npm run images`, `images:check`, `photos.ts` and `Photo.astro`
 
 ### 3. Foundations and shared components
 
-- [ ] SCSS abstracts (tokens, mixins) and `global.scss`, with the fonts loaded
-- [ ] Data files: `site.ts` (including `season`) and `shows.ts`
-- [ ] `Base.astro` layout
-- [ ] `SiteHeader`, including the phone menu
-- [ ] `PatternBand` and `SiteFooter`
-- [ ] `Dancers` and `Ornament`
-- [ ] `Button`, `PerformanceList`, `FramedCard`, `JoinBand`, `PageTitle`
+- [x] SCSS abstracts (tokens, mixins) and `global.scss`, with the fonts loaded
+- [x] Data files: `site.ts` (including `season`) and `shows.ts`
+- [x] `Base.astro` layout
+- [x] `SiteHeader`, including the phone menu
+- [x] `PatternBand` and `SiteFooter`
+- [x] `Dancers` and `Ornament`
+- [x] `Button`, `PerformanceList`, `FramedCard`, `JoinBand`, `PageTitle`
 
 ### 4. Pages
 
@@ -134,3 +146,12 @@ No commits unless asked.
 - [ ] README: commands, changing the season and performances, and "Before moving the domain"
 - [ ] CLAUDE.md: replace the placeholder Status section
 - [ ] List the facts still missing from the inner pages
+
+## Later: photos on S3
+
+To write along with the site's deploy script, when AWS is set up:
+
+- [ ] `npm run deploy:images`: runs `images:check`, then uploads `images/photos/` to `images/photos/` under the site's prefix, cached for a day. It never deletes.
+- [ ] The site deploy excludes `images/*`, so its `--delete` can't remove photos, and runs `images:check` first
+- [ ] Back up `images/originals/` to a part of the bucket CloudFront doesn't serve, since git no longer does
+- [ ] A command to download the originals on a new machine

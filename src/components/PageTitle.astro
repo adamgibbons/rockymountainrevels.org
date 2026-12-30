@@ -1,0 +1,75 @@
+---
+/** The colored opening of an inner page, with plain links to its parts or sibling pages. */
+interface Props {
+  title: string;
+  intro: string;
+  ground?: 'green' | 'lapis' | 'madder' | 'gold';
+  links?: { label: string; href: string }[];
+}
+const { title, intro, ground = 'green', links = [] } = Astro.props;
+---
+
+<header class={ground}>
+  <div class="inner">
+    <h1>{title}</h1>
+    <p>{intro}</p>
+    {links.length > 0 && (
+      <nav aria-label={title}>
+        {links.map(({ label, href }) => <a href={href}>{label}</a>)}
+      </nav>
+    )}
+  </div>
+</header>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  .green {
+    @include ground($green, $white, $gold);
+  }
+
+  .lapis {
+    @include ground($lapis, $white, $gold);
+  }
+
+  .madder {
+    @include ground($madder, $white, $white);
+  }
+
+  .gold {
+    @include ground($gold);
+  }
+
+  .inner {
+    @include wrap;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 24px 72px;
+    padding-block: 80px 72px;
+  }
+
+  h1 {
+    @include display-type(clamp(#{rem(60)}, 8.4vw, #{rem(116)}), 0.92);
+    flex: 2 1 min(480px, 100%);
+    text-wrap: balance;
+  }
+
+  p {
+    flex: 1 1 300px;
+    font-size: rem(26);
+    line-height: 1.35;
+  }
+
+  nav {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 0 22px;
+  }
+
+  a {
+    color: inherit;
+    line-height: 44px;
+  }
+</style>

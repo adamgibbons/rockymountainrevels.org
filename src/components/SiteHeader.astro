@@ -1,0 +1,194 @@
+---
+/**
+ * Four links, no dropdowns, and one gold button that changes with the season. The logo's V drops
+ * through the bottom edge. The header scrolls away with the page: it never covers it.
+ */
+import logo from '../assets/logo/logo-green.svg';
+import { headerButton, nav, season as currentSeason, type Season } from '../data/site';
+import Button from './Button.astro';
+
+interface Props {
+  season?: Season;
+  /** Replaces the season's link, e.g. to jump to the performances on the same page. */
+  buttonHref?: string;
+}
+const { season = currentSeason, buttonHref } = Astro.props;
+const { label, short, href } = headerButton[season];
+const button = buttonHref ?? href;
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (link: string) => (path === link ? 'page' : path.startsWith(link) ? 'true' : undefined);
+---
+
+<header class="site-header">
+  {/* Collapse the phone menu before it is drawn. Without JS the links stay open. */}
+  <script is:inline>
+    document.currentScript.parentElement.dataset.menu = 'closed';
+  </script>
+  <div class="bar">
+    <a class="logo" href="/"><img src={logo.src} alt="Rocky Mountain Revels, home" width="140" height="112" /></a>
+    <div class="phone-actions">
+      <Button small href={button}>{short}</Button>
+      <Button small variant="framed" class="toggle" aria-expanded="false" aria-controls="main-menu">Menu</Button>
+    </div>
+    <nav id="main-menu" aria-label="Main">
+      {nav.map((item) => (
+        <a class="item" href={item.href} aria-current={current(item.href)}>
+          <span class="label">
+            {item.label}
+            {current(item.href) && (
+              <svg aria-hidden="true" width="14" height="18" viewBox="0 0 14 18">
+                <path d="M7 0 L14 9 L7 18 L0 9Z" fill="var(--madder)" />
+              </svg>
+            )}
+          </span>
+          <span class="about">{item.about}</span>
+        </a>
+      ))}
+      <Button class="wide-button" href={button}>{label}</Button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const toggle = header?.querySelector<HTMLButtonElement>('.toggle');
+  if (header && toggle) {
+    const setOpen = (open: boolean) => {
+      header.dataset.menu = open ? 'open' : 'closed';
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Close' : 'Menu';
+    };
+    toggle.addEventListener('click', () => setOpen(header.dataset.menu !== 'open'));
+    header.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.dataset.menu === 'open') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  .site-header {
+    position: relative;
+    z-index: 2;
+    padding-bottom: 8px;
+    background: $white;
+  }
+
+  .bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .logo img {
+    display: block;
+  }
+
+  .item {
+    display: block;
+    color: $ink;
+    text-decoration: none;
+
+    &:hover .label {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 6px;
+    }
+  }
+
+  @include from($bp-header) {
+    .bar {
+      @include wrap;
+      height: 124px;
+    }
+
+    .logo {
+      padding-top: 14px;
+    }
+
+    .phone-actions,
+    .about {
+      display: none;
+    }
+
+    nav {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(18px, 2.5vw, 36px);
+      padding-top: 46px;
+    }
+
+    .label {
+      font-weight: 700;
+      font-size: rem(21);
+      line-height: 44px;
+
+      svg {
+        display: block;
+        margin: -4px auto 0;
+      }
+    }
+
+    .wide-button {
+      margin-top: -4px;
+    }
+  }
+
+  @include below($bp-header) {
+    .bar {
+      flex-wrap: wrap;
+      padding: 0 16px;
+    }
+
+    .logo {
+      padding-top: 6px;
+
+      img {
+        width: 100px;
+        height: 80px;
+      }
+    }
+
+    .phone-actions {
+      display: flex;
+      gap: 10px;
+      padding-top: 18px;
+    }
+
+    .site-header:not([data-menu]) .toggle,
+    .site-header[data-menu='closed'] nav,
+    .wide-button {
+      display: none;
+    }
+
+    nav {
+      flex: 0 0 100%;
+      padding: 8px 0 28px;
+    }
+
+    .item {
+      padding: 14px 0;
+      border-bottom: $ink-line;
+    }
+
+    .label {
+      @include display-type(rem(36), 1.05);
+      display: block;
+
+      svg {
+        margin-left: 6px;
+      }
+    }
+
+    .about {
+      display: block;
+      padding-top: 4px;
+      font-size: rem(18);
+    }
+  }
+</style>

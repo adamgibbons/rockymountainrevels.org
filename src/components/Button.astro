@@ -1,0 +1,63 @@
+---
+/**
+ * Gold for the one thing we most want done, framed for the runner-up. One gold button to a view.
+ * Renders a link when given an href, otherwise a <button>.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = {
+  variant?: 'gold' | 'framed';
+  /** The smaller size used in the phone header. */
+  small?: boolean;
+} & (({ href: string } & HTMLAttributes<'a'>) | ({ href?: undefined } & HTMLAttributes<'button'>));
+
+const { variant = 'gold', small = false, class: className, ...rest } = Astro.props;
+const classes = ['button', variant, { small }, className];
+---
+
+{rest.href === undefined ? (
+  <button type="button" {...rest} class:list={classes}><slot /></button>
+) : (
+  <a {...rest} class:list={classes}><slot /></a>
+)}
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  .button {
+    display: inline-block;
+    box-sizing: border-box;
+    min-height: 52px;
+    padding: 9px 26px;
+    border: $ink-line;
+    border-radius: 0;
+    color: $ink;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: rem(21);
+    line-height: rem(28);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover,
+    &:active {
+      background: var(--button-hover-ground, #{$green});
+      color: var(--button-hover-color, #{$white});
+    }
+  }
+
+  .gold {
+    background: $gold;
+  }
+
+  .framed {
+    background: $white;
+  }
+
+  .small {
+    min-height: 48px;
+    padding: 7px 14px;
+    font-size: rem(18);
+  }
+</style>

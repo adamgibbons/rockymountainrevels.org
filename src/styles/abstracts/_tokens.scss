@@ -1,0 +1,33 @@
+// Shared values from the design's styleguide. This file outputs no CSS.
+
+// Color. Always flat and full strength: no tints, no gradients.
+$green: #0e522d; // the logo, links, large fields
+$gold: #f5c52b; // the main button, celebration. A field, never lettering on white
+$madder: #c0272d; // show art, sold out, errors
+$lapis: #1c3d70; // show art, night skies, the focus ring on light grounds
+$ink: #231f20; // text and every frame
+$leaf: #eaf1e8; // quiet panels between white ones
+$white: #ffffff;
+
+// global.scss emits these as custom properties (--green, …) for inline SVG.
+$colors: (
+  'green': $green,
+  'gold': $gold,
+  'madder': $madder,
+  'lapis': $lapis,
+  'ink': $ink,
+  'leaf': $leaf,
+  'white': $white,
+);
+
+$font-display: 'Amarante', serif;
+$font-text: 'Alegreya Sans', sans-serif;
+
+// The frame: square corners, 3px ink lines.
+$ink-line: 3px solid $ink;
+
+$page-width: 1280px;
+$gutter: clamp(20px, 5vw, 64px);
+
+// Below this the header shows the phone menu.
+$bp-header: 860px;

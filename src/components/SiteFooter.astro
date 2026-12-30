@@ -1,0 +1,96 @@
+---
+/**
+ * For people who scrolled looking for something: every main link again, how to reach a person, and
+ * the mailing list.
+ */
+import logo from '../assets/logo/logo-white.svg';
+import { links, nav, site } from '../data/site';
+import Button from './Button.astro';
+import PatternBand from './PatternBand.astro';
+---
+
+<footer>
+  <PatternBand pattern="motley" height={56} id="footer-band" />
+  <div class="inner">
+    <img class="logo" src={logo.src} alt="Rocky Mountain Revels" width="210" height="168" loading="lazy" />
+    <div class="news">
+      <h2>Hear about the next show first</h2>
+      <p>Audition dates, ticket sales and news, by email.</p>
+      <Button href={links.mailingList}>Join the mailing list</Button>
+    </div>
+    <nav aria-label="Footer">
+      {nav.map(({ label, href }) => <a href={href}>{label}</a>)}
+    </nav>
+    <div class="contact">
+      <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+      <p>{site.address[0]}<br />{site.address[1]}</p>
+      <p>A 501(c)(3) nonprofit, and part of the <a href={links.nationalRevels}>national Revels family</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  footer {
+    @include ground($green, $white, $gold);
+    // The usual green hover would vanish into the ground.
+    --button-hover-ground: #{$white};
+    --button-hover-color: #{$ink};
+  }
+
+  .inner {
+    @include wrap;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 64px;
+    padding-block: 64px;
+  }
+
+  .logo {
+    flex: 0 0 210px;
+  }
+
+  .news {
+    display: flex;
+    flex: 2 1 min(320px, 100%);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  h2 {
+    @include display-type(rem(38), 1.1);
+  }
+
+  nav {
+    display: flex;
+    flex: 0 1 130px;
+    flex-direction: column;
+
+    a {
+      font-size: rem(21);
+      line-height: 44px;
+    }
+  }
+
+  .contact {
+    display: flex;
+    flex: 1 1 260px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .email {
+    line-height: 44px;
+  }
+
+  nav a,
+  .contact a {
+    color: $white;
+
+    &:hover {
+      color: $gold;
+    }
+  }
+</style>

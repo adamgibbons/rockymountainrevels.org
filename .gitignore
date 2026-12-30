@@ -16,3 +16,6 @@ npm-debug.log*
 
 # macOS-specific files
 .DS_Store
+
+# photos: kept locally and in S3, never in git (see scripts/images.mjs)
+/images/

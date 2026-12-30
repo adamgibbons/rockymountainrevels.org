@@ -1,0 +1,59 @@
+@use 'sass:math';
+@use 'tokens' as *;
+
+// The design gives type sizes in px. rem() keeps them in step with the reader's own font size.
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+// Amarante, for headings. Never smaller than 28px.
+@mixin display-type($size, $line-height) {
+  font-family: $font-display;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  font-size: $size;
+  line-height: $line-height;
+}
+
+@mixin section-heading {
+  @include display-type(clamp(#{rem(40)}, 5vw, #{rem(64)}), 1);
+  text-wrap: balance;
+}
+
+// The page column.
+@mixin wrap {
+  box-sizing: border-box;
+  max-width: $page-width;
+  margin-inline: auto;
+  padding-inline: $gutter;
+}
+
+// A colored field, with a focus ring that shows up on it.
+@mixin ground($background, $color: $ink, $focus: $lapis) {
+  background: $background;
+  color: $color;
+  --focus: #{$focus};
+}
+
+// A heading that sits across the top line of a 3px frame, on the frame's own ground. It shrinks on
+// the narrowest phones, where a long word such as "Performances" would leave the frame.
+@mixin on-the-line($size, $line) {
+  @include display-type(min(#{rem($size)}, 12vw), rem($line));
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: rem(math.div($line, -2)) 0 0 -14px;
+  padding: 0 14px;
+}
+
+@mixin below($breakpoint) {
+  @media (width < #{$breakpoint}) {
+    @content;
+  }
+}
+
+@mixin from($breakpoint) {
+  @media (width >= #{$breakpoint}) {
+    @content;
+  }
+}

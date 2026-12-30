@@ -1,0 +1,88 @@
+---
+/** The gold invitation that closes a page. A photo, if given, breaks out over the section above. */
+import type { PhotoName } from '../data/photos';
+import Button from './Button.astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  photo?: PhotoName;
+}
+const { photo } = Astro.props;
+---
+
+<section class:list={{ 'with-photo': photo }}>
+  {photo && (
+    <div class="photo">
+      <Photo name={photo} sizes="(width < 1280px) 90vw, 1152px" />
+    </div>
+  )}
+  <div class="invitation">
+    <div class="words">
+      <h2>Join hands with us</h2>
+      <p>Professional artists and neighbors share our stage. Sing, dance, sew, build, or hand out programs.</p>
+    </div>
+    <Button variant="framed" href="/join-in/">See how to join in</Button>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  $break: clamp(40px, 8vw, 120px);
+
+  section {
+    @include ground($gold);
+  }
+
+  .with-photo {
+    margin-top: $break;
+  }
+
+  .photo {
+    @include wrap;
+    position: relative;
+    top: calc(-1 * #{$break});
+    margin-bottom: calc(-1 * #{$break});
+
+    img {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1.9;
+      border: $ink-line;
+      object-fit: cover;
+      object-position: 50% 0;
+    }
+  }
+
+  .invitation {
+    @include wrap;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px 72px;
+    padding-block: 88px;
+
+    .with-photo & {
+      padding-top: 56px;
+    }
+  }
+
+  .words {
+    flex: 3 1 min(480px, 100%);
+  }
+
+  h2 {
+    @include display-type(clamp(#{rem(46)}, 6vw, #{rem(84)}), 0.96);
+    margin-bottom: 16px;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 48ch;
+    font-size: rem(24);
+    line-height: 1.4;
+  }
+</style>

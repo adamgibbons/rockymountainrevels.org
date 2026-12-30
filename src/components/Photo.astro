@@ -1,0 +1,30 @@
+---
+/** A photo from src/data/photos.ts, served from /images/photos/ in the sizes scripts/images.mjs makes. */
+import type { HTMLAttributes } from 'astro/types';
+import { photos, type PhotoName } from '../data/photos';
+import { photoFile, photoWidths } from '../lib/photo-widths';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'width' | 'height' | 'alt'> {
+  name: PhotoName;
+  /** How wide the photo is shown, as an <img sizes> value. */
+  sizes: string;
+  /** At the top of the page: load it at once. */
+  priority?: boolean;
+}
+const { name, priority = false, ...rest } = Astro.props;
+const { width, height, alt } = photos[name];
+const widths = photoWidths(width);
+const url = (w: number) => `/images/photos/${photoFile(name, w)}`;
+---
+
+<img
+  src={url(widths.at(-1)!)}
+  srcset={widths.map((w) => `${url(w)} ${w}w`).join(', ')}
+  width={width}
+  height={height}
+  alt={alt}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : undefined}
+  decoding="async"
+  {...rest}
+/>

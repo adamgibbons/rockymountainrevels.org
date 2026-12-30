@@ -1,0 +1,108 @@
+---
+/**
+ * Every date with its status, always written out, never shown by color alone. A sold-out date stays
+ * listed so nobody wonders whether they misremembered it.
+ */
+import type { Performance } from '../data/shows';
+import Button from './Button.astro';
+
+interface Props {
+  performances: Performance[];
+  /** The run is over: list the dates without ticket links. */
+  past?: boolean;
+}
+const { performances, past = false } = Astro.props;
+
+const format = (date: Date, options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', ...options }).format(date);
+
+const rows = performances.map((performance) => {
+  const date = new Date(performance.start);
+  return {
+    ...performance,
+    day: format(date, { weekday: 'short', month: 'short', day: 'numeric' }),
+    // "7 pm", or "7:30 pm"
+    time: format(date, { hour: 'numeric', minute: '2-digit' }).replace(':00', '').replace(/\s/g, ' ').toLowerCase(),
+  };
+});
+---
+
+<div class="frame">
+  <h2>Performances</h2>
+  <ul role="list">
+    {rows.map(({ start, day, time, place, tickets, availability }) => (
+      <li>
+        <time class="day" datetime={start}>{day}</time>
+        <div class="where"><strong>{time}</strong><br />{place}</div>
+        {!past && availability === 'few' && <strong>Few left</strong>}
+        <div class="action">
+          {past && <span>Past show</span>}
+          {!past && availability === 'soldOut' && <strong class="sold-out">Sold out</strong>}
+          {!past && availability !== 'soldOut' && (
+            <Button class="buy" href={tickets}>Buy tickets<span class="visually-hidden"> for {day}, {time}</span></Button>
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  .frame {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 0 clamp(16px, 3vw, 32px) 10px;
+    border: $ink-line;
+  }
+
+  h2 {
+    @include on-the-line(48, 60);
+    background: $white;
+  }
+
+  ul {
+    margin: 0;
+    padding: 6px 0 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 20px;
+    padding: 18px 0;
+
+    & + & {
+      border-top: $ink-line;
+    }
+  }
+
+  .day {
+    @include display-type(rem(31), 1.1);
+    flex: 0 0 170px;
+    white-space: nowrap;
+  }
+
+  .where {
+    flex: 1 1 200px;
+  }
+
+  .action {
+    display: flex;
+    flex: 0 0 160px;
+    align-items: center;
+    min-height: 52px;
+  }
+
+  .buy {
+    width: 160px;
+    padding-inline: 0;
+  }
+
+  .sold-out {
+    color: $madder;
+  }
+</style>

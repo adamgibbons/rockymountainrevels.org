@@ -1,0 +1,130 @@
+---
+/**
+ * The dancers in front of the Flatirons. The drawing is Scottish (piper, kilts, plaid), made for the
+ * 2026 show: a new show needs new artwork.
+ */
+interface Props {
+  season?: 'winter' | 'spring';
+}
+const { season = 'winter' } = Astro.props;
+
+const palettes = {
+  winter: { sky: 'var(--lapis)', ridge: '#17335F', slab: '#3A639F', shade: '#294D85', ground: 'var(--white)', jacket: '#13213B' },
+  spring: { sky: 'var(--gold)', ridge: '#E3AC12', slab: '#C4552B', shade: '#9E3D1C', ground: '#1F5A47', jacket: 'var(--lapis)' },
+};
+const c = palettes[season];
+const id = `dancers-${season}`;
+---
+
+{/* The last 2px are ground, or a hairline of sky shows there when the height isn't a whole pixel. */}
+<div class="dancers" style={`background: linear-gradient(${c.sky} calc(100% - 2px), ${c.ground} 0)`}>
+  <svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A piper leads a line of dancers of all ages, hand in hand, in front of the Flatirons">
+  <defs>
+  <pattern id={`${id}-plaid`} width="24" height="24" patternUnits="userSpaceOnUse">
+  <rect width="24" height="24" fill="var(--madder)" />
+  <rect width="9" height="24" fill="#14493A" opacity=".8" />
+  <rect width="24" height="9" fill="#14493A" opacity=".8" />
+  <rect x="16" width="1.8" height="24" fill="var(--gold)" />
+  <rect y="16" width="24" height="1.8" fill="var(--gold)" />
+  </pattern>
+  <g id={`${id}-arms`}><path d="M-16 -145 Q-38 -106 -62 -128 M16 -145 Q38 -106 62 -128" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" /></g>
+  <g id={`${id}-kilted`}>
+  <path d="M-10 -52 L-13 -34 M10 -52 L27 -36" stroke="#C98F68" stroke-width="10" stroke-linecap="round" />
+  <path d="M-13 -31 L-15 -9 M27 -34 L13 -15" stroke="#F3F6FA" stroke-width="11" stroke-linecap="round" />
+  <path d="M-14 -4 L-25 -3 M12 -11 L5 -3" stroke="#13213B" stroke-width="8" stroke-linecap="round" />
+  <use href={`#${id}-arms`} />
+  <path d="M-21 -151 Q0 -160 21 -151 L16 -90 L-16 -90Z" fill="currentColor" />
+  <path d="M-17 -97 L17 -97 L32 -46 Q0 -37 -32 -46Z" fill={`url(#${id}-plaid)`} />
+  <path d="M-6 -78 H6 L4 -62 Q0 -56 -4 -62Z" fill="#F3F6FA" />
+  </g>
+  <g id={`${id}-gowned`}>
+  <path d="M-16 -4 L-26 -2 M16 -4 L26 -2" stroke="#13213B" stroke-width="8" stroke-linecap="round" />
+  <use href={`#${id}-arms`} />
+  <path d="M-19 -151 Q0 -159 19 -151 L13 -96 C22 -60 42 -26 50 -10 Q0 2 -50 -10 C-42 -26 -22 -60 -13 -96Z" fill="currentColor" />
+  <path d="M-43 -22 Q0 -8 43 -22 L50 -10 Q0 2 -50 -10Z" fill={`url(#${id}-plaid)`} />
+  <path d="M-19 -151 L-7 -155 L15 -95 L3 -95Z" fill={`url(#${id}-plaid)`} />
+  </g>
+  <g id={`${id}-child`}>
+  <path d="M-8 -34 L-10 -9 M8 -34 L12 -9" stroke="#F3F6FA" stroke-width="9" stroke-linecap="round" />
+  <path d="M-10 -4 L-18 -3 M12 -4 L20 -3" stroke="#13213B" stroke-width="7" stroke-linecap="round" />
+  <path d="M-11 -97 Q-34 -92 -62 -128 M11 -97 Q34 -92 62 -128" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" />
+  <path d="M-15 -102 Q0 -109 15 -102 L12 -62 L-12 -62Z" fill="currentColor" />
+  <path d="M-13 -67 L13 -67 L27 -31 Q0 -24 -27 -31Z" fill={`url(#${id}-plaid)`} />
+  </g>
+  </defs>
+  <path d="M0 330 L150 262 L300 300 L470 200 L640 250 L800 180 L980 262 L1130 210 L1290 290 L1440 240 V460 H0Z" fill={c.ridge} />
+  <g fill={c.slab}>
+  <path d="M250 390 L368 128 L402 146 L470 390Z" />
+  <path d="M452 390 L578 78 L622 104 L700 390Z" />
+  <path d="M682 390 L800 48 L850 82 L930 390Z" />
+  <path d="M912 390 L1012 104 L1052 130 L1130 390Z" />
+  <path d="M1112 390 L1196 168 L1228 186 L1290 390Z" />
+  </g>
+  <g fill={c.shade}>
+  <path d="M368 128 L402 146 L470 390 H420Z" />
+  <path d="M578 78 L622 104 L700 390 H644Z" />
+  <path d="M800 48 L850 82 L930 390 H872Z" />
+  <path d="M1012 104 L1052 130 L1130 390 H1078Z" />
+  <path d="M1196 168 L1228 186 L1290 390 H1246Z" />
+  </g>
+  <path d="M0 392 Q360 352 760 382 T1440 372 V460 H0Z" fill={c.ground} />
+  <g transform="translate(120 436) scale(1.35)">
+  <g style="color: #13213B">
+  <path d="M-10 -52 L-13 -34 M10 -52 L14 -34" stroke="#E8B994" stroke-width="10" stroke-linecap="round" />
+  <path d="M-13 -31 L-15 -9 M14 -31 L16 -9" stroke="#F3F6FA" stroke-width="11" stroke-linecap="round" />
+  <path d="M-14 -4 L-22 -3 M17 -4 L27 -3" stroke="#13213B" stroke-width="8" stroke-linecap="round" />
+  <path d="M20 -132 L30 -222 M26 -132 L48 -212 M32 -128 L66 -196" stroke="var(--gold)" stroke-width="6" stroke-linecap="round" />
+  <path d="M-21 -151 Q0 -160 21 -151 L16 -90 L-16 -90Z" fill={c.jacket} />
+  <path d="M-17 -97 L17 -97 L32 -46 Q0 -37 -32 -46Z" fill={`url(#${id}-plaid)`} />
+  <rect x="-5" y="-164" width="10" height="14" fill="#E8B994" />
+  <circle cx="0" cy="-174" r="15" fill="#E8B994" />
+  <path d="M4 -167 L18 -134" stroke="var(--gold)" stroke-width="4" />
+  <ellipse cx="18" cy="-122" rx="27" ry="16" fill="var(--madder)" transform="rotate(-14 18 -122)" />
+  <path d="M4 -116 L-6 -72" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" />
+  <path d="M-16 -145 Q-36 -112 -3 -96 M16 -145 Q48 -122 0 -84" fill="none" stroke={c.jacket} stroke-width="11" stroke-linecap="round" />
+  <circle cx="-2" cy="-95" r="6" fill="#E8B994" /><circle cx="-2" cy="-83" r="6" fill="#E8B994" />
+  <ellipse cx="0" cy="-187" rx="20" ry="7" fill="#F3F6FA" /><circle cx="0" cy="-195" r="5" fill="var(--madder)" />
+  </g>
+  </g>
+  <g transform="translate(330 436) scale(1.35)">
+  <use href={`#${id}-gowned`} style="color: #F5C52B" />
+  <rect x="-5" y="-164" width="10" height="13" fill="#8A5636" /><circle cx="0" cy="-174" r="15" fill="#8A5636" /><circle cx="0" cy="-193" r="9" fill="#2B1A12" /><path d="M-16 -172 A16 16 0 0 1 16 -172 Q0 -188 -16 -172Z" fill="#2B1A12" />
+  </g>
+  <g transform="translate(497 436) scale(1.35)">
+  <use href={`#${id}-kilted`} style="color: #F3F6FA" />
+  <rect x="-5" y="-164" width="10" height="13" fill="#E8B994" /><circle cx="0" cy="-174" r="15" fill="#E8B994" /><path d="M-15 -174 Q0 -164 15 -174 Q14 -150 0 -148 Q-14 -150 -15 -174Z" fill="#A9471F" /><path d="M-16 -174 A16 16 0 0 1 16 -174 Q0 -186 -16 -174Z" fill="#A9471F" />
+  </g>
+  <g transform="translate(664 436) scale(1.35)">
+  <use href={`#${id}-child`} style="color: #2E8B6E" />
+  <circle cx="0" cy="-120" r="14" fill="#C98F68" /><path d="M-15 -118 A15 15 0 0 1 15 -118 Q0 -134 -15 -118Z" fill="#3A2418" /><circle cx="-15" cy="-124" r="6" fill="#3A2418" /><circle cx="15" cy="-124" r="6" fill="#3A2418" />
+  </g>
+  <g transform="translate(831 436) scale(1.35)">
+  <use href={`#${id}-gowned`} style="color: #C0272D" />
+  <rect x="-5" y="-164" width="10" height="13" fill="#F0C9A8" /><circle cx="0" cy="-174" r="15" fill="#F0C9A8" /><path d="M-17 -168 A17 17 0 0 1 17 -168 Q12 -186 0 -184 Q-12 -186 -17 -168Z" fill="#E4E8EE" /><circle cx="0" cy="-193" r="7" fill="#E4E8EE" />
+  </g>
+  <g transform="translate(998 436) scale(1.35)">
+  <use href={`#${id}-kilted`} style="color: #F5C52B" />
+  <rect x="-5" y="-164" width="10" height="13" fill="#6E432A" /><circle cx="0" cy="-174" r="15" fill="#6E432A" /><ellipse cx="0" cy="-187" rx="20" ry="7" fill="var(--madder)" /><circle cx="0" cy="-195" r="5" fill="#F3F6FA" />
+  </g>
+  <g transform="translate(1165 436) scale(1.35)">
+  <use href={`#${id}-child`} style="color: #F3F6FA" />
+  <circle cx="0" cy="-120" r="14" fill="#F0C9A8" /><path d="M-15 -118 A15 15 0 0 1 15 -118 Q0 -132 -15 -118Z" fill="#D9A03A" />
+  </g>
+  <g transform="translate(1332 436) scale(1.35)">
+  <use href={`#${id}-gowned`} style="color: #2E8B6E" />
+  <rect x="-5" y="-164" width="10" height="13" fill="#C98F68" /><circle cx="0" cy="-174" r="15" fill="#C98F68" /><path d="M-16 -172 A16 16 0 0 1 16 -172 Q0 -186 -16 -172Z" fill="#13213B" /><path d="M14 -178 Q30 -160 20 -138 Q14 -150 12 -164Z" fill="#13213B" />
+  </g>
+  </svg>
+</div>
+
+<style lang="scss">
+  .dancers {
+    line-height: 0;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: clamp(300px, 32vw, 560px);
+  }
+</style>

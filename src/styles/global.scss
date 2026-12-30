@@ -1,0 +1,53 @@
+@use 'abstracts' as *;
+
+:root {
+  @each $name, $value in $colors {
+    --#{$name}: #{$value};
+  }
+
+  // The focus ring's color. The ground() mixin changes it on dark fields.
+  --focus: #{$lapis};
+}
+
+body {
+  margin: 0;
+  background: $white;
+  color: $ink;
+  font-family: $font-text;
+  font-size: rem(20);
+  line-height: 1.45;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: $green;
+
+  &:hover {
+    color: $lapis;
+  }
+}
+
+:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
