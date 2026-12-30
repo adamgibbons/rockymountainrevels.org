@@ -1,6 +1,6 @@
 # Plan: Rocky Mountain Revels website in Astro
 
-Status: in progress. Step 1 (scaffold) done 2026-12-29.
+Status: in progress. Steps 1 and 2 (scaffold, images) done 2026-12-29.
 
 ## Context
 
@@ -92,10 +92,10 @@ No commits unless asked.
 
 ### 2. Images
 
-- [ ] Save the 7 photos to `src/assets/photos/` with descriptive names
-- [ ] Save the open green and reversed white logos to `src/assets/logo/`
-- [ ] Save the jester's cap as `public/favicon.svg`
-- [ ] Check each file against the design's listed SHA-256
+- [x] Save the 7 photos to `src/assets/photos/` with descriptive names
+- [x] Save the open green and reversed white logos to `src/assets/logo/`
+- [x] Save the jester's cap as `public/favicon.svg`
+- [x] Check each file against the design's listed SHA-256
 
 ### 3. Foundations and shared components
 
