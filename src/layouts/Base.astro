@@ -18,8 +18,11 @@ interface Props {
   title?: string;
   description?: string;
   header?: ComponentProps<typeof SiteHeader>;
+  footer?: ComponentProps<typeof SiteFooter>;
+  /** Keep the page out of search results. */
+  noindex?: boolean;
 }
-const { title, description = site.description, header = {} } = Astro.props;
+const { title, description = site.description, header = {}, footer = {}, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -31,7 +34,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -43,6 +46,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <main>
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter {...footer} />
   </body>
 </html>

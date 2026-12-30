@@ -4,13 +4,19 @@
  * the mailing list.
  */
 import logo from '../assets/logo/logo-white.svg';
+import type { PatternName } from '../data/patterns';
 import { links, nav, site } from '../data/site';
 import Button from './Button.astro';
 import PatternBand from './PatternBand.astro';
+
+interface Props {
+  pattern?: PatternName;
+}
+const { pattern = 'motley' } = Astro.props;
 ---
 
 <footer>
-  <PatternBand pattern="motley" height={56} id="footer-band" />
+  <PatternBand pattern={pattern} height={56} id="footer-band" />
   <div class="inner">
     <img class="logo" src={logo.src} alt="Rocky Mountain Revels" width="210" height="168" loading="lazy" />
     <div class="news">

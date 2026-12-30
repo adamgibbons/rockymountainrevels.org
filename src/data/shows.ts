@@ -11,8 +11,10 @@ const dairy = (date: string) =>
 
 export const currentShow = {
   title: 'A Scottish Christmas Revels',
+  year: 2026,
   cities: 'Denver and Boulder',
   dates: 'December 16–22, 2026',
+  invitation: 'Pipes, fiddles, Highland dancing, and a chorus of all ages. You’ll be singing too.',
   performances: [
     {
       start: '2026-12-16T19:00-07:00',
@@ -28,6 +30,7 @@ export const currentShow = {
 };
 
 export const show2025 = {
+  // The show before the current one. Its video is the best answer to "What is a Revels?"
   title: 'The Extremely Wonderful New York Holiday Show',
   year: 2025,
   video: 'https://www.youtube.com/watch?v=SrmjhFh__Hk',

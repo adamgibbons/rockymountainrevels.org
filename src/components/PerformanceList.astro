@@ -10,8 +10,9 @@ interface Props {
   performances: Performance[];
   /** The run is over: list the dates without ticket links. */
   past?: boolean;
+  as?: 'h2' | 'h3';
 }
-const { performances, past = false } = Astro.props;
+const { performances, past = false, as: Heading = 'h2' } = Astro.props;
 
 const format = (date: Date, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', ...options }).format(date);
@@ -28,7 +29,7 @@ const rows = performances.map((performance) => {
 ---
 
 <div class="frame">
-  <h2>Performances</h2>
+  <Heading class="title">Performances</Heading>
   <ul role="list">
     {rows.map(({ start, day, time, place, tickets, availability }) => (
       <li>
@@ -57,7 +58,7 @@ const rows = performances.map((performance) => {
     border: $ink-line;
   }
 
-  h2 {
+  .title {
     @include on-the-line(48, 60);
     background: $white;
   }

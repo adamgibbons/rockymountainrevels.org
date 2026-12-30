@@ -1,6 +1,6 @@
 # Plan: Rocky Mountain Revels website in Astro
 
-Status: in progress. Steps 1 to 3 (scaffold, images, shared components) done 2026-12-29.
+Status: in progress. Steps 1 to 4 (scaffold, images, shared components, pages) done 2026-12-29.
 
 ## Context
 
@@ -60,9 +60,11 @@ src/data/patterns.ts               the nine border patterns' artwork
 src/layouts/Base.astro             head, header, main, footer
 src/components/  SiteHeader  SiteFooter  Button  Photo  PatternBand  Dancers  Ornament
                  PerformanceList  FramedCard  JoinBand  PageTitle
-src/components/home/  HomeShowSeason.astro  HomeAfterShow.astro
+                 RevelsYear  GreatInitial
+src/components/home/  Home.astro  HomeShowSeason.astro  HomeAfterShow.astro
 src/pages/  index  shows  join-in  our-story  404
 src/pages/preview/[season].astro   dev only; getStaticPaths returns [] in production
+src/pages/styleguide/[...page].astro   dev only, in the same way
 ```
 
 ## Design translation
@@ -121,25 +123,26 @@ No commits unless asked.
 
 ### 4. Pages
 
-- [ ] Home, after the show
-- [ ] Home, show season
-- [ ] `index.astro` picks the home page by `season`, plus the dev-only `/preview/` pages
-- [ ] Shows
-- [ ] Join in
-- [ ] Our story
-- [ ] 404
+- [x] Home, after the show
+- [x] Home, show season
+- [x] `index.astro` picks the home page by `season`, plus the dev-only `/preview/` pages
+- [x] Shows
+- [x] Join in
+- [x] Our story
+- [x] 404
+- [x] Dev-only `/styleguide/`: the real components with the design's rules beside them
 
 ### 5. Verify
 
 - [ ] `npm run dev` reloads on an SCSS edit and serves both `/preview/` home pages
-- [ ] `npm run build` and `npm run check` pass on the finished site, with no Sass deprecation warnings
-- [ ] `dist/` has only the five intended pages, with no `/preview/`
+- [x] `npm run build` and `npm run check` pass on the finished site, with no Sass deprecation warnings
+- [x] `dist/` has only the five intended pages, with no `/preview/` or `/styleguide/`
 - [ ] Both home pages match the design at 1440px in Chrome
-- [ ] Every page at 860, 768, 390 and 320px: no horizontal overflow, and the header switches correctly
-- [ ] The menu opens, closes and works by keyboard
-- [ ] Build with `season` set to each value: the header button and performance list change. Leave it at `after`.
-- [ ] Every internal link and anchor in `dist/` resolves, and external links match the design
-- [ ] No request goes to Google Fonts
+- [x] Every page at 860, 768, 390 and 320px: no horizontal overflow, and the header switches correctly
+- [x] The menu opens, closes and works by keyboard
+- [x] Build with `season` set to each value: the header button and performance list change. Leave it at `after`.
+- [x] Every internal link and anchor in `dist/` resolves, and external links match the design
+- [x] No request goes to Google Fonts
 
 ### 6. Docs
 

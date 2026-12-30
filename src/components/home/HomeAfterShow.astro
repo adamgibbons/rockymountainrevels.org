@@ -1,0 +1,195 @@
+---
+/** Home from the last performance until the next show takes over: a thank you, and what comes next. */
+import { links } from '../../data/site';
+import { currentShow, show2025 } from '../../data/shows';
+import Button from '../Button.astro';
+import FramedCard from '../FramedCard.astro';
+import JoinBand from '../JoinBand.astro';
+import Photo from '../Photo.astro';
+import RevelsYear from '../RevelsYear.astro';
+---
+
+<section class="hero">
+  <div class="stage">
+    {/* Cropped to its height on phones, so it is drawn wider than the screen. */}
+    <Photo name="2026/storyteller-and-cast" sizes="max(100vw, 776px)" priority />
+  </div>
+  <div class="hero-wrap">
+    <div class="thanks">
+      <h1>Thank you for singing with us</h1>
+      <p>
+        <em>{currentShow.title}</em> has taken its last bow. To everyone who came to {currentShow.cities}, sang along, and stood
+        in the wings: happy new year.
+      </p>
+      <Button href={links.mailingList}>Hear about the next show</Button>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <h2>From the show</h2>
+  <div class="row">
+    <Photo name="2026/sword-dance-star" style="flex-grow: 9; aspect-ratio: 0.9" sizes="(width < 548px) 90vw, (width < 1280px) 44vw, 562px" />
+    <Photo name="2026/pair-in-spotlight" style="flex-grow: 9; aspect-ratio: 0.9" sizes="(width < 548px) 90vw, (width < 1280px) 44vw, 562px" />
+  </div>
+  <div class="row">
+    <Photo name="2026/young-players" style="flex-grow: 7.89; aspect-ratio: 0.789" sizes="(width < 548px) 90vw, (width < 860px) 44vw, 368px" />
+    <Photo name="2026/tankard-and-laughter" style="flex-grow: 9.71; aspect-ratio: 0.971" sizes="(width < 548px) 90vw, (width < 860px) 50vw, 453px" />
+    <Photo name="2026/stick-dancers" style="flex-grow: 5.89; aspect-ratio: 0.589" sizes="(width < 860px) 90vw, 275px" />
+  </div>
+</section>
+
+<section class="next">
+  <div class="next-wrap">
+    <div class="next-intro">
+      <h2>What happens next</h2>
+      <p>A Revels takes most of a year to make. Dates for {currentShow.year + 1} are still to come. Join the mailing list to hear them.</p>
+    </div>
+    <RevelsYear />
+  </div>
+</section>
+
+<section class="cards">
+  <FramedCard title="Never been to a Revels?">
+    <p>
+      Each December we stage a full holiday production drawn from a different tradition, with music, dance and storytelling. In
+      2025 it was a 1940s-style radio show. In 2026, a Scottish winter.
+    </p>
+    <Button variant="framed" href={show2025.video}>Watch the 2025 show</Button>
+  </FramedCard>
+  <FramedCard title="Keep the tradition going">
+    <p>
+      We’re a nonprofit dedicated to art and celebration. If the show warmed your December, a gift helps us make the next one.
+    </p>
+    <Button variant="framed" href={links.donate}>Donate</Button>
+  </FramedCard>
+</section>
+
+<JoinBand photo="2026/singers-hands-joined" />
+
+<style lang="scss">
+  @use '../../styles/abstracts' as *;
+
+  .stage {
+    position: relative;
+
+    img {
+      display: block;
+      width: 100%;
+      height: clamp(340px, 43.9vw, 820px);
+      object-fit: cover;
+      object-position: 69% 0;
+    }
+
+    // Darkens the stage floor behind the white frame.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        rgb(20 16 18 / 0.95) 0%,
+        rgb(20 16 18 / 0.72) 30%,
+        rgb(20 16 18 / 0.3) 60%,
+        rgb(20 16 18 / 0) 92%
+      );
+    }
+  }
+
+  .hero-wrap {
+    @include wrap;
+  }
+
+  .thanks {
+    position: relative;
+    box-sizing: border-box;
+    max-width: 900px;
+    margin-top: calc(-1 * clamp(36px, 7.5vw, 108px));
+    padding: clamp(24px, 3.4vw, 44px) clamp(20px, 3.6vw, 48px) clamp(28px, 3.4vw, 44px);
+    border: $ink-line;
+    background: $white;
+
+    h1 {
+      @include display-type(clamp(#{rem(48)}, 7vw, #{rem(100)}), 0.94);
+      text-wrap: balance;
+    }
+
+    p {
+      max-width: 40em;
+      padding: 20px 0 26px;
+      font-size: rem(26);
+      line-height: 1.4;
+    }
+  }
+
+  h2 {
+    @include section-heading;
+  }
+
+  .gallery {
+    @include wrap;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding-block: 88px 104px;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+
+    & + & {
+      margin-top: -8px;
+    }
+
+    // Each photo grows in proportion to its shape, so a row's photos end up the same height.
+    img {
+      display: block;
+      flex-basis: 0;
+      box-sizing: border-box;
+      width: 0;
+      min-width: min(240px, 100%);
+      height: auto;
+      border: $ink-line;
+      object-fit: cover;
+    }
+  }
+
+  .next {
+    @include ground($leaf);
+  }
+
+  .next-wrap {
+    @include wrap;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-block: 88px 96px;
+  }
+
+  .next-intro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 72px;
+
+    h2 {
+      flex: 1 1 min(380px, 100%);
+    }
+
+    p {
+      flex: 2 1 min(480px, 100%);
+      font-size: rem(24);
+      line-height: 1.4;
+    }
+  }
+
+  .cards {
+    @include wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(356px, 100%), 1fr));
+    gap: 56px;
+    padding-block: 104px 72px;
+  }
+</style>

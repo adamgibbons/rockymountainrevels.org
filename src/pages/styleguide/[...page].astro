@@ -1,0 +1,607 @@
+---
+// Dev only: /styleguide/ shows the site's real components with the design's rules beside them.
+// The rest-parameter file name lets getStaticPaths leave the page out of the build.
+import logoGreen from '../../assets/logo/logo-green.svg';
+import logoWhite from '../../assets/logo/logo-white.svg';
+import Button from '../../components/Button.astro';
+import Dancers from '../../components/Dancers.astro';
+import FramedCard from '../../components/FramedCard.astro';
+import GreatInitial from '../../components/GreatInitial.astro';
+import JoinBand from '../../components/JoinBand.astro';
+import Ornament from '../../components/Ornament.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import PatternBand from '../../components/PatternBand.astro';
+import PerformanceList from '../../components/PerformanceList.astro';
+import Photo from '../../components/Photo.astro';
+import RevelsYear from '../../components/RevelsYear.astro';
+import type { PatternName } from '../../data/patterns';
+import { photos, type PhotoName } from '../../data/photos';
+import type { Performance } from '../../data/shows';
+import Base from '../../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { page: undefined } }] : [];
+}
+
+const colors = [
+  { name: 'green', label: 'Revels green', on: 'white', grow: 3, use: 'The logo, links and large fields. The one color on every page.' },
+  { name: 'gold', label: 'Gold leaf', on: 'ink', grow: 2, use: 'The main button, and moments of celebration.' },
+  { name: 'madder', label: 'Madder', on: 'white', grow: 1, use: 'Show art, sold out, errors.' },
+  { name: 'lapis', label: 'Lapis', on: 'white', grow: 1, use: 'Show art, night skies, the focus ring on light grounds.' },
+  { name: 'ink', label: 'Ink', on: 'white', grow: 1, use: 'Text and every frame.' },
+  { name: 'leaf', label: 'New leaf', on: 'ink', grow: 1, use: 'Quiet panels between white ones.' },
+];
+
+const pairs = [
+  ['ink', 'gold'],
+  ['white', 'green'],
+  ['gold', 'green'],
+  ['gold', 'lapis'],
+  ['white', 'madder'],
+  ['green', 'leaf'],
+];
+
+// A Record, so that adding a pattern without describing it here is a type error.
+const patternUses: Record<PatternName, string> = {
+  motley: 'The jester’s diamonds. The site footer uses this one.',
+  harlequin: 'Motley with no gaps. The loudest: for a season opener.',
+  pennants: 'Tournament flags. Hangs from the top of a section; the ground shows through.',
+  bells: 'The bells of the logo’s cap, on a cord. Good for show season.',
+  holly: 'A manuscript border. The quiet one, for long stories.',
+  stars: 'Stars and moon. Good for evening events.',
+  braid: 'Two strands woven over and under.',
+  sticks: 'Crossed sticks from the Morris dance.',
+  dancers: 'Everyone hand in hand. Made for Join in and auditions.',
+};
+
+// One of each state. Not real availability.
+const performances: Performance[] = [
+  { start: '2026-12-16T19:00-07:00', place: 'King Center, Denver', tickets: '#performance-list', availability: 'open' },
+  { start: '2026-12-19T14:00-07:00', place: 'Dairy Arts Center, Boulder', tickets: '#performance-list', availability: 'few' },
+  { start: '2026-12-20T14:00-07:00', place: 'Dairy Arts Center, Boulder', tickets: '#performance-list', availability: 'soldOut' },
+];
+---
+
+<Base title="Styleguide" noindex>
+  <PageTitle
+    title="Styleguide"
+    intro="How Rocky Mountain Revels looks, reads and behaves online. Every part here is the real one."
+    ground="gold"
+    links={[
+      { label: 'Logo', href: '#logo' },
+      { label: 'Color', href: '#color' },
+      { label: 'Type', href: '#type' },
+      { label: 'Ornament', href: '#ornament' },
+      { label: 'Patterns', href: '#patterns' },
+      { label: 'Pictures', href: '#pictures' },
+      { label: 'Header and footer', href: '#header-and-footer' },
+      { label: 'Page titles', href: '#page-titles' },
+      { label: 'Buttons', href: '#buttons' },
+      { label: 'Performance list', href: '#performance-list' },
+      { label: 'Cards', href: '#cards' },
+      { label: 'Story parts', href: '#story-parts' },
+      { label: 'Not built yet', href: '#not-built' },
+    ]}
+  />
+
+  <section class="wrap split">
+    <h2>Build the frame, then break it</h2>
+    <div class="rules">
+      <p class="lead">
+        The logo sets a sturdy black frame, then lets the cap sit on top and the V kick out through the bottom. The whole site
+        works that way: strong, square, orderly structure, with one thing in each view that refuses to stay inside it.
+      </p>
+      <p><strong>Every part:</strong> square corners, 3px ink lines, targets at least 44px tall, and one gold button to a view.</p>
+    </div>
+  </section>
+
+  <section id="logo" class="leaf">
+    <div class="wrap stack">
+      <h2>Logo</h2>
+      <div class="grid">
+        <figure>
+          <div class="logo on-white"><img src={logoGreen.src} alt="Open green logo" width="220" height="176" /></div>
+          <figcaption><strong>Open.</strong> The site header, where the page supplies the frame. At least 110px wide.</figcaption>
+        </figure>
+        <figure>
+          <div class="logo on-green"><img src={logoWhite.src} alt="Reversed white logo" width="220" height="176" /></div>
+          <figcaption><strong>Reversed.</strong> One-color white, for green, lapis or photographs.</figcaption>
+        </figure>
+        <figure>
+          <div class="logo on-gold"><img src="/favicon.svg" alt="Jester’s cap" width="150" height="150" /></div>
+          <figcaption><strong>Cap.</strong> Browser tab and social avatar only, where the lettering would be too small to read.</figcaption>
+        </figure>
+      </div>
+      <p class="measure">
+        Keep clear space around the logo at least two cap bells wide. Leave the lettering alone: no recoloring, tilting,
+        outlining, or setting headlines in a lookalike.
+      </p>
+    </div>
+  </section>
+
+  <section id="color">
+    <div class="wrap split">
+      <h2>Color</h2>
+      <p class="rules">
+        Logo green leads, always. Around it sit the colors of an illuminated page: gold leaf, madder red, lapis blue, and ink.
+        Every one is flat and full strength. No tints, no gradients.
+      </p>
+    </div>
+    <div class="swatches">
+      {colors.map(({ name, label, on, grow, use }) => (
+        <div style={`flex: ${grow} 1 ${grow * 60 + 100}px; background: var(--${name}); color: var(--${on})`}>
+          <h3>{label}</h3>
+          <p class="small">{use}<br /><strong><span data-value={name}></span> · ${name}</strong></p>
+        </div>
+      ))}
+    </div>
+    <div class="wrap split">
+      <div class="stack-small">
+        <h3>Pairs that read well</h3>
+        <p>Body text needs at least 4.5 to 1. Gold on white never gets there, so gold is always a field, never lettering on white.</p>
+      </div>
+      <div class="rules grid">
+        {pairs.map(([text, ground]) => (
+          <div class="pair" style={`background: var(--${ground}); color: var(--${text})`}>
+            <h4>{text} on {ground}</h4>
+            <p class="small" data-text={text} data-ground={ground}></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="type" class="wrap">
+    <div class="split">
+      <h2>Type</h2>
+      <p class="rules">
+        <strong>Amarante</strong> is narrow, flared and a little hand-drawn, so headlines feel related to the logo without
+        imitating it. <strong>Alegreya Sans</strong> does the reading: shaped by a broad pen, but plain and clear at every size.
+      </p>
+    </div>
+    <dl class="type">
+      <div><dt><strong>Show title</strong><br />Amarante, 60 to 136px<br />One per page</dt><dd class="show-title">A Scottish Christmas Revels</dd></div>
+      <div><dt><strong>Section heading</strong><br />Amarante, 40 to 64px</dt><dd class="section-title">There’s a place in the line for you</dd></div>
+      <div><dt><strong>Card heading</strong><br />Amarante, 28 to 42px<br />Never smaller</dt><dd class="card-title">First rehearsal, August&nbsp;31</dd></div>
+      <div><dt><strong>Introduction</strong><br />Alegreya Sans, 26px</dt><dd class="lead">Music, dance, storytelling, and songs the whole audience sings together.</dd></div>
+      <div><dt><strong>Reading text</strong><br />Alegreya Sans, 20 to 22px<br />About 65 characters a line</dt><dd class="measure">Rocky Mountain Revels was founded in 2000 by Steve Weinstein, Karen Romeo, and Rick Romeo, who were inspired after seeing other Revels shows.</dd></div>
+      <div><dt><strong>Labels and details</strong><br />Alegreya Sans, 18px<br />The smallest size we use</dt><dd class="small"><strong>Dairy Arts Center, Boulder</strong><br />PO Box 3094, Boulder, CO 80307</dd></div>
+    </dl>
+    <p>Sentence case everywhere. Capitals belong to the logo.</p>
+  </section>
+
+  <section id="ornament">
+    <div class="ornaments" aria-hidden="true">
+      <div style="background: var(--gold)"><Ornament name="sun" color="ink" ground="gold" size={96} /></div>
+      <div style="background: var(--lapis)"><Ornament name="moon" color="white" ground="lapis" size={96} /></div>
+      <div style="background: var(--ink)"><Ornament name="star" color="gold" ground="ink" size={96} /></div>
+      <div style="background: var(--green)"><Ornament name="holly" color="gold" ground="green" size={96} /></div>
+      <div style="background: var(--madder)"><Ornament name="bell" color="gold" ground="madder" size={96} /></div>
+    </div>
+    <div class="green">
+      <div class="wrap split">
+        <h2>Ornament</h2>
+        <div class="rules">
+          <p>Sun, moon, star, holly and bell mark the turning year. Flat, cut-paper shapes in two colors. They are decoration, never buttons.</p>
+          <p>When a show draws on a living culture, take its patterns from research and from the people involved, and name the source on the page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="patterns">
+    <div class="wrap split">
+      <h2>Patterns</h2>
+      <p class="rules">A band opens a page or closes one. Use one pattern to a page, at most twice.</p>
+    </div>
+    {(Object.entries(patternUses) as [PatternName, string][]).map(([name, use]) => (
+      <div class="pattern">
+        <p class="wrap small"><strong>{name}</strong> · {use}</p>
+        <PatternBand pattern={name} />
+      </div>
+    ))}
+  </section>
+
+  <section id="pictures">
+    <div class="wrap split">
+      <h2>Pictures</h2>
+      <div class="rules">
+        <p><strong>Drawn.</strong> Cut-paper figures set each show’s scene: all ages, hands joined, always the Flatirons somewhere behind.</p>
+        <p>
+          <strong>Photographed.</strong> Real casts in real shows. Pick faces mid-song over posed lines, and include the audience.
+          Name the people and the year in the caption.
+        </p>
+      </div>
+    </div>
+    <p class="wrap small label"><strong>winter</strong></p>
+    <Dancers season="winter" />
+    <p class="wrap small label"><strong>spring</strong></p>
+    <Dancers season="spring" />
+    <div class="wrap photos">
+      {(Object.keys(photos) as PhotoName[]).map((name) => (
+        <figure>
+          <Photo name={name} sizes="(width < 660px) 90vw, 360px" />
+          <figcaption>{name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section id="header-and-footer" class="leaf">
+    <div class="wrap split">
+      <h2>Header and footer</h2>
+      <div class="rules">
+        <p>Both are live on this page. Narrow the window below 860px to see the phone header.</p>
+        <p>
+          The V of the logo drops through the ink line. Four links, no dropdowns, and one gold button that changes with the season.
+          A red diamond marks where you are. Say “Menu”: the word is easier to find than an icon. The header scrolls away with the
+          page, and never covers it.
+        </p>
+        <p>
+          The footer is for people who scrolled looking for something: every main link again, how to reach a person, and the mailing
+          list.
+        </p>
+        <p>See both home pages: <a href="/preview/show/">show season</a> and <a href="/preview/after/">after the show</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-titles">
+    <div class="wrap split">
+      <h2>Page titles</h2>
+      <p class="rules">
+        One color to a page: green, lapis, madder or gold. Links to the sections, or to sibling pages, sit under the title so
+        nobody has to go back up to move across.
+      </p>
+    </div>
+    <PageTitle title="Our story" intro="Green." links={[{ label: 'A section', href: '#page-titles' }]} />
+    <PageTitle title="Shows" intro="Lapis." ground="lapis" links={[{ label: 'A section', href: '#page-titles' }]} />
+    <PageTitle title="A show page" intro="Madder." ground="madder" links={[{ label: 'A section', href: '#page-titles' }]} />
+  </section>
+
+  <section id="buttons" class="leaf">
+    <div class="wrap split">
+      <div class="stack-small">
+        <h2>Buttons</h2>
+        <p>
+          Gold for the one thing we most want done. Framed for the runner-up. A plain link for everything else. Say what happens:
+          “Buy tickets,” never “Click here.”
+        </p>
+        <p>Point at one to see it turn green. Reach it with the Tab key to see the focus ring.</p>
+      </div>
+      <div class="rules grid buttons">
+        <div><Button href="#buttons">Buy tickets</Button><p class="small">Gold</p></div>
+        <div><Button href="#buttons" variant="framed">See how to join in</Button><p class="small">Framed</p></div>
+        <div><Button href="#buttons" small>Tickets</Button><p class="small">Gold, small: phone header only</p></div>
+        <div><Button href="#buttons" variant="framed" small>Menu</Button><p class="small">Framed, small: phone header only</p></div>
+        <div><a class="link" href="#buttons">Watch the 2025 show</a><p class="small">Link</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="performance-list" class="wrap split">
+    <div class="stack-small">
+      <h2>Performance list</h2>
+      <p>The most important component on the site. Day, time, place and status line up so people can compare at a glance.</p>
+      <p>Status is always written out, never shown by color alone. A sold-out date stays listed so nobody wonders whether they misremembered it.</p>
+      <p class="small">Availability here is only to show each state.</p>
+    </div>
+    <div class="lists">
+      <PerformanceList performances={performances} as="h3" />
+      <PerformanceList performances={performances} past as="h3" />
+    </div>
+  </section>
+
+  <section id="cards" class="wrap stack">
+    <div class="split">
+      <h2>Cards</h2>
+      <p class="rules">
+        The title always sits across the top line of the frame. Never put more than one show or audition card on a page.
+      </p>
+    </div>
+    <div class="grid cards">
+      <FramedCard title="Show" kind="show" as="h3"><p>The loudest: a show and its dates.</p><Button href="#cards">Buy tickets</Button></FramedCard>
+      <FramedCard title="Audition" kind="audition" as="h3"><p>When, where, and who we’re looking for.</p><Button variant="framed" href="#cards">How to prepare</Button></FramedCard>
+      <FramedCard title="News" kind="news" as="h3"><p>Something that happened, or is about to.</p><a href="#cards">Read the news</a></FramedCard>
+      <FramedCard title="Plain" as="h3"><p>Everything else, with no box around the title.</p><Button variant="framed" href="#cards">Donate</Button></FramedCard>
+    </div>
+  </section>
+
+  <section id="story-parts" class="wrap stack">
+    <div class="split">
+      <h2>Story parts</h2>
+      <p class="rules">
+        The great initial opens a long story, as a scribe would: for Our story and essays, not for ticket pages. The Revels year
+        gives each season its own color and ornament. The join band closes a page, with or without a photo.
+      </p>
+    </div>
+    <GreatInitial letter="E">ach December, Revels creates a fully staged holiday production that honors cultural traditions from around the world.</GreatInitial>
+    <RevelsYear />
+  </section>
+  <JoinBand photo="2026/singers-hands-joined" />
+
+  <section id="not-built" class="wrap split">
+    <h2>Not built yet</h2>
+    <div class="rules">
+      <p>The design’s styleguide also covers these. No page needs them so far.</p>
+      <ul>
+        <li><strong>Forms and messages:</strong> labeled fields, errors in words beside the field, and gold, green and madder notices.</li>
+        <li><strong>Two more home pages:</strong> auditions (April and May) and making the show (June to September).</li>
+        <li><strong>Plan your visit, News, and a Donate page.</strong></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Color values and contrast come from the live CSS, so they are always the site's own.
+  const css = getComputedStyle(document.documentElement);
+  const hex = (name: string) => css.getPropertyValue(`--${name}`).trim();
+  const luminance = (name: string) => {
+    const value = hex(name).replace('#', '');
+    const full = value.length === 3 ? value.replace(/./g, '$&$&') : value;
+    const [r, g, b] = [0, 2, 4].map((i) => {
+      const c = parseInt(full.slice(i, i + 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  for (const el of document.querySelectorAll<HTMLElement>('[data-value]')) {
+    el.textContent = hex(el.dataset.value!).toUpperCase();
+  }
+  for (const el of document.querySelectorAll<HTMLElement>('[data-text]')) {
+    const [dark, light] = [luminance(el.dataset.text!), luminance(el.dataset.ground!)].sort((a, b) => a - b);
+    const ratio = (light + 0.05) / (dark + 0.05);
+    el.textContent = `${ratio.toFixed(1)} to 1${ratio < 4.5 ? ': too low for text' : ''}`;
+  }
+</script>
+
+<style lang="scss">
+  @use '../../styles/abstracts' as *;
+
+  .wrap {
+    @include wrap;
+  }
+
+  section.wrap,
+  section > .wrap {
+    padding-block: 88px;
+  }
+
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 28px 72px;
+
+    > * {
+      flex: 1 1 min(320px, 100%);
+      min-width: 0;
+    }
+
+    > .rules {
+      flex: 2 1 min(520px, 100%);
+    }
+
+    > .lists {
+      flex: 3 1 min(620px, 100%);
+    }
+  }
+
+  .rules:not(p, .grid),
+  .stack-small {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  h2 {
+    @include section-heading;
+  }
+
+  h3 {
+    @include display-type(rem(34), 1.1);
+  }
+
+  h4 {
+    @include display-type(rem(30), 1.1);
+    margin: 0;
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  .lead {
+    font-size: rem(26);
+    line-height: 1.4;
+  }
+
+  .small,
+  figcaption {
+    font-size: rem(18);
+    line-height: 1.4;
+  }
+
+  .measure {
+    max-width: 62ch;
+  }
+
+  .leaf {
+    @include ground($leaf);
+  }
+
+  .green {
+    @include ground($green, $white, $gold);
+
+    > .wrap {
+      padding-block: 88px;
+    }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 32px 28px;
+  }
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 270px;
+
+    &.on-white {
+      background: $white;
+    }
+
+    &.on-green {
+      background: $green;
+    }
+
+    &.on-gold {
+      background: $gold;
+    }
+  }
+
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      box-sizing: border-box;
+      min-height: 300px;
+      padding: 22px;
+    }
+  }
+
+  .pair {
+    padding: 18px 20px;
+    border: $ink-line;
+  }
+
+  .type {
+    margin: 48px 0 0;
+
+    > div {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 48px;
+      padding: 30px 0;
+      border-top: $ink-line;
+    }
+
+    dt {
+      flex: 0 1 230px;
+      font-size: rem(18);
+      line-height: 1.4;
+    }
+
+    dd {
+      flex: 1 1 min(560px, 100%);
+      min-width: 0;
+      margin: 0;
+    }
+  }
+
+  .show-title {
+    @include display-type(clamp(#{rem(60)}, 8.2vw, #{rem(116)}), 0.92);
+  }
+
+  .section-title {
+    @include section-heading;
+  }
+
+  .card-title {
+    @include display-type(rem(36), 1.1);
+  }
+
+  .ornaments {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+
+    > div {
+      display: flex;
+      justify-content: center;
+      padding: 48px 0;
+    }
+  }
+
+  .pattern {
+    padding-bottom: 32px;
+
+    > p {
+      padding-bottom: 8px;
+    }
+  }
+
+  section > .label {
+    padding-block: 24px 8px;
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 32px 28px;
+
+    img {
+      box-sizing: border-box;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1.2;
+      border: $ink-line;
+      object-fit: cover;
+    }
+
+    figcaption {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .buttons p {
+    padding-top: 12px;
+  }
+
+  .link {
+    font-weight: 700;
+    font-size: rem(21);
+    line-height: 52px;
+  }
+
+  .lists {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+
+  .cards {
+    row-gap: 56px;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+
+  li + li {
+    margin-top: 10px;
+  }
+</style>

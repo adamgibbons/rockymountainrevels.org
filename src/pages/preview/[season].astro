@@ -1,0 +1,14 @@
+---
+// Dev only: /preview/show/ and /preview/after/ show either home page, whatever the season setting.
+import Home from '../../components/home/Home.astro';
+import type { Season } from '../../data/site';
+
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  const seasons: Season[] = ['show', 'after'];
+  return seasons.map((season) => ({ params: { season } }));
+}
+const { season } = Astro.params as { season: Season };
+---
+
+<Home season={season} />

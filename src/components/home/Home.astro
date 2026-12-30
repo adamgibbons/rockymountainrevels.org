@@ -1,0 +1,22 @@
+---
+/** The home page for a season. Used by the real home page and by the dev-only previews. */
+import type { Season } from '../../data/site';
+import Base from '../../layouts/Base.astro';
+import HomeAfterShow from './HomeAfterShow.astro';
+import HomeShowSeason from './HomeShowSeason.astro';
+
+interface Props {
+  season: Season;
+}
+const { season } = Astro.props;
+---
+
+{season === 'show' ? (
+  <Base header={{ season, buttonHref: '#performances' }}>
+    <HomeShowSeason />
+  </Base>
+) : (
+  <Base header={{ season }}>
+    <HomeAfterShow />
+  </Base>
+)}

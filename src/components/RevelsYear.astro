@@ -1,0 +1,68 @@
+---
+/** The year in four seasons, each with its own color and ornament. */
+import Ornament from './Ornament.astro';
+---
+
+<div class="year">
+  <div class="spring">
+    <Ornament name="star" color="ink" ground="gold" />
+    <h3>Spring</h3>
+    <p>Auditions. In 2026 they were on May&nbsp;9.</p>
+  </div>
+  <div class="summer">
+    <Ornament name="sun" color="gold" ground="green" />
+    <h3>Late summer</h3>
+    <p>Rehearsals begin. Last time, August&nbsp;31.</p>
+  </div>
+  <div class="october">
+    <Ornament name="moon" color="gold" ground="lapis" />
+    <h3>October</h3>
+    <p>Tickets go on sale. In 2026, that was October&nbsp;16.</p>
+  </div>
+  <div class="december">
+    <Ornament name="bell" color="gold" ground="madder" />
+    <h3>December</h3>
+    <p>The show, in the shortest days of the year.</p>
+  </div>
+</div>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  .year {
+    display: flex;
+    flex-wrap: wrap;
+    border: $ink-line;
+
+    > div {
+      display: flex;
+      flex: 1 1 240px;
+      flex-direction: column;
+      gap: 12px;
+      box-sizing: border-box;
+      min-width: 0;
+      padding: 28px 28px 36px;
+    }
+  }
+
+  h3 {
+    @include display-type(rem(34), 1.05);
+    margin-top: 10px;
+  }
+
+  .spring {
+    @include ground($gold);
+  }
+
+  .summer {
+    @include ground($green, $white, $gold);
+  }
+
+  .october {
+    @include ground($lapis, $white, $gold);
+  }
+
+  .december {
+    @include ground($madder, $white, $white);
+  }
+</style>

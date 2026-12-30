@@ -1,0 +1,107 @@
+---
+import Button from '../components/Button.astro';
+import FramedCard from '../components/FramedCard.astro';
+import GreatInitial from '../components/GreatInitial.astro';
+import JoinBand from '../components/JoinBand.astro';
+import PageTitle from '../components/PageTitle.astro';
+import { links, site } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Our story"
+  description="Rocky Mountain Revels has brought Boulder together through music, story and seasonal celebration since 2000."
+  footer={{ pattern: 'holly' }}
+>
+  <PageTitle
+    title="Our story"
+    intro="Music, dance, storytelling, and songs the whole audience sings together."
+    links={[
+      { label: 'How ours began', href: '#beginnings' },
+      { label: 'Where Revels comes from', href: '#revels' },
+      { label: 'Contact', href: '#contact' },
+    ]}
+  />
+
+  <section class="opening">
+    <GreatInitial letter="E">ach December, Revels creates a fully staged holiday production that honors cultural traditions from around the world, complete with music, dance, storytelling, and the signature audience sing-alongs our community has come to love.</GreatInitial>
+  </section>
+
+  <section class="history">
+    <div class="history-wrap">
+      <div id="beginnings">
+        <h2>How ours began</h2>
+        <p>
+          Rocky Mountain Revels was founded in 2000 by Steve Weinstein, Karen Romeo, and Rick Romeo, who were inspired after seeing
+          other Revels shows. It has grown into a multigenerational ensemble that blends professional artists, community
+          performers, and audiences of all ages.
+        </p>
+      </div>
+      <div id="revels">
+        <h2>Where Revels comes from</h2>
+        <p>
+          Revels began in Cambridge, Massachusetts, in 1971. It is now a national organization with chapters across the country, all
+          dedicated to celebrating the seasons and bringing people together through the performing arts.
+        </p>
+        <a href={links.nationalRevels}>Read about the national Revels</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <FramedCard title="Contact">
+      <p>Email is the best way to reach us.</p>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p>{site.name}<br />{site.address[0]}<br />{site.address[1]}</p>
+    </FramedCard>
+    <FramedCard title="Keep the tradition going">
+      <p>We’re a 501(c)(3) nonprofit dedicated to art and celebration. A gift helps us make the next show.</p>
+      <Button variant="framed" href={links.donate}>Donate</Button>
+    </FramedCard>
+  </section>
+
+  <JoinBand photo="2026/singers-hands-joined" />
+</Base>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  .opening {
+    @include wrap;
+    padding-block: 88px 96px;
+  }
+
+  .history {
+    @include ground($leaf);
+  }
+
+  .history-wrap {
+    @include wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: 72px;
+    padding-block: 88px 96px;
+
+    p {
+      max-width: 62ch;
+      padding-top: 20px;
+    }
+
+    a {
+      font-weight: 700;
+      line-height: 44px;
+    }
+  }
+
+  h2 {
+    @include section-heading;
+  }
+
+  .contact {
+    @include wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(356px, 100%), 1fr));
+    gap: 56px;
+    padding-block: 104px 72px;
+  }
+</style>

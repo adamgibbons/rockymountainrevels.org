@@ -1,0 +1,235 @@
+---
+/** Home from October to the last performance: the show, its dates and tickets. */
+import { currentShow, show2025 } from '../../data/shows';
+import Button from '../Button.astro';
+import Dancers from '../Dancers.astro';
+import JoinBand from '../JoinBand.astro';
+import PerformanceList from '../PerformanceList.astro';
+import Photo from '../Photo.astro';
+
+const { title, cities, dates, invitation, performances } = currentShow;
+const count = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][performances.length];
+---
+
+<section class="hero">
+  <div class="hero-wrap">
+    <h1>{title}</h1>
+    <div class="invitation">
+      <p class="when">{cities}<br />{dates}</p>
+      <p>{invitation}</p>
+      <Button href="#performances">Buy tickets</Button>
+    </div>
+  </div>
+  <Dancers season="winter" />
+</section>
+
+<section id="performances" class="performances">
+  <div class="intro">
+    <h2>{count} chances to join us</h2>
+    <p>All ages. Seats are reserved, so you can choose exactly where to sit.</p>
+  </div>
+  <div class="list"><PerformanceList performances={performances} /></div>
+</section>
+
+<section class="song">
+  {/* Cropped to its height on phones, so it is drawn wider than the screen. */}
+  <Photo name="2026/singers-hands-joined" sizes="max(100vw, 446px)" />
+  <div class="song-wrap">
+    <div class="verse">
+      <p lang="sco">
+        <span>For auld lang syne, my jo,</span>
+        <span>for auld lang syne,</span>
+        <span>we’ll tak a cup o’ kindness yet,</span>
+        <span>for auld lang syne.</span>
+      </p>
+      <p class="credit">Robert Burns, 1788</p>
+    </div>
+    <div class="sing">
+      <h2>You already know this one</h2>
+      <p>
+        Every Revels has songs for the whole house. We teach you the parts, the band strikes up, and the audience becomes the
+        biggest choir in the room. No experience needed.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="newcomer">
+  <div class="photos">
+    <Photo name="2026/sword-dance-star" sizes="(width < 1000px) 44vw, 350px" />
+    <Photo name="2026/pair-in-spotlight" sizes="(width < 1000px) 44vw, 350px" />
+  </div>
+  <div class="words">
+    <h2>Never been to a Revels?</h2>
+    <p>
+      Each December we stage a full holiday production drawn from a different tradition, with music, dance and storytelling. Last
+      year it was a 1940s-style radio show. This year, a Scottish winter.
+    </p>
+    <a href={show2025.video}>Watch the 2025 show</a>
+  </div>
+</section>
+
+<JoinBand />
+
+<style lang="scss">
+  @use '../../styles/abstracts' as *;
+
+  .hero {
+    @include ground($lapis, $white, $gold);
+  }
+
+  .hero-wrap {
+    @include wrap;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 28px 64px;
+    padding-block: clamp(36px, 5vw, 72px) 8px;
+  }
+
+  h1 {
+    @include display-type(clamp(#{rem(60)}, 9.4vw, #{rem(136)}), 0.92);
+    flex: 999 1 min(620px, 100%);
+    text-wrap: balance;
+  }
+
+  .invitation {
+    display: flex;
+    flex: 1 1 min(320px, 100%);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    font-size: rem(21);
+  }
+
+  .when {
+    color: $gold;
+    font-weight: 700;
+    font-size: rem(26);
+    line-height: 1.25;
+  }
+
+  .performances {
+    @include wrap;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px 72px;
+    padding-block: 88px 104px;
+  }
+
+  .intro {
+    display: flex;
+    flex: 1 1 280px;
+    flex-direction: column;
+    gap: 16px;
+
+    h2 {
+      @include section-heading;
+    }
+  }
+
+  .list {
+    flex: 3 1 min(620px, 100%);
+    min-width: 0;
+  }
+
+  .song {
+    @include ground($madder, $white, $white);
+
+    img {
+      display: block;
+      width: 100%;
+      height: clamp(300px, 46vw, 860px);
+      object-fit: cover;
+      object-position: 50% 0;
+    }
+  }
+
+  .song-wrap {
+    @include wrap;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px 72px;
+    padding-block: clamp(56px, 7vw, 96px);
+  }
+
+  .verse {
+    flex: 3 1 min(560px, 100%);
+
+    [lang] {
+      // A little smaller than drawn, so no line of the verse leaves a single word behind.
+      @include display-type(clamp(#{rem(30)}, 4.4vw, #{rem(56)}), 1.08);
+    }
+
+    span {
+      display: block;
+      text-wrap: balance;
+    }
+  }
+
+  .credit {
+    padding-top: 20px;
+  }
+
+  .sing {
+    display: flex;
+    flex: 1 1 280px;
+    flex-direction: column;
+    gap: 12px;
+
+    h2 {
+      @include display-type(rem(38), 1.05);
+    }
+  }
+
+  .newcomer {
+    @include wrap;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px 72px;
+    padding-block: 104px 72px;
+  }
+
+  .photos {
+    display: flex;
+    flex: 2 1 min(560px, 100%);
+    gap: clamp(12px, 2vw, 28px);
+    min-width: 0;
+
+    img {
+      display: block;
+      flex: 1 1 0;
+      box-sizing: border-box;
+      min-width: 0;
+      width: 0;
+      height: auto;
+      aspect-ratio: 0.9;
+      border: $ink-line;
+      object-fit: cover;
+    }
+  }
+
+  .words {
+    display: flex;
+    flex: 1 1 min(300px, 100%);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+
+    h2 {
+      @include section-heading;
+    }
+
+    p {
+      font-size: rem(22);
+    }
+
+    a {
+      font-weight: 700;
+      font-size: rem(21);
+      line-height: 44px;
+    }
+  }
+</style>

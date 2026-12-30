@@ -1,0 +1,43 @@
+---
+import Button from '../components/Button.astro';
+import Dancers from '../components/Dancers.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found" noindex>
+  <section>
+    <div class="words">
+      <h1>We can’t find that page</h1>
+      <p>It may have moved, or taken its last bow. The rest of the line is still here.</p>
+      <Button variant="framed" href="/">Go to the home page</Button>
+    </div>
+    <Dancers />
+  </section>
+</Base>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  section {
+    @include ground($lapis, $white, $gold);
+  }
+
+  .words {
+    @include wrap;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-block: 72px 24px;
+  }
+
+  h1 {
+    @include display-type(clamp(#{rem(56)}, 8.4vw, #{rem(116)}), 0.92);
+    text-wrap: balance;
+  }
+
+  p {
+    font-size: rem(26);
+    line-height: 1.35;
+  }
+</style>

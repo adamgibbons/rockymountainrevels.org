@@ -1,0 +1,167 @@
+---
+import FramedCard from '../components/FramedCard.astro';
+import JoinBand from '../components/JoinBand.astro';
+import PageTitle from '../components/PageTitle.astro';
+import PerformanceList from '../components/PerformanceList.astro';
+import Photo from '../components/Photo.astro';
+import { season } from '../data/site';
+import { currentShow, show2025 } from '../data/shows';
+import Base from '../layouts/Base.astro';
+
+const over = season === 'after';
+const { title, year, cities, dates, performances } = currentShow;
+---
+
+<Base title="Shows" description={`${title}, ${dates}, in ${cities}: performances, the story, and past Rocky Mountain Revels shows.`}>
+  <PageTitle
+    title="Shows"
+    intro="Each December, a full holiday production drawn from a different tradition."
+    ground="lapis"
+    links={[
+      { label: over ? `The ${year} show` : 'This year’s show', href: '#this-year' },
+      { label: 'The story', href: '#story' },
+      { label: 'Past shows', href: '#past-shows' },
+    ]}
+  />
+
+  <section id="this-year" class="show">
+    <div class="intro">
+      <h2>{title}</h2>
+      <p class="when">{cities}<br />{dates}</p>
+      {over ? (
+        <p>This show has taken its last bow. Dates for {year + 1} are still to come.</p>
+      ) : (
+        <p>All ages. Seats are reserved, so you can choose exactly where to sit.</p>
+      )}
+    </div>
+    <div id="performances" class="list"><PerformanceList performances={performances} past={over} as="h3" /></div>
+  </section>
+
+  <section id="story" class="story">
+    <div class="story-wrap">
+      <div class="photos">
+        <Photo name="2026/pair-in-spotlight" sizes="(width < 1000px) 44vw, 350px" />
+        <Photo name="2026/tankard-and-laughter" sizes="(width < 1000px) 44vw, 350px" />
+      </div>
+      <div class="words">
+        <h2>The story</h2>
+        <p>
+          In Scotland, the people of a lairdship must use their own ingenuity to keep their seasonal celebrations going. There’s
+          singing, dancing and a drinking ox, among much merriment and warmth.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="past-shows" class="past">
+    <h2>Past shows</h2>
+    <FramedCard title={String(show2025.year)} kind="news" as="h3">
+      <p class="past-title"><strong>{show2025.title}</strong><br />A 1940s-style radio show.</p>
+      <a href={show2025.video}>Watch the {show2025.year} show</a>
+    </FramedCard>
+  </section>
+
+  <JoinBand />
+</Base>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  h2 {
+    @include section-heading;
+  }
+
+  .show {
+    @include wrap;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px 72px;
+    padding-block: 88px 104px;
+  }
+
+  .intro {
+    display: flex;
+    flex: 1 1 min(320px, 100%);
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .when {
+    font-weight: 700;
+    font-size: rem(26);
+    line-height: 1.25;
+  }
+
+  .list {
+    flex: 3 1 min(620px, 100%);
+    min-width: 0;
+  }
+
+  .story {
+    @include ground($leaf);
+  }
+
+  .story-wrap {
+    @include wrap;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px 72px;
+    padding-block: 88px 96px;
+  }
+
+  .photos {
+    display: flex;
+    flex: 2 1 min(560px, 100%);
+    gap: clamp(12px, 2vw, 28px);
+    min-width: 0;
+
+    img {
+      display: block;
+      flex: 1 1 0;
+      box-sizing: border-box;
+      width: 0;
+      min-width: 0;
+      height: auto;
+      aspect-ratio: 0.9;
+      border: $ink-line;
+      object-fit: cover;
+    }
+  }
+
+  .words {
+    display: flex;
+    flex: 1 1 min(300px, 100%);
+    flex-direction: column;
+    gap: 18px;
+
+    p {
+      font-size: rem(22);
+    }
+  }
+
+  .past {
+    @include wrap;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px 72px;
+    padding-block: 104px;
+
+    h2 {
+      flex: 1 1 min(320px, 100%);
+    }
+
+    > :global(.card) {
+      flex: 2 1 min(480px, 100%);
+    }
+
+    a {
+      font-weight: 700;
+      line-height: 44px;
+    }
+  }
+
+  .past-title {
+    padding-top: 6px;
+  }
+</style>

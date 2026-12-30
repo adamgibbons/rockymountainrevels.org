@@ -1,0 +1,58 @@
+---
+/**
+ * One illuminated letter to open a long story, as a scribe would. For Our story and essays, not for
+ * ticket pages. The slot is the rest of the paragraph, starting mid-word: letter="E", then "ach…".
+ */
+import Ornament from './Ornament.astro';
+
+interface Props {
+  letter: string;
+}
+const { letter } = Astro.props;
+---
+
+<div class="opening">
+  <svg class="initial" viewBox="0 0 220 236" aria-hidden="true">
+    <rect x="8" y="22" width="190" height="190" fill="var(--green)" stroke="var(--ink)" stroke-width="6"></rect>
+    <Ornament name="star" color="gold" ground="green" size={42.24} x={20} y={34} />
+    <Ornament name="moon" color="white" ground="green" size={42.24} x={20} y={96} />
+    <Ornament name="sun" color="gold" ground="green" size={42.24} x={20} y={158} />
+    <text x="136" y="214" text-anchor="middle" font-family="Amarante, serif" font-size="256" fill="var(--gold)" stroke="var(--ink)" stroke-width="8" paint-order="stroke">{letter}</text>
+  </svg>
+  <p><span class="visually-hidden">{letter}</span><slot /></p>
+</div>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  .opening {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 32px 48px;
+  }
+
+  .initial {
+    flex: 0 0 200px;
+    width: 200px;
+  }
+
+  p {
+    flex: 1 1 min(480px, 100%);
+    max-width: 34em;
+    padding-top: 22px;
+    font-size: rem(30);
+    line-height: 1.4;
+  }
+
+  @include below(620px) {
+    .opening {
+      gap: 0;
+    }
+
+    p {
+      padding-top: 8px;
+      font-size: rem(26);
+    }
+  }
+</style>
