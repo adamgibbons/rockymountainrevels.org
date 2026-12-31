@@ -47,7 +47,7 @@ Run `nvm use` first, since Astro 7 refuses older Node versions.
 ```
 package.json  astro.config.mjs  tsconfig.json  .nvmrc  .gitignore
 public/favicon.svg                 jester's cap
-src/assets/logo/                   open green, reversed white
+src/assets/logo/                   green horizontal, green stacked, reversed white
 images/                            photos, gitignored: originals/<year>/ and photos/<year>/
 scripts/images.mjs                 makes the photo sizes, and checks they are all there
 src/lib/photo-widths.ts            the widths and file names, shared by the script and Photo.astro
@@ -70,7 +70,7 @@ src/pages/styleguide/[...page].astro   dev only, in the same way
 ## Design translation
 
 - **Values are copied from the design files**, not approximated: `clamp()` sizes, padding, 3px ink borders, square corners. Tokens: green `#0E522D`, gold `#F5C52B`, madder `#C0272D`, lapis `#1C3D70`, ink `#231F20`, leaf `#EAF1E8`.
-- **SiteHeader:** the design swaps layouts by script at 860px; use a CSS media query instead. Keep the 124px/86px heights, with the logo's V dropping below. "Menu"/"Close" is a real button with `aria-expanded`. As in the reference's `Base.astro`, the menu collapses only once script runs, so links work without JS. A red diamond marks the current section.
+- **SiteHeader:** the design swaps layouts by script at 860px; use a CSS media query instead. The logo is the horizontal one (added 2026-12-30), so the header is shorter than drawn; phones under 375px wide keep the stacked logo. "Menu"/"Close" is a real button with `aria-expanded`. As in the reference's `Base.astro`, the menu collapses only once script runs, so links work without JS. A red diamond marks the current section.
 - **Button:** gold and framed variants; hover/pressed is green with white text; focus is a 4px lapis outline offset 4px (white or gold on dark grounds).
 - **PatternBand:** all nine patterns, with a `pattern` prop; the footer uses `motley` at 56px. Pattern IDs are unique per use.
 - **Dancers:** inline SVG with the `winter`/`spring` palettes.
@@ -82,7 +82,7 @@ src/pages/styleguide/[...page].astro   dev only, in the same way
 They use styleguide components and "Page order" guidance, with facts only from the design or the current public site. Unknown facts are omitted, not shown as placeholders, and listed for follow-up when the build is done.
 
 - **Shows:** the 2026 show, performance list, the story (from the ticket announcement), then past shows with the 2025 video.
-- **Join in:** auditions (next date to be announced; 2026's were May 9 at Trinity Lutheran), the shape of the year, volunteering by email.
+- **Join in:** auditions (next date to be announced; 2026's were May 9 at Trinity Lutheran) and the shape of the year. The volunteering section was removed 2026-12-30.
 - **Our story:** opens with the great initial E, then how ours began (2000), where Revels comes from (Cambridge, 1971), contact.
 
 The home pages' `#` links go to `/join-in/`. Donate goes straight to PayPal, as drawn.

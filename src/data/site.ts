@@ -31,7 +31,7 @@ export const headerButton: Record<Season, { label: string; short: string; href: 
 /** The main menu, also in the footer. `about` appears in the phone menu. */
 export const nav = [
   { label: 'Shows', href: '/shows/', about: 'Dates, tickets, past shows' },
-  { label: 'Join in', href: '/join-in/', about: 'Auditions and volunteering' },
+  { label: 'Join in', href: '/join-in/', about: 'Auditions and the Revels year' },
   { label: 'Our story', href: '/our-story/', about: 'Who we are, how to reach us' },
-  { label: 'Donate', href: links.donate, about: 'Keep the tradition going' },
+  { label: 'Donate', href: links.donate, about: 'Support us' },
 ];

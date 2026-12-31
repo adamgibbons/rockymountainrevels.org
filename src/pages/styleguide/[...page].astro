@@ -1,6 +1,7 @@
 ---
 // Dev only: /styleguide/ shows the site's real components with the design's rules beside them.
 // The rest-parameter file name lets getStaticPaths leave the page out of the build.
+import logoHorizontal from '../../assets/logo/logo-green-horizontal.svg';
 import logoGreen from '../../assets/logo/logo-green.svg';
 import logoWhite from '../../assets/logo/logo-white.svg';
 import Button from '../../components/Button.astro';
@@ -100,8 +101,12 @@ const performances: Performance[] = [
       <h2>Logo</h2>
       <div class="grid">
         <figure>
-          <div class="logo on-white"><img src={logoGreen.src} alt="Open green logo" width="220" height="176" /></div>
-          <figcaption><strong>Open.</strong> The site header, where the page supplies the frame. At least 110px wide.</figcaption>
+          <div class="logo on-white"><img src={logoHorizontal.src} alt="Horizontal green logo" width="250" height="92" /></div>
+          <figcaption><strong>Horizontal.</strong> The site header. At least 140px wide.</figcaption>
+        </figure>
+        <figure>
+          <div class="logo on-white"><img src={logoGreen.src} alt="Stacked green logo" width="220" height="176" /></div>
+          <figcaption><strong>Stacked.</strong> The header on the narrowest phones, and tall spaces. At least 100px wide.</figcaption>
         </figure>
         <figure>
           <div class="logo on-green"><img src={logoWhite.src} alt="Reversed white logo" width="220" height="176" /></div>
@@ -233,7 +238,7 @@ const performances: Performance[] = [
       <div class="rules">
         <p>Both are live on this page. Narrow the window below 860px to see the phone header.</p>
         <p>
-          The V of the logo drops through the ink line. Four links, no dropdowns, and one gold button that changes with the season.
+          Four links, no dropdowns, and one gold button that changes with the season.
           A red diamond marks where you are. Say “Menu”: the word is easier to find than an icon. The header scrolls away with the
           page, and never covers it.
         </p>

@@ -18,10 +18,9 @@ import RevelsYear from '../RevelsYear.astro';
     <div class="thanks">
       <h1>Thank you for singing with us</h1>
       <p>
-        <em>{currentShow.title}</em> has taken its last bow. To everyone who came to {currentShow.cities}, sang along, and stood
-        in the wings: happy new year.
+        <em>{currentShow.title}</em> has taken its last bow. Stay tuned for the video and updates on our plans for 2027. <strong>Happy Hogmanay</strong>, and <strong> Welcome Yule!</strong>
       </p>
-      <Button href={links.mailingList}>Hear about the next show</Button>
+      <Button href={links.mailingList}>Join the mailing list</Button>
     </div>
   </div>
 </section>
@@ -42,8 +41,8 @@ import RevelsYear from '../RevelsYear.astro';
 <section class="next">
   <div class="next-wrap">
     <div class="next-intro">
-      <h2>What happens next</h2>
-      <p>A Revels takes most of a year to make. Dates for {currentShow.year + 1} are still to come. Join the mailing list to hear them.</p>
+      <h2>What's next</h2>
+      <p>Dates for the {currentShow.year + 1} Revels are still to come.</p>
     </div>
     <RevelsYear />
   </div>
@@ -57,7 +56,7 @@ import RevelsYear from '../RevelsYear.astro';
     </p>
     <Button variant="framed" href={show2025.video}>Watch the 2025 show</Button>
   </FramedCard>
-  <FramedCard title="Keep the tradition going">
+  <FramedCard title="Support us">
     <p>
       We’re a nonprofit dedicated to art and celebration. If the show warmed your December, a gift helps us make the next one.
     </p>

@@ -2,16 +2,15 @@
 import Button from '../components/Button.astro';
 import FramedCard from '../components/FramedCard.astro';
 import PageTitle from '../components/PageTitle.astro';
-import Photo from '../components/Photo.astro';
 import RevelsYear from '../components/RevelsYear.astro';
-import { links, site } from '../data/site';
+import { links } from '../data/site';
 import { currentShow } from '../data/shows';
 import Base from '../layouts/Base.astro';
 ---
 
 <Base
   title="Join in"
-  description="Audition for Rocky Mountain Revels or volunteer backstage. Professional artists and neighbors share our stage."
+  description="Audition for Rocky Mountain Revels. Professional artists and neighbors share our stage."
   footer={{ pattern: 'dancers' }}
 >
   <PageTitle
@@ -21,7 +20,6 @@ import Base from '../layouts/Base.astro';
     links={[
       { label: 'Auditions', href: '#auditions' },
       { label: 'The Revels year', href: '#year' },
-      { label: 'Volunteer', href: '#volunteer' },
     ]}
   />
 
@@ -47,16 +45,6 @@ import Base from '../layouts/Base.astro';
         <p>A Revels takes most of a year to make. This is roughly how it goes.</p>
       </div>
       <RevelsYear />
-    </div>
-  </section>
-
-  <section id="volunteer" class="volunteer">
-    <Photo name="2026/stick-dancers" sizes="(width < 860px) 90vw, 460px" />
-    <div class="words">
-      <h2>Rather be backstage?</h2>
-      <p>Sew, build, or hand out programs. Tell us what you like to do, and we’ll find a place for you.</p>
-      <Button variant="framed" href={`mailto:${site.email}?subject=Volunteering`}>Email us</Button>
-      <p class="address">{site.email}</p>
     </div>
   </section>
 </Base>
@@ -91,10 +79,6 @@ import Base from '../layouts/Base.astro';
       max-width: 34em;
       font-size: rem(22);
     }
-
-    .address {
-      font-size: rem(18);
-    }
   }
 
   .year {
@@ -122,27 +106,6 @@ import Base from '../layouts/Base.astro';
       flex: 2 1 min(480px, 100%);
       font-size: rem(24);
       line-height: 1.4;
-    }
-  }
-
-  .volunteer {
-    @include wrap;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 40px 72px;
-    padding-block: 104px;
-
-    img {
-      display: block;
-      flex: 0 1 460px;
-      box-sizing: border-box;
-      min-width: min(300px, 100%);
-      height: auto;
-      aspect-ratio: 0.9;
-      border: $ink-line;
-      object-fit: cover;
-      object-position: 50% 30%;
     }
   }
 </style>

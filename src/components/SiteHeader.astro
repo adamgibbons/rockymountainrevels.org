@@ -1,9 +1,11 @@
 ---
 /**
- * Four links, no dropdowns, and one gold button that changes with the season. The logo's V drops
- * through the bottom edge. The header scrolls away with the page: it never covers it.
+ * Four links, no dropdowns, and one gold button that changes with the season. The logo is the
+ * horizontal one, except on the narrowest phones, where it would be too small to read beside the
+ * buttons. The header scrolls away with the page: it never covers it.
  */
-import logo from '../assets/logo/logo-green.svg';
+import logo from '../assets/logo/logo-green-horizontal.svg';
+import stackedLogo from '../assets/logo/logo-green.svg';
 import { headerButton, nav, season as currentSeason, type Season } from '../data/site';
 import Button from './Button.astro';
 
@@ -26,7 +28,12 @@ const current = (link: string) => (path === link ? 'page' : path.startsWith(link
     document.currentScript.parentElement.dataset.menu = 'closed';
   </script>
   <div class="bar">
-    <a class="logo" href="/"><img src={logo.src} alt="Rocky Mountain Revels, home" width="140" height="112" /></a>
+    <a class="logo" href="/">
+      <picture>
+        <source media="(width < 375px)" srcset={stackedLogo.src} width={stackedLogo.width} height={stackedLogo.height} />
+        <img src={logo.src} alt="Rocky Mountain Revels, home" width={logo.width} height={logo.height} />
+      </picture>
+    </a>
     <div class="phone-actions">
       <Button small href={button}>{short}</Button>
       <Button small variant="framed" class="toggle" aria-expanded="false" aria-controls="main-menu">Menu</Button>
@@ -85,8 +92,14 @@ const current = (link: string) => (path === link ? 'page' : path.startsWith(link
     justify-content: space-between;
   }
 
-  .logo img {
-    display: block;
+  .logo {
+    flex: none;
+    align-self: center;
+
+    img {
+      display: block;
+      height: auto;
+    }
   }
 
   .item {
@@ -104,11 +117,15 @@ const current = (link: string) => (path === link ? 'page' : path.startsWith(link
   @include from($bp-header) {
     .bar {
       @include wrap;
-      height: 124px;
+      height: 104px;
     }
 
     .logo {
-      padding-top: 14px;
+      padding-top: 8px;
+
+      img {
+        width: clamp(196px, 23vw, 250px);
+      }
     }
 
     .phone-actions,
@@ -120,7 +137,7 @@ const current = (link: string) => (path === link ? 'page' : path.startsWith(link
       display: flex;
       align-items: flex-start;
       gap: clamp(18px, 2.5vw, 36px);
-      padding-top: 46px;
+      padding-top: 34px;
     }
 
     .label {
@@ -146,18 +163,22 @@ const current = (link: string) => (path === link ? 'page' : path.startsWith(link
     }
 
     .logo {
-      padding-top: 6px;
+      padding-top: 8px;
 
+      // As wide as the buttons leave room for.
       img {
-        width: 100px;
-        height: 80px;
+        width: min(180px, 100vw - 230px);
+
+        @include below(375px) {
+          width: 100px;
+        }
       }
     }
 
     .phone-actions {
       display: flex;
       gap: 10px;
-      padding-top: 18px;
+      padding-block: 18px 10px;
     }
 
     .site-header:not([data-menu]) .toggle,
