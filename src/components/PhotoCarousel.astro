@@ -1,11 +1,8 @@
 ---
 /**
- * The show photos in one strip across the full width of the screen, a slide at a time. Swipe, scroll
- * or use the arrows; without script it still scrolls. It never moves by itself.
- *
- * Wide screens show the slides in `wide`; smaller ones show the pairs in `narrow`. Both must list the
- * same photos. A photo's share of its slide follows from its shape, so slides whose shapes add up to
- * about the same total are hardly cropped.
+ * The show photos, one at a time at center stage, with the photos before and after it smaller and
+ * dimmed in the wings. It goes round in a loop. Use the buttons, the arrow keys, a swipe, or click a
+ * photo in the wings; it never moves by itself. Without script it is a plain row that scrolls.
  */
 import { photos, type PhotoName } from '../data/photos';
 import Photo from './Photo.astro';
@@ -15,55 +12,40 @@ interface Props {
 }
 const { label } = Astro.props;
 
-const wide: PhotoName[][] = [
-  ['2026/sword-dance-star', '2026/holding-hands-singing', '2026/bromley-dancers', '2026/stick-dancers'],
-  ['2026/brownies-dancers', '2026/young-players', '2026/balulalow-singers'],
-  ['2026/pair-in-spotlight', '2026/tankard-and-laughter', '2026/morris-dancers-ii'],
+// Wide and tall photos take turns, so a wide one usually has tall ones beside it.
+const order: PhotoName[] = [
+  '2026/holding-hands-singing',
+  '2026/sword-dance-star',
+  '2026/brownies-dancers',
+  '2026/tankard-and-laughter',
+  '2026/balulalow-singers',
+  '2026/bromley-dancers',
+  '2026/morris-dancers-ii',
+  '2026/young-players',
+  '2026/pair-in-spotlight',
+  '2026/stick-dancers',
 ];
-const narrow: PhotoName[][] = [
-  ['2026/sword-dance-star', '2026/holding-hands-singing'],
-  ['2026/bromley-dancers', '2026/balulalow-singers'],
-  ['2026/brownies-dancers', '2026/young-players'],
-  ['2026/pair-in-spotlight', '2026/tankard-and-laughter'],
-  ['2026/stick-dancers', '2026/morris-dancers-ii'],
-];
-
-const shape = (name: PhotoName) => photos[name].width / photos[name].height;
-const total = (slide: PhotoName[]) => slide.reduce((sum, name) => sum + shape(name), 0);
-/** The strip's own shape: the average slide's. */
-const average = (slides: PhotoName[][]) => (total(slides.flat()) / slides.length).toFixed(3);
-
-function place(name: PhotoName, slides: PhotoName[][]) {
-  const slide = slides.find((names) => names.includes(name));
-  if (!slide) throw new Error(`PhotoCarousel: ${name} is in one layout but not the other`);
-  return {
-    order: slides.flat().indexOf(name),
-    share: ((100 * shape(name)) / total(slide)).toFixed(3),
-    snap: slide[0] === name ? 'start' : 'none', // each slide's first photo is where scrolling stops
-  };
-}
-const tiles = wide.flat().map((name) => {
-  const [w, n] = [place(name, wide), place(name, narrow)];
+const slides = order.map((name) => {
+  const shape = (photos[name].width / photos[name].height).toFixed(3);
   return {
     name,
-    style:
-      `--wide-order: ${w.order}; --wide-share: ${w.share}%; --wide-snap: ${w.snap}; ` +
-      `--narrow-order: ${n.order}; --narrow-share: ${n.share}%; --narrow-snap: ${n.snap}`,
-    sizes: `(width < 860px) ${n.share}vw, ${w.share}vw`,
+    style: `--shape: ${shape}`,
+    // The same sums as --width below.
+    sizes: `(width < 860px) min(78vw, ${shape} * 72vw), min(62vw, ${shape} * 44vw, ${shape} * 640px)`,
   };
 });
 ---
 
-<div class="carousel" style={`--wide-shape: ${average(wide)}; --narrow-shape: ${average(narrow)}`}>
+<div class="carousel">
   <div class="strip" role="region" aria-label={label} tabindex="0">
-    {tiles.map((tile) => <Photo {...tile} />)}
+    {slides.map((slide) => <Photo {...slide} />)}
   </div>
   <div class="controls" hidden>
-    <button type="button" data-step="-1" aria-label="Previous photos">
+    <button type="button" data-step="-1" aria-label="Previous photo">
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M21 12H4M11 4l-8 8 8 8" /></svg>
     </button>
     <p role="status"></p>
-    <button type="button" data-step="1" aria-label="Next photos">
+    <button type="button" data-step="1" aria-label="Next photo">
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8" /></svg>
     </button>
   </div>
@@ -74,30 +56,61 @@ const tiles = wide.flat().map((name) => {
     const strip = carousel.querySelector<HTMLElement>('.strip')!;
     const controls = carousel.querySelector<HTMLElement>('.controls')!;
     const status = controls.querySelector('p')!;
-    const slideCount = () => Math.max(1, Math.round(strip.scrollWidth / strip.clientWidth));
-    const current = () => Math.round(strip.scrollLeft / strip.clientWidth);
+    const slides = [...strip.querySelectorAll('img')];
+    const count = slides.length;
+    let current = 0;
 
-    const update = () => {
-      const text = `${current() + 1} of ${slideCount()}`;
-      if (status.textContent !== text) status.textContent = text;
+    const show = (index: number) => {
+      current = (index + count) % count;
+      strip.style.setProperty('--center-shape', slides[current].style.getPropertyValue('--shape'));
+      slides.forEach((slide, i) => {
+        // Steps from center stage, the short way round: -1 and 1 are the wings.
+        const steps = ((i - current + count + count / 2) % count) - count / 2;
+        slide.dataset.place = Math.abs(steps) > 1 ? 'off' : steps ? 'wing' : 'center';
+        slide.style.setProperty('--side', String(Math.sign(steps)));
+        slide.ariaHidden = steps ? 'true' : null;
+      });
+      status.textContent = `${current + 1} of ${count}`;
     };
+
     controls.addEventListener('click', (event) => {
       const button = (event.target as Element).closest<HTMLElement>('[data-step]');
-      if (!button) return;
-      const count = slideCount();
-      const next = (current() + Number(button.dataset.step) + count) % count; // past the end, start again
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      strip.scrollTo({ left: next * strip.clientWidth, behavior: still ? 'instant' : 'smooth' });
+      if (button) show(current + Number(button.dataset.step));
     });
-    strip.addEventListener('scroll', update, { passive: true });
-    new ResizeObserver(update).observe(strip);
+    strip.addEventListener('click', (event) => {
+      const slide = event.target as HTMLElement;
+      if (slide.dataset.place === 'wing') show(slides.indexOf(slide as HTMLImageElement));
+    });
+    strip.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      show(current + step);
+    });
+
+    let touch: Touch | undefined;
+    strip.addEventListener('touchstart', (event) => {
+      touch = event.touches.length === 1 ? event.touches[0] : undefined; // two fingers are a zoom
+    }, { passive: true });
+    strip.addEventListener('touchend', (event) => {
+      if (!touch) return;
+      const x = event.changedTouches[0].clientX - touch.clientX;
+      const y = event.changedTouches[0].clientY - touch.clientY;
+      touch = undefined;
+      if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y)) show(current - Math.sign(x));
+    });
+
+    show(0);
+    strip.scrollLeft = 0;
+    strip.classList.add('staged');
     controls.hidden = false;
 
-    // Photos on later slides would otherwise only start loading once they slide into view.
+    // Otherwise a photo would only start loading once it steps on stage.
     new IntersectionObserver(
       (entries, observer) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
-        for (const img of strip.querySelectorAll('img')) img.loading = 'eager';
+        for (const slide of slides) slide.loading = 'eager';
         observer.disconnect();
       },
       { rootMargin: '400px' },
@@ -109,52 +122,86 @@ const tiles = wide.flat().map((name) => {
   @use '../styles/abstracts' as *;
 
   .strip {
+    // The room a photo may take: as large as fits, in its own shape, never cropped.
+    --max-width: 62vw;
+    --height: min(44vw, 640px);
+    --gap: clamp(12px, 2.5vw, 40px);
+
     display: flex;
+    align-items: center;
+    gap: var(--gap);
+    height: var(--height);
+    padding-block: var(--gap);
     overflow-x: auto;
-    overscroll-behavior-x: contain;
+    background: $ink; // a dark house around the lit stage
     scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    aspect-ratio: var(--shape);
-    border-block: $ink-line;
-    background: $ink;
+
+    @include below($bp-header) {
+      --max-width: 78vw;
+      --height: 72vw;
+    }
 
     // Drawn inside, or the edges of the screen would hide it.
     &:focus-visible {
       outline-offset: -4px;
       outline-color: $gold;
     }
+  }
+
+  img {
+    --width: min(var(--max-width), var(--height) * var(--shape));
+
+    flex: none;
+    box-sizing: border-box;
+    width: var(--width);
+    max-width: none;
+    height: auto;
+    scroll-snap-align: center;
+  }
+
+  .staged {
+    --wing: 0.62; // a wing photo's size, next to what it has at center stage
+    --center-width: min(var(--max-width), var(--height) * var(--center-shape));
+
+    display: grid;
+    overflow: clip;
+    touch-action: pan-y pinch-zoom;
 
     img {
-      flex: none;
-      order: var(--order);
-      box-sizing: border-box;
-      width: var(--share);
-      height: 100%;
-      border-right: $ink-line;
-      object-fit: cover;
-      object-position: 50% 20%; // faces are near the top
-      scroll-snap-align: var(--snap);
-      scroll-snap-stop: always;
-    }
+      // From the middle of the screen to the middle of a photo standing beside the center one.
+      --beside: calc(var(--center-width) / 2 + var(--gap) + var(--width) * var(--wing) / 2);
 
-    @include below($bp-header) {
-      --shape: var(--narrow-shape);
+      grid-area: 1 / 1;
+      place-self: center;
+      transition:
+        transform 0.5s ease,
+        filter 0.5s ease,
+        opacity 0.5s ease,
+        visibility 0.5s;
 
-      img {
-        --order: var(--narrow-order);
-        --share: var(--narrow-share);
-        --snap: var(--narrow-snap);
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
       }
     }
 
-    @include from($bp-header) {
-      --shape: var(--wide-shape);
+    [data-place='center'] {
+      z-index: 1;
+    }
 
-      img {
-        --order: var(--wide-order);
-        --share: var(--wide-share);
-        --snap: var(--wide-snap);
+    [data-place='wing'] {
+      transform: translateX(calc(var(--side) * var(--beside))) scale(var(--wing));
+      filter: brightness(0.6);
+      cursor: pointer;
+
+      &:hover {
+        filter: brightness(0.85);
       }
+    }
+
+    [data-place='off'] {
+      visibility: hidden;
+      transform: translateX(calc(var(--side) * (var(--beside) + var(--width) / 2))) scale(0.4);
+      opacity: 0;
     }
   }
 

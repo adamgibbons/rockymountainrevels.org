@@ -116,16 +116,7 @@ import PhotoCarousel from '../PhotoCarousel.astro';
 
   .gallery-title {
     @include wrap;
-    position: relative;
-    z-index: 1;
-
-    h2 {
-      width: fit-content;
-      margin-bottom: -3px; // A tab on the photos' top line, clear of the faces.
-      padding: 14px 28px 18px;
-      border: $ink-line;
-      background: $white;
-    }
+    padding-bottom: clamp(24px, 3vw, 40px);
   }
 
   .cards {
