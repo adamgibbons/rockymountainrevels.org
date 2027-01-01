@@ -9,7 +9,7 @@ interface Props {
 const { season = 'winter' } = Astro.props;
 
 const palettes = {
-  winter: { sky: 'var(--lapis)', ridge: '#17335F', slab: '#3A639F', shade: '#294D85', ground: 'var(--white)', jacket: '#13213B' },
+  winter: { sky: 'var(--lapis)', ridge: '#112850', slab: '#3A639F', shade: '#294D85', ground: 'var(--white)', jacket: '#13213B' },
   spring: { sky: 'var(--gold)', ridge: '#E3AC12', slab: '#C4552B', shade: '#9E3D1C', ground: '#1F5A47', jacket: 'var(--lapis)' },
 };
 const c = palettes[season];
@@ -87,7 +87,7 @@ const id = `dancers-${season}`;
   </g>
   </g>
   <g transform="translate(330 436) scale(1.35)">
-  <use href={`#${id}-gowned`} style="color: #F5C52B" />
+  <use href={`#${id}-gowned`} style="color: var(--gold)" />
   <rect x="-5" y="-164" width="10" height="13" fill="#8A5636" /><circle cx="0" cy="-174" r="15" fill="#8A5636" /><circle cx="0" cy="-193" r="9" fill="#2B1A12" /><path d="M-16 -172 A16 16 0 0 1 16 -172 Q0 -188 -16 -172Z" fill="#2B1A12" />
   </g>
   <g transform="translate(497 436) scale(1.35)">
@@ -99,11 +99,11 @@ const id = `dancers-${season}`;
   <circle cx="0" cy="-120" r="14" fill="#C98F68" /><path d="M-15 -118 A15 15 0 0 1 15 -118 Q0 -134 -15 -118Z" fill="#3A2418" /><circle cx="-15" cy="-124" r="6" fill="#3A2418" /><circle cx="15" cy="-124" r="6" fill="#3A2418" />
   </g>
   <g transform="translate(831 436) scale(1.35)">
-  <use href={`#${id}-gowned`} style="color: #C0272D" />
+  <use href={`#${id}-gowned`} style="color: var(--madder)" />
   <rect x="-5" y="-164" width="10" height="13" fill="#F0C9A8" /><circle cx="0" cy="-174" r="15" fill="#F0C9A8" /><path d="M-17 -168 A17 17 0 0 1 17 -168 Q12 -186 0 -184 Q-12 -186 -17 -168Z" fill="#E4E8EE" /><circle cx="0" cy="-193" r="7" fill="#E4E8EE" />
   </g>
   <g transform="translate(998 436) scale(1.35)">
-  <use href={`#${id}-kilted`} style="color: #F5C52B" />
+  <use href={`#${id}-kilted`} style="color: var(--gold)" />
   <rect x="-5" y="-164" width="10" height="13" fill="#6E432A" /><circle cx="0" cy="-174" r="15" fill="#6E432A" /><ellipse cx="0" cy="-187" rx="20" ry="7" fill="var(--madder)" /><circle cx="0" cy="-195" r="5" fill="#F3F6FA" />
   </g>
   <g transform="translate(1165 436) scale(1.35)">
