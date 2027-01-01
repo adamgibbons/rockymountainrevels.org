@@ -1,6 +1,7 @@
 ---
 import Button from '../components/Button.astro';
 import PageTitle from '../components/PageTitle.astro';
+import Photo from '../components/Photo.astro';
 import RevelsYear from '../components/RevelsYear.astro';
 import { links } from '../data/site';
 import { currentShow } from '../data/shows';
@@ -14,8 +15,7 @@ import Base from '../layouts/Base.astro';
   <PageTitle
     title="Join Us"
     intro="Professional artists and neighbors share our stage to sing, dance, act, and be merry."
-    photo="2026/dancers-pipes"
-    focus="76% 40%"
+    ground="gold"
     links={[
       { label: 'Auditions', href: '#auditions' },
       { label: 'The Revels year', href: '#year' },
@@ -30,6 +30,9 @@ import Base from '../layouts/Base.astro';
         Join the mailing list to be notified when we make that announcement.
       </p>
       <Button href={links.mailingList}>Join the mailing list</Button>
+    </div>
+    <div class="photo">
+      <Photo name="2026/dancers-pipes" sizes="(width < 1000px) 90vw, 600px" />
     </div>
     {/* <FramedCard title="May 2027" kind="audition" as="h3">
       <p>Boulder, Colorado</p>
@@ -58,7 +61,8 @@ import Base from '../layouts/Base.astro';
     @include wrap;
     display: flex;
     flex-wrap: wrap;
-    gap: 72px;
+    align-items: center;
+    gap: 48px 72px;
     padding-block: 104px;
 
     > :global(.card) {
@@ -76,6 +80,19 @@ import Base from '../layouts/Base.astro';
     p {
       max-width: 34em;
       font-size: rem(22);
+    }
+  }
+
+  .photo {
+    flex: 1 1 min(420px, 100%);
+    min-width: 0;
+
+    img {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      height: auto;
+      border: $ink-line;
     }
   }
 

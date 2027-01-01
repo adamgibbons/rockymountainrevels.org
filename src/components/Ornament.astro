@@ -1,12 +1,12 @@
 ---
 /**
- * Sun, moon, star, holly and bell mark the turning year: flat, cut-paper shapes in two colors.
+ * Sun, moon, star, holly, bell and snowflake mark the turning year: flat, cut-paper shapes in two colors.
  * They are decoration, never buttons.
  */
 type Color = 'green' | 'gold' | 'madder' | 'lapis' | 'ink' | 'leaf' | 'white';
 
 interface Props {
-  name: 'sun' | 'moon' | 'star' | 'holly' | 'bell';
+  name: 'sun' | 'moon' | 'star' | 'holly' | 'bell' | 'snowflake';
   color: Color;
   /** The color behind it, which shows through the cut lines of the sun and bell. */
   ground: Color;
@@ -25,6 +25,13 @@ const cut = `var(--${ground})`;
       <path d="M48.0 2.0 L52.9 23.5 L65.6 5.5 L61.9 27.2 L80.5 15.5 L68.8 34.1 L90.5 30.4 L72.5 43.1 L94.0 48.0 L72.5 52.9 L90.5 65.6 L68.8 61.9 L80.5 80.5 L61.9 68.8 L65.6 90.5 L52.9 72.5 L48.0 94.0 L43.1 72.5 L30.4 90.5 L34.1 68.8 L15.5 80.5 L27.2 61.9 L5.5 65.6 L23.5 52.9 L2.0 48.0 L23.5 43.1 L5.5 30.4 L27.2 34.1 L15.5 15.5 L34.1 27.2 L30.4 5.5 L43.1 23.5Z" />
       <circle cx="48" cy="48" r="21" stroke={cut} stroke-width="4" />
     </>
+  )}
+  {name === 'snowflake' && (
+    <g fill="none" stroke={`var(--${color})`} stroke-width="6.5">
+      {[0, 60, 120, 180, 240, 300].map((turn) => (
+        <path transform={`rotate(${turn} 48 48)`} d="M48 48V2M35.5 8.5L48 21L60.5 8.5M39 25L48 34L57 25" />
+      ))}
+    </g>
   )}
   {name === 'moon' && <path d="M60 6 A43 43 0 1 0 90 62 A35 35 0 1 1 60 6Z" />}
   {name === 'star' && (

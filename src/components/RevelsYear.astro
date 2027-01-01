@@ -5,12 +5,12 @@ import Ornament from './Ornament.astro';
 
 <div class="year">
   <div class="spring">
-    <Ornament name="star" color="ink" ground="gold" />
+    <Ornament name="star" color="gold" ground="green" />
     <h3>Spring</h3>
     <p>Auditions are held in May.</p>
   </div>
   <div class="summer">
-    <Ornament name="sun" color="gold" ground="green" />
+    <Ornament name="sun" color="ink" ground="gold" />
     <h3>Late summer</h3>
     <p>Rehearsals begin.</p>
   </div>
@@ -20,7 +20,7 @@ import Ornament from './Ornament.astro';
     <p>Tickets go on sale.</p>
   </div>
   <div class="december">
-    <Ornament name="bell" color="gold" ground="madder" />
+    <Ornament name="snowflake" color="gold" ground="madder" />
     <h3>December</h3>
     <p>Performances in Denver and Boulder.</p>
   </div>
@@ -51,11 +51,11 @@ import Ornament from './Ornament.astro';
   }
 
   .spring {
-    @include ground($gold);
+    @include ground($green, $white, $gold);
   }
 
   .summer {
-    @include ground($green, $white, $gold);
+    @include ground($gold);
   }
 
   .october {

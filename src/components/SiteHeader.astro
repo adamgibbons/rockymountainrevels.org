@@ -35,7 +35,7 @@ const current = (link: string) => (path === link ? 'page' : path.startsWith(link
       </picture>
     </a>
     <div class="phone-actions">
-      <Button small href={button}>{short}</Button>
+      {short && <Button small href={button}>{short}</Button>}
       <Button small variant="framed" class="toggle" aria-expanded="false" aria-controls="main-menu">Menu</Button>
     </div>
     <nav id="main-menu" aria-label="Main">

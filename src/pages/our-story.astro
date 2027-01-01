@@ -4,6 +4,7 @@ import FramedCard from '../components/FramedCard.astro';
 import GreatInitial from '../components/GreatInitial.astro';
 import JoinBand from '../components/JoinBand.astro';
 import PageTitle from '../components/PageTitle.astro';
+import Photo from '../components/Photo.astro';
 import { links, site } from '../data/site';
 import Base from '../layouts/Base.astro';
 ---
@@ -36,6 +37,7 @@ import Base from '../layouts/Base.astro';
           performers, and audiences of all ages.
         </p>
       </div>
+      <Photo name="2026/balulalow-singers" sizes="(width < 1000px) 90vw, 560px" />
       <div id="revels">
         <h2>Where Revels comes from</h2>
         <p>
@@ -44,6 +46,7 @@ import Base from '../layouts/Base.astro';
         </p>
         <a href={links.nationalRevels}>Read about the national Revels</a>
       </div>
+      <Photo name="2026/brownies-dancers" sizes="(width < 1000px) 90vw, 560px" />
     </div>
   </section>
 
@@ -55,7 +58,7 @@ import Base from '../layouts/Base.astro';
     </FramedCard>
     <FramedCard title="Support us">
       <p>We’re a 501(c)(3) nonprofit dedicated to art and celebration. A gift helps us make the next show.</p>
-      <Button variant="framed" href={links.donate}>Donate</Button>
+      <Button variant="framed" href="/donate/">Donate</Button>
     </FramedCard>
   </section>
 
@@ -78,8 +81,21 @@ import Base from '../layouts/Base.astro';
     @include wrap;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
-    gap: 72px;
+    align-items: center;
+    gap: 48px 72px;
     padding-block: 88px 96px;
+
+    @include from($bp-header) {
+      row-gap: 72px;
+    }
+
+    img {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      height: auto;
+      border: $ink-line;
+    }
 
     p {
       max-width: 62ch;

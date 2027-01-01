@@ -1,0 +1,97 @@
+---
+import Button from '../components/Button.astro';
+import FramedCard from '../components/FramedCard.astro';
+import JoinBand from '../components/JoinBand.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Photo from '../components/Photo.astro';
+import { links, site } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Donate" description="Rocky Mountain Revels is a 501(c)(3) nonprofit. A gift helps us make the next show.">
+  <PageTitle title="Donate" intro="If the show warmed your December, a gift helps us make the next one." ground="gold" />
+
+  <section class="give">
+    <div class="photo">
+      <Photo name="2026/holding-hands-singing" sizes="(width < 1000px) 90vw, 650px" />
+    </div>
+    <div class="words">
+      <h2>Make a gift</h2>
+      <p>
+        Your gift helps us keep bringing theater to our community. It also supports the professional musicians, actors and
+        technicians who make the show with us.
+      </p>
+      <Button href={links.donate}>Donate online</Button>
+    </div>
+  </section>
+
+  <section class="more">
+    <div class="more-wrap">
+      <FramedCard title="Who we are" kind="news">
+        <p>{site.name} is a 501(c)(3) nonprofit dedicated to art and celebration. We’ve been part of Boulder since 2000.</p>
+        <Button variant="framed" href="/our-story/">Read our story</Button>
+      </FramedCard>
+      <FramedCard title="Questions?" kind="news">
+        <p>Write to us with any questions about giving.</p>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p>{site.name}<br />{site.address[0]}<br />{site.address[1]}</p>
+      </FramedCard>
+    </div>
+  </section>
+
+  <JoinBand />
+</Base>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  .give {
+    @include wrap;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px 72px;
+    padding-block: 88px 96px;
+  }
+
+  .photo {
+    flex: 3 1 min(480px, 100%);
+    min-width: 0;
+
+    img {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      height: auto;
+      border: $ink-line;
+    }
+  }
+
+  .words {
+    display: flex;
+    flex: 2 1 min(320px, 100%);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+
+    p {
+      font-size: rem(22);
+    }
+  }
+
+  h2 {
+    @include section-heading;
+  }
+
+  .more {
+    @include ground($leaf);
+  }
+
+  .more-wrap {
+    @include wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(356px, 100%), 1fr));
+    gap: 56px;
+    padding-block: 104px 88px;
+  }
+</style>

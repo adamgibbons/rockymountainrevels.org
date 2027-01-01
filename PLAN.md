@@ -62,7 +62,7 @@ src/components/  SiteHeader  SiteFooter  Button  Photo  PatternBand  Dancers  Or
                  PerformanceList  FramedCard  JoinBand  PageTitle
                  RevelsYear  GreatInitial
 src/components/home/  Home.astro  HomeShowSeason.astro  HomeAfterShow.astro
-src/pages/  index  shows  join-in  our-story  404
+src/pages/  index  shows  join  our-story  404
 src/pages/preview/[season].astro   dev only; getStaticPaths returns [] in production
 src/pages/styleguide/[...page].astro   dev only, in the same way
 ```
@@ -81,11 +81,11 @@ src/pages/styleguide/[...page].astro   dev only, in the same way
 
 They use styleguide components and "Page order" guidance, with facts only from the design or the current public site. Unknown facts are omitted, not shown as placeholders, and listed for follow-up when the build is done.
 
-- **Shows:** the 2026 show, performance list, the story (from the ticket announcement), then past shows with the 2025 video.
+- **Shows:** the 2026 show, performance list, then past shows with the 2025 video.
 - **Join in:** auditions (next date to be announced; 2026's were May 9 at Trinity Lutheran) and the shape of the year. The volunteering section was removed 2026-12-30.
 - **Our story:** opens with the great initial E, then how ours began (2000), where Revels comes from (Cambridge, 1971), contact.
 
-The home pages' `#` links go to `/join-in/`. Donate goes straight to PayPal, as drawn.
+The home pages' `#` links go to `/join/`. Donate goes to `/donate/` (added 2026-12-31), whose button opens the online donation page.
 
 ## Docs
 

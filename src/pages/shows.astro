@@ -3,7 +3,6 @@ import FramedCard from '../components/FramedCard.astro';
 import JoinBand from '../components/JoinBand.astro';
 import PageTitle from '../components/PageTitle.astro';
 import PerformanceList from '../components/PerformanceList.astro';
-import Photo from '../components/Photo.astro';
 import { season } from '../data/site';
 import { currentShow, pastShows } from '../data/shows';
 import Base from '../layouts/Base.astro';
@@ -12,14 +11,13 @@ const over = season === 'after';
 const { title, year, cities, dates, performances } = currentShow;
 ---
 
-<Base title="Shows" description={`${title}, ${dates}, in ${cities}: performances, the story, and past Rocky Mountain Revels shows.`}>
+<Base title="Shows" description={`${title}, ${dates}, in ${cities}: performances and past Rocky Mountain Revels shows.`}>
   <PageTitle
     title="Shows"
     intro="Each December, a full holiday production drawn from a different tradition."
     ground="lapis"
     links={[
       { label: over ? `The ${year} show` : 'This year’s show', href: '#this-year' },
-      { label: 'The story', href: '#story' },
       { label: 'Past shows', href: '#past-shows' },
     ]}
   />
@@ -37,38 +35,23 @@ const { title, year, cities, dates, performances } = currentShow;
     <div id="performances" class="list"><PerformanceList performances={performances} past={over} as="h3" /></div>
   </section>
 
-  <section id="story" class="story">
-    <div class="story-wrap">
-      <div class="photos">
-        <Photo class="wide" name="2026/dancers-pipes" sizes="(width < 1000px) 90vw, 720px" />
-        <Photo name="2026/pair-in-spotlight" sizes="(width < 1000px) 44vw, 350px" />
-        <Photo name="2026/tankard-and-laughter" sizes="(width < 1000px) 44vw, 350px" />
-      </div>
-      <div class="words">
-        <h2>The story</h2>
-        <p>
-          In Scotland, the people of a lairdship must use their own ingenuity to keep their seasonal celebrations going. There’s
-          singing, dancing and a drinking ox, among much merriment and warmth.
-        </p>
-      </div>
-    </div>
-  </section>
-
   <section id="past-shows" class="past">
-    <h2>Past shows</h2>
-    <ol role="list">
-      {pastShows.map(({ year, title, about, video }) => (
-        <li>
-          <svg class="marker" aria-hidden="true" width="28" height="36" viewBox="0 0 28 36">
-            <path d="M14 3 L25.5 18 L14 33 L2.5 18Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="3" />
-          </svg>
-          <FramedCard title={String(year)} kind="news" as="h3">
-            <p class="past-title"><strong>{title}</strong><br />{about}</p>
-            {video && <a href={video}>Watch the {year} show</a>}
-          </FramedCard>
-        </li>
-      ))}
-    </ol>
+    <div class="past-wrap">
+      <h2>Past shows</h2>
+      <ol role="list">
+        {pastShows.map(({ year, title, about, video }) => (
+          <li>
+            <svg class="marker" aria-hidden="true" width="28" height="36" viewBox="0 0 28 36">
+              <path d="M14 3 L25.5 18 L14 33 L2.5 18Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="3" />
+            </svg>
+            <FramedCard title={String(year)} kind="news" as="h3">
+              <p class="past-title"><strong>{title}</strong><br />{about}</p>
+              {video && <a href={video}>Watch the {year} show</a>}
+            </FramedCard>
+          </li>
+        ))}
+      </ol>
+    </div>
   </section>
 
   <JoinBand />
@@ -107,60 +90,21 @@ const { title, year, cities, dates, performances } = currentShow;
     min-width: 0;
   }
 
-  .story {
-    @include ground($leaf);
-  }
+  .past {
+    @include ground(#efefef); // light gray
 
-  .story-wrap {
-    @include wrap;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 40px 72px;
-    padding-block: 88px 96px;
-  }
-
-  .photos {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    flex: 2 1 min(560px, 100%);
-    gap: clamp(12px, 2vw, 28px);
-    min-width: 0;
-
-    img {
-      display: block;
-      box-sizing: border-box;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 0.9;
-      border: $ink-line;
-      object-fit: cover;
-    }
-
-    .wide {
-      grid-column: 1 / -1;
-      aspect-ratio: 1.663;
-    }
-  }
-
-  .words {
-    display: flex;
-    flex: 1 1 min(300px, 100%);
-    flex-direction: column;
-    gap: 18px;
-
-    p {
-      font-size: rem(22);
+    :global(.card) {
+      background: $white;
     }
   }
 
   // A timeline: the axis runs down the left on phones and down the middle on wide screens, where
   // the shows alternate sides, starting on the right beside the heading.
-  .past {
+  .past-wrap {
     @include wrap;
     display: grid;
     gap: 56px;
-    padding-block: 104px;
+    padding-block: 88px 104px;
 
     ol {
       position: relative;

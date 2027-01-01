@@ -10,12 +10,7 @@ import Button from './Button.astro';
 
 <footer>
   <div class="inner">
-    <img class="logo" src={logo.src} alt="Rocky Mountain Revels" width="210" height="168" loading="lazy" />
-    <div class="news">
-      <h2>Stay in touch</h2>
-      <p>Audition dates, ticket sales and news, by email.</p>
-      <Button href={links.mailingList}>Join the mailing list</Button>
-    </div>
+    <img src={logo.src} alt="Rocky Mountain Revels" width="210" height="168" loading="lazy" />
     <nav aria-label="Footer">
       {nav.map(({ label, href }) => <a href={href}>{label}</a>)}
     </nav>
@@ -23,6 +18,11 @@ import Button from './Button.astro';
       <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
       <p>{site.address[0]}<br />{site.address[1]}</p>
       <p>A 501(c)(3) nonprofit, and part of the <a href={links.nationalRevels}>national Revels family</a>.</p>
+    </div>
+    <div class="news">
+      <h2>Stay in touch</h2>
+      <p>Audition dates, ticket sales and news, by email.</p>
+      <Button href={links.mailingList}>Join the mailing list</Button>
     </div>
   </div>
 </footer>
@@ -39,19 +39,23 @@ import Button from './Button.astro';
 
   .inner {
     @include wrap;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 48px 64px;
+    display: grid;
+    gap: 48px 32px;
     padding-block: 64px;
-  }
 
-  .logo {
-    flex: 0 0 210px;
+    // Stacked on phones, then halves, then one row.
+    @include from(600px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include from(1200px) {
+      // Logo 1/4, menu 1/8; contact and Stay in touch share the rest equally.
+      grid-template-columns: minmax(0, 4fr) minmax(0, 2fr) repeat(2, minmax(0, 5fr));
+    }
   }
 
   .news {
     display: flex;
-    flex: 2 1 min(320px, 100%);
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
@@ -63,7 +67,6 @@ import Button from './Button.astro';
 
   nav {
     display: flex;
-    flex: 0 1 130px;
     flex-direction: column;
 
     a {
@@ -74,7 +77,6 @@ import Button from './Button.astro';
 
   .contact {
     display: flex;
-    flex: 1 1 260px;
     flex-direction: column;
     gap: 10px;
   }

@@ -22,18 +22,18 @@ export const links = {
   nationalRevels: 'https://revels.org/about/',
 };
 
-/** The gold button in the header. `short` is its label on phones. */
-export const headerButton: Record<Season, { label: string; short: string; href: string }> = {
+/** The gold button in the header. `short` is its label on phones; without one, phones don't show it. */
+export const headerButton: Record<Season, { label: string; short?: string; href: string }> = {
   show: { label: 'Buy tickets', short: 'Tickets', href: '/shows/#performances' },
-  after: { label: 'Get news by email', short: 'Get news', href: links.mailingList },
+  after: { label: 'Get news by email', href: links.mailingList },
 };
 
 /** The main menu, also in the footer. `about` appears in the phone menu. */
 export const nav = [
   { label: 'Shows', href: '/shows/', about: 'Dates, tickets, past shows' },
-  { label: 'Join Us', href: '/join-in/', about: 'Auditions and the Revels year' },
+  { label: 'Join Us', href: '/join/', about: 'Auditions and the Revels year' },
   { label: 'Our Story', href: '/our-story/', about: 'Who we are, how to reach us' },
-  { label: 'Donate', href: links.donate, about: 'Support us' },
+  { label: 'Donate', href: '/donate/', about: 'Support us' },
   // Only while running `npm run dev`. The page isn't in the build either.
   ...(import.meta.env.DEV ? [{ label: 'Styleguide', href: '/styleguide/', about: 'Dev only' }] : []),
 ];
