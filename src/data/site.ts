@@ -18,7 +18,7 @@ export const site = {
 
 export const links = {
   mailingList: 'https://lp.constantcontactpages.com/sl/63Zi6zi/rockymountainrevelsnews',
-  donate: 'https://www.paypal.com/ncp/payment/KDSKTRR2BUX3U',
+  donate: 'https://donate.stripe.com/eVqbJ04c927j3dAcRc8AE00',
   nationalRevels: 'https://revels.org/about/',
 };
 
