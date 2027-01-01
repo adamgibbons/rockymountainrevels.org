@@ -21,6 +21,14 @@ To replace a photo, give the new one a new name, or browsers may keep showing th
 
 `npm run images:check` fails if a photo the site uses is missing. Photos show in `npm run dev` but not in `npm run preview`, because they aren't part of the build.
 
+## To add or change a past show
+
+Past shows are in `pastShows` in `src/data/shows.ts`, newest first. Each has a year, title, description, YouTube links and a gallery, and gets its own page at `/shows/<year>/`.
+
+The current show gets its page too, once `season` in `src/data/site.ts` is `'after'`. Its description, videos and gallery are in `currentShow`. When the next show replaces it there, move it to the top of `pastShows`.
+
+For the gallery, add the photos as above, then list their names in order: `gallery: ['2025/radio-singers', '2025/finale']`. The photo section appears once there is at least one.
+
 ## To deploy
 
 The site is served from a private S3 bucket, `rockymountainrevels-org`, through CloudFront.

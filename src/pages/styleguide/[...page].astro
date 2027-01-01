@@ -14,6 +14,7 @@ import PageTitle from '../../components/PageTitle.astro';
 import PatternBand from '../../components/PatternBand.astro';
 import PerformanceList from '../../components/PerformanceList.astro';
 import Photo from '../../components/Photo.astro';
+import PhotoGallery from '../../components/PhotoGallery.astro';
 import RevelsYear from '../../components/RevelsYear.astro';
 import type { PatternName } from '../../data/patterns';
 import { photos, type PhotoName } from '../../data/photos';
@@ -231,6 +232,8 @@ const performances: Performance[] = [
         </figure>
       ))}
     </div>
+    <p class="wrap small label"><strong>Gallery.</strong> The photo section of a past show’s page.</p>
+    <div class="wrap"><PhotoGallery names={Object.keys(photos) as PhotoName[]} /></div>
   </section>
 
   <section id="header-and-footer" class="leaf">

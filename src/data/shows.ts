@@ -1,3 +1,6 @@
+import type { PhotoName } from './photos';
+import { season } from './site';
+
 export interface Performance {
   /** Local start time with its UTC offset, e.g. 2026-12-16T19:00-07:00. */
   start: string;
@@ -15,6 +18,24 @@ export const currentShow = {
   cities: 'Denver and Boulder',
   dates: 'December 16–22, 2026',
   invitation: 'Pipes, fiddles, Highland dancing, and a chorus of all ages. You’ll be singing too.',
+  // For its own page, which appears once the season is over. Add the video here when it is ready.
+  description: 'Pipes, fiddles, Highland dancing, and a chorus of all ages.',
+  videos: [],
+  gallery: [
+    '2026/storyteller-and-cast',
+    '2026/singers-hands-joined',
+    '2026/sword-dance-star',
+    '2026/pair-in-spotlight',
+    '2026/young-players',
+    '2026/tankard-and-laughter',
+    '2026/stick-dancers',
+    '2026/holding-hands-singing',
+    '2026/bromley-dancers',
+    '2026/brownies-dancers',
+    '2026/balulalow-singers',
+    '2026/morris-dancers-ii',
+    '2026/dancers-pipes',
+  ],
   performances: [
     {
       start: '2026-12-16T19:00-07:00',
@@ -27,38 +48,78 @@ export const currentShow = {
     { start: '2026-12-21T19:00-07:00', place: 'Dairy Arts Center, Boulder', tickets: dairy('2026-12-21'), availability: 'open' },
     { start: '2026-12-22T14:00-07:00', place: 'Dairy Arts Center, Boulder', tickets: dairy('2026-12-22'), availability: 'soldOut' },
   ] satisfies Performance[] as Performance[],
-};
+} satisfies PastShow & Record<string, unknown>;
 
-export const show2025 = {
-  // The show before the current one. Its video is the best answer to "What is a Revels?"
-  title: 'The Extremely Wonderful New York Holiday Show',
-  year: 2025,
-  about: 'A 1940s-style radio show.',
-  video: 'https://www.youtube.com/watch?v=SrmjhFh__Hk',
-};
-
+/** A show with its own page, at /shows/<year>/. */
 export interface PastShow {
   year: number;
   title: string;
-  about: string;
-  /** Leave out if there is no video. */
-  video?: string;
+  description: string;
+  /** YouTube links, in order. Empty if there is no video. */
+  videos: string[];
+  /** Photos from src/data/photos.ts, in order. While it is empty, the page has no photo section. */
+  gallery: PhotoName[];
 }
+
+export const show2025 = {
+  // The show before the current one. Its video is the best answer to "What is a Revels?"
+  year: 2025,
+  title: 'The Extremely Wonderful New York Holiday Show',
+  description: 'A 1940s-style radio show.',
+  videos: ['https://www.youtube.com/watch?v=SrmjhFh__Hk'],
+  gallery: [
+    '2025/5O2A8970_DxO',
+    '2025/5O2A9212_DxO',
+    '2025/5O2A9045_DxO',
+    '2025/5O2A9072_DxO',
+    '2025/5O2A9319_DxO',
+    '2025/5O2A9349_DxO',
+    '2025/5O2A9447_DxO',
+    '2025/5O2A9863_DxO',
+    '2025/polka',
+    '2025/5O2A9214_DxO',
+  ],
+} satisfies PastShow;
 
 /** Newest first. */
 export const pastShows: PastShow[] = [
   show2025,
-  // TODO: placeholders. Fill these in, or delete them, before the site goes live.
   {
     year: 2024,
-    title: "Ghosts of Hillbert's Hotel",
-    about: "The ghosts of Hilbert's Hotel and their mortal caretakers gather in a historic Colorado mountain town to sing, dance, and celebrate the return of longer days, while trying to save the property from a new owner planning to tear it down.",
-    video: 'https://www.youtube.com/watch?v=j2pCv1gL_3U',
+    title: "The Ghosts of Hilbert's Hotel",
+    description: "The ghosts of Hilbert's Hotel and their mortal caretakers gather in a historic Colorado mountain town to sing, dance, and celebrate the return of longer days, while trying to save the property from a new owner planning to tear it down.",
+    videos: ['https://www.youtube.com/watch?v=0uK5VXAd11g', 'https://www.youtube.com/watch?v=1M6v1YYeW74'],
+    gallery: [
+      '2024/5O2A9186_DxO',
+      '2024/5O2A0029_DxO',
+      '2024/5O2A0141_DxO',
+      '2024/5O2A0464_DxO',
+      '2024/5O2A0864_DxO',
+      '2024/5O2A0953_DxO',
+      '2024/5O2A9154_DxO',
+      '2024/5O2A9633_DxO',
+      '2024/5O2A9204_DxO',
+      '2024/5O2A9372_DxO',
+    ],
   },
   {
     year: 2023,
     title: 'The Tower of London',
-    about: 'Olde England, plus Scrooge, Sweeney Todd, King Charles III, and five Spice Girls.',
-    video: 'https://www.youtube.com/watch?v=cojp6trJHOY',
+    description: 'Olde England, plus Scrooge, Sweeney Todd, King Charles III, and five Spice Girls.',
+    videos: ['https://www.youtube.com/watch?v=cojp6trJHOY'],
+    gallery: [
+      '2023/D77A4297_DxO',
+      '2023/D77A3494_DxO',
+      '2023/D77A3573_DxO',
+      '2023/D77A3832_DxO',
+      '2023/D77A3628_DxO',
+      '2023/D77A3894_DxO',
+      '2023/D77A3856_DxO',
+      '2023/D77A4351_DxO',
+      '2023/D77A3834_DxO',
+    ],
   },
 ];
+
+/** Every show with a page: the past ones, and the current one once its season is over. */
+export const showPages: PastShow[] = season === 'after' ? [currentShow, ...pastShows] : pastShows;

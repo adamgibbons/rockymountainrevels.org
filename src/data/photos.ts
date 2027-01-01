@@ -71,6 +71,161 @@ export const photos = {
     height: 1443,
     alt: 'Two dancers in tartan skirts and laced bodices step out with hands on hips, one foot pointed, while a piper in a tall feather bonnet plays behind them',
   },
+  '2025/5O2A8970_DxO': {
+    width: 2400,
+    height: 1914,
+    alt: 'Beside a vintage microphone, a woman in a polka-dot skirt and a man in a fedora and red brocade vest strut across the stage, hands to their ears',
+  },
+  '2025/5O2A9212_DxO': {
+    width: 2400,
+    height: 1443,
+    alt: 'A man in an army uniform stands at attention among the chorus in 1940s dress, under signs reading “On air” and “Laugh”',
+  },
+  '2025/5O2A9045_DxO': {
+    width: 2400,
+    height: 2086,
+    alt: 'Four singers in full skirts, two with their hands to their heads, in front of a sign reading “Laugh”',
+  },
+  '2025/5O2A9072_DxO': {
+    width: 2400,
+    height: 1889,
+    alt: 'A man in a white vest sings with arms spread, surrounded by waiters in red and black holding trays of drinks',
+  },
+  '2025/5O2A9319_DxO': {
+    width: 1227,
+    height: 2400,
+    alt: 'A man in a red top hat, bow tie and pale blue suit points offstage beside a vintage microphone',
+  },
+  '2025/5O2A9349_DxO': {
+    width: 2400,
+    height: 1579,
+    alt: 'Two step dancers, one in a red dress and one in a tweed jacket and flat cap, dance on boards while the cast looks on',
+  },
+  '2025/5O2A9447_DxO': {
+    width: 2400,
+    height: 1772,
+    alt: 'In the dark under an “On air” sign, a ring of dancers raise their swords to meet in the middle',
+  },
+  '2025/5O2A9863_DxO': {
+    width: 2400,
+    height: 1434,
+    alt: 'The cast in red vests and aprons sings and claps, some with their arms thrown high, beneath the “On air” and “Laugh” signs',
+  },
+  '2025/polka': {
+    width: 1899,
+    height: 2400,
+    alt: 'A woman in a polka-dot skirt and a man in a fedora and brocade vest dance a polka side by side',
+  },
+  '2025/5O2A9214_DxO': {
+    width: 2400,
+    height: 1613,
+    alt: 'A man in an army uniform sings out, with the chorus in 1940s dress singing behind him',
+  },
+  '2024/5O2A9186_DxO': {
+    width: 2400,
+    height: 1499,
+    alt: 'Couples waltz across a hotel lobby, in ball gowns, tailcoats, army uniforms and mountain-town skirts',
+  },
+  '2024/5O2A0029_DxO': {
+    width: 2400,
+    height: 1941,
+    alt: 'Two dancers in bonnets and long calico skirts step high with sticks on their shoulders, between children in a top hat and white dresses',
+  },
+  '2024/5O2A0141_DxO': {
+    width: 1911,
+    height: 2400,
+    alt: 'Three women in 1940s dress, in green ruffles, polka dots and red, sing together',
+  },
+  '2024/5O2A0464_DxO': {
+    width: 2400,
+    height: 1543,
+    alt: 'A young player in overalls and a flat cap stands alone at the front of the stage, with the cast in a half circle behind',
+  },
+  '2024/5O2A0864_DxO': {
+    width: 2400,
+    height: 1544,
+    alt: 'In purple light, a dancer in a teal suit and goggles leans far back between two figures holding glowing globes, while someone lies on the floor in front',
+  },
+  '2024/5O2A0953_DxO': {
+    width: 2400,
+    height: 1935,
+    alt: 'In a pool of light, a dancer in a magenta ball gown and another in overalls cross sticks high with the rest of their set',
+  },
+  '2024/5O2A9154_DxO': {
+    width: 2400,
+    height: 1517,
+    alt: 'Three women in 1940s dresses and three men in army uniform sing in a line in the hotel lobby',
+  },
+  '2024/5O2A9633_DxO': {
+    width: 2400,
+    height: 1471,
+    alt: 'A figure in a dark cape and another in a green fur-trimmed robe both point at a loaf held between a curly-haired innkeeper and a shaggy beast',
+  },
+  '2024/5O2A9204_DxO': {
+    width: 2400,
+    height: 2345,
+    alt: 'Two couples promenade toward the audience, one in a magenta gown and tailcoat, the other in a red dress and army uniform',
+  },
+  '2024/5O2A9372_DxO': {
+    width: 2400,
+    height: 1455,
+    alt: 'The cast sings together, young and grown, in party dresses, a kilt, army uniform and a reindeer sweater',
+  },
+  '2023/D77A4297_DxO': {
+    width: 2000,
+    height: 1299,
+    alt: 'The whole cast gathers on stage in Tudor gowns, doublets and a jester’s cap, children in front and a suit of armor at the side',
+  },
+  '2023/D77A3494_DxO': {
+    width: 2000,
+    height: 1353,
+    alt: 'A young man in modern clothes holds a mop, with the court in velvet and brocade in a line behind him and castle windows above',
+  },
+  '2023/D77A3573_DxO': {
+    width: 2000,
+    height: 1353,
+    alt: 'Ladies of the court in velvet gowns, two seated on the floor, gather beside a golden suit of armor',
+  },
+  '2023/D77A3832_DxO': {
+    width: 1670,
+    height: 2000,
+    alt: 'A man in a gold doublet and plumed hat raises a hand in alarm beside a woman in a green gown and veil',
+  },
+  '2023/D77A3628_DxO': {
+    width: 2000,
+    height: 1268,
+    alt: 'Five singers in jewel-colored Tudor gowns and headdresses sing in a line',
+  },
+  '2023/D77A3894_DxO': {
+    width: 2000,
+    height: 1297,
+    alt: 'Morris dancers in white, with green and gold sashes and bells at their knees, leap and wave handkerchiefs',
+  },
+  '2023/D77A3856_DxO': {
+    width: 2000,
+    height: 1058,
+    alt: 'Young players in Tudor gowns hold hands in a line with arms stretched wide, while others kneel between them',
+  },
+  '2023/D77A4351_DxO': {
+    width: 1604,
+    height: 2000,
+    alt: 'A young woman in a bonnet and shawl leans on the shoulder of a young man in a top hat and red scarf',
+  },
+  '2023/D77A3834_DxO': {
+    width: 2000,
+    height: 1097,
+    alt: 'The ladies of the court sing beside a golden suit of armor, while a man in a gold doublet looks out from the far side of the stage',
+  },
+  rms: {
+    width: 1200,
+    height: 771,
+    alt: 'Eight dancers in caps, vests and long skirts pose with sticks in front of a ship’s life ring',
+  },
+  'who-are-we': {
+    width: 1200,
+    height: 827,
+    alt: 'Children in flat caps, shawls and braids, with paper tags around their necks, stand in a crowd; one holds a rag doll and one a toy made of twigs',
+  },
 } satisfies Record<string, { width: number; height: number; alt: string }>;
 
 export type PhotoName = keyof typeof photos;

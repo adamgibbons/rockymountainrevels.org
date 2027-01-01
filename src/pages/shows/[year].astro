@@ -1,0 +1,94 @@
+---
+/** A past show's own page, at /shows/<year>/. One for every show in `showPages`. */
+import PageTitle from '../../components/PageTitle.astro';
+import PhotoGallery from '../../components/PhotoGallery.astro';
+import Video from '../../components/Video.astro';
+import { showPages } from '../../data/shows';
+import Base from '../../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return showPages.map((show) => ({ params: { year: String(show.year) }, props: { show } }));
+}
+const { title, year, description, videos, gallery } = Astro.props.show;
+---
+
+<Base title={`${title} (${year})`} description={`Rocky Mountain Revels ${year}: ${title}. ${description}`}>
+  <PageTitle
+    title={title}
+    intro={`Our ${year} show`}
+    stacked
+    ground="lapis"
+    parent={{ label: 'Shows', href: '/shows/', here: String(year) }}
+    links={gallery.length > 0 ? [{ label: 'Photos', href: '#photos' }] : []}
+  />
+
+  <section class="about">
+    <div class="words">
+      <h2>About the show</h2>
+      <p>{description}</p>
+    </div>
+    {videos.length > 0 && (
+      <div class="videos">
+        {videos.map((url, i) => (
+          <Video url={url} title={videos.length > 1 ? `${title}, part ${i + 1} of ${videos.length}` : title} />
+        ))}
+      </div>
+    )}
+  </section>
+
+  {gallery.length > 0 && (
+    <section id="photos" class="photos">
+      <div class="photos-wrap">
+        <h2>Photos</h2>
+        <PhotoGallery names={gallery} />
+      </div>
+    </section>
+  )}
+</Base>
+
+<style lang="scss">
+  @use '../../styles/abstracts' as *;
+
+  h2 {
+    @include section-heading;
+  }
+
+  .about {
+    @include wrap;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 72px;
+    padding-block: 88px 104px;
+  }
+
+  .words {
+    display: flex;
+    flex: 2 1 min(320px, 100%);
+    flex-direction: column;
+    gap: 22px;
+
+    p {
+      max-width: 34em;
+      font-size: rem(22);
+    }
+  }
+
+  .videos {
+    display: grid;
+    flex: 3 1 min(480px, 100%);
+    align-content: start;
+    gap: 32px;
+    min-width: 0;
+  }
+
+  .photos {
+    @include ground($leaf);
+  }
+
+  .photos-wrap {
+    @include wrap;
+    display: grid;
+    gap: 40px;
+    padding-block: 88px 104px;
+  }
+</style>

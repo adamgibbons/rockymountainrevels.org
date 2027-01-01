@@ -27,7 +27,10 @@ const { title, year, cities, dates, performances } = currentShow;
       <h2>{title}</h2>
       <p class="when">{cities}<br />{dates}</p>
       {over ? (
-        <p>This show has taken its last bow. Dates for {year + 1} are still to come.</p>
+        <>
+          <p>This show has taken its last bow. Dates for {year + 1} are still to come.</p>
+          <a href={`/shows/${year}/`}>More about the {year} show</a>
+        </>
       ) : (
         <p>All ages. Seats are reserved, so you can choose exactly where to sit.</p>
       )}
@@ -39,14 +42,14 @@ const { title, year, cities, dates, performances } = currentShow;
     <div class="past-wrap">
       <h2>Past shows</h2>
       <ol role="list">
-        {pastShows.map(({ year, title, about, video }) => (
+        {pastShows.map(({ year, title, description }) => (
           <li>
             <svg class="marker" aria-hidden="true" width="28" height="36" viewBox="0 0 28 36">
               <path d="M14 3 L25.5 18 L14 33 L2.5 18Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="3" />
             </svg>
             <FramedCard title={String(year)} kind="news" as="h3">
-              <p class="past-title"><strong>{title}</strong><br />{about}</p>
-              {video && <a href={video}>Watch the {year} show</a>}
+              <p class="past-title"><strong>{title}</strong><br />{description}</p>
+              <a href={`/shows/${year}/`}>More about the {year} show</a>
             </FramedCard>
           </li>
         ))}
@@ -77,6 +80,11 @@ const { title, year, cities, dates, performances } = currentShow;
     flex: 1 1 min(320px, 100%);
     flex-direction: column;
     gap: 16px;
+
+    a {
+      font-weight: 700;
+      line-height: 44px;
+    }
   }
 
   .when {

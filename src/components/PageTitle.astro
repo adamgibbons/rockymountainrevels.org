@@ -5,16 +5,28 @@ interface Props {
   intro: string;
   ground?: 'green' | 'lapis' | 'madder' | 'gold';
   links?: { label: string; href: string }[];
+  /** A breadcrumb above the title: the page this one belongs to, and a short name for this one. */
+  parent?: { label: string; href: string; here: string };
+  /** The title takes the full width, with the intro below it: for long titles. */
+  stacked?: boolean;
 }
-const { title, intro, ground = 'green', links = [] } = Astro.props;
+const { title, intro, ground = 'green', links = [], parent, stacked = false } = Astro.props;
 ---
 
 <header class={ground}>
-  <div class="inner">
+  {parent && (
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol role="list">
+        <li><a href={parent.href}>{parent.label}</a></li>
+        <li aria-current="page">{parent.here}</li>
+      </ol>
+    </nav>
+  )}
+  <div class:list={['inner', { stacked }]}>
     <h1>{title}</h1>
     <p>{intro}</p>
     {links.length > 0 && (
-      <nav aria-label={title}>
+      <nav class="links" aria-label={title}>
         {links.map(({ label, href }) => <a href={href}>{label}</a>)}
       </nav>
     )}
@@ -45,8 +57,10 @@ const { title, intro, ground = 'green', links = [] } = Astro.props;
     display: grid;
     gap: 24px 72px;
     padding-block: 80px 72px;
+  }
 
-    // Two columns: the title with its links below, and the intro beside them both.
+  // Two columns: the title with its links below, and the intro beside them both.
+  .inner:not(.stacked) {
     @include from($bp-header) {
       grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
 
@@ -67,14 +81,46 @@ const { title, intro, ground = 'green', links = [] } = Astro.props;
     line-height: 1.35;
   }
 
-  nav {
+  .links {
     display: flex;
     flex-wrap: wrap;
     gap: 0 22px;
   }
 
+  .breadcrumb {
+    @include wrap;
+    padding-top: 24px;
+
+    + .inner {
+      padding-top: 32px;
+    }
+
+    ol {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      line-height: 44px;
+
+      + li::before {
+        content: '›' / '';
+        padding-inline: 12px;
+      }
+    }
+  }
+
   a {
     color: inherit;
     line-height: 44px;
+
+    // The site's blue hover color would vanish on these grounds.
+    &:hover {
+      color: inherit;
+      text-decoration-thickness: 3px;
+    }
   }
 </style>

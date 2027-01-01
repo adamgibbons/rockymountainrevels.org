@@ -55,14 +55,15 @@ src/data/photos.ts                 every photo's dimensions and alt text
 src/styles/abstracts/              _tokens.scss, _mixins.scss, _index.scss (forwards both)
 src/styles/global.scss             color custom properties, base elements, links, focus ring
 src/data/site.ts                   season setting, per-season header button, nav, contact, external links
-src/data/shows.ts                  2026 show and its performances; 2025 show and video
+src/data/shows.ts                  2026 show and its performances; past shows, each with its videos and photos
 src/data/patterns.ts               the nine border patterns' artwork
 src/layouts/Base.astro             head, header, main, footer
 src/components/  SiteHeader  SiteFooter  Button  Photo  PatternBand  Dancers  Ornament
                  PerformanceList  FramedCard  JoinBand  PageTitle
                  RevelsYear  GreatInitial
 src/components/home/  Home.astro  HomeShowSeason.astro  HomeAfterShow.astro
-src/pages/  index  shows  join  our-story  404
+src/pages/  index  shows  join  our-story  donate  404
+src/pages/shows/[year].astro       a page for each past show, and the current one once it is over
 src/pages/preview/[season].astro   dev only; getStaticPaths returns [] in production
 src/pages/styleguide/[...page].astro   dev only, in the same way
 ```
@@ -156,6 +157,7 @@ No commits unless asked.
 - [x] `scripts/deploy.sh`: `deploy`, `deploy:images` (which also backs up the originals) and `images:download`.
 - [x] Choose the AWS account and fill in `.env.local`
 - [x] Run `setup:aws`, `deploy:images` and `deploy`, then check the site at its cloudfront.net address: https://d2cx5pfd6y0xs.cloudfront.net/ (2026-12-30)
-- [ ] Fill in or delete the 2024 and 2023 placeholder shows in `src/data/shows.ts`
+- [x] Fill in the 2024 and 2023 shows in `src/data/shows.ts`
+- [x] Add photos to the past shows' galleries
 
 Later, to move rockymountainrevels.org over: a certificate in us-east-1, the domain on the distribution, and DNS. The domain's DNS is at r4l.com, and its email records must keep working.

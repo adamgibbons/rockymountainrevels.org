@@ -17,14 +17,15 @@ import Base from '../layouts/Base.astro';
     title="Our Story"
     intro="Rocky Mountain Revels has been welcoming Yule along the Colorado Front Range since 2000."
     links={[
-      { label: 'How ours began', href: '#beginnings' },
-      { label: 'Where Revels comes from', href: '#revels' },
+      { label: 'How we began', href: '#beginnings' },
+      { label: 'The origin of Revels', href: '#revels' },
       { label: 'Contact', href: '#contact' },
     ]}
   />
 
   <section class="opening">
     <GreatInitial letter="E">ach December, Revels creates a fully staged holiday production that honors cultural traditions from around the world, complete with music, dance, storytelling, and audience participation.</GreatInitial>
+    <Photo name="2023/D77A4297_DxO" sizes="(width < 1280px) 90vw, 1152px" />
   </section>
 
   <section class="history">
@@ -37,7 +38,7 @@ import Base from '../layouts/Base.astro';
           performers, and audiences of all ages. It performs holiday productions in Boulder and Denver every December.
         </p>
       </div>
-      <Photo name="2026/balulalow-singers" sizes="(width < 1000px) 90vw, 560px" />
+      <Photo name="rms" sizes="(width < 1000px) 90vw, 560px" />
       <div id="revels">
         <h2>The origin of Revels</h2>
         <p>
@@ -46,7 +47,7 @@ import Base from '../layouts/Base.astro';
         </p>
         <a href={links.nationalRevels}>Read about the national Revels</a>
       </div>
-      <Photo name="2026/brownies-dancers" sizes="(width < 1000px) 90vw, 560px" />
+      <Photo name="who-are-we" sizes="(width < 1000px) 90vw, 560px" />
     </div>
   </section>
 
@@ -71,6 +72,15 @@ import Base from '../layouts/Base.astro';
   .opening {
     @include wrap;
     padding-block: 88px 96px;
+
+    img {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      height: auto;
+      margin-top: 64px;
+      border: $ink-line;
+    }
   }
 
   .history {
