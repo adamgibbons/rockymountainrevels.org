@@ -69,7 +69,7 @@ src/pages/styleguide/[...page].astro   dev only, in the same way
 
 ## Design translation
 
-- **Values are copied from the design files**, not approximated: `clamp()` sizes, padding, 3px ink borders, square corners. Tokens: green `#17531F`, gold `#F4BC16`, madder `#A31621`, lapis `#16315F`, ink `#231F20`, leaf `#EAF1E8`.
+- **Values are copied from the design files**, not approximated: `clamp()` sizes, padding, 3px ink borders, square corners. Tokens: green `#0E522D`, gold `#F4BC16`, madder `#A31621`, lapis `#16315F`, ink `#231F20`, leaf `#EAF1E8`.
 - **SiteHeader:** the design swaps layouts by script at 860px; use a CSS media query instead. The logo is the horizontal one (added 2026-12-30), so the header is shorter than drawn; phones under 375px wide keep the stacked logo. "Menu"/"Close" is a real button with `aria-expanded`. As in the reference's `Base.astro`, the menu collapses only once script runs, so links work without JS. A red diamond marks the current section.
 - **Button:** gold and framed variants; hover/pressed is green with white text; focus is a 4px lapis outline offset 4px (white or gold on dark grounds).
 - **PatternBand:** all nine patterns, with a `pattern` prop; none is used on the site's pages now, only in the styleguide (the footer's was removed 2026-12-30). Pattern IDs are unique per use.

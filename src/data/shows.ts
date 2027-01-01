@@ -49,6 +49,16 @@ export interface PastShow {
 export const pastShows: PastShow[] = [
   show2025,
   // TODO: placeholders. Fill these in, or delete them, before the site goes live.
-  { year: 2024, title: '[Show title]', about: '[One line about the show]' },
-  { year: 2023, title: '[Show title]', about: '[One line about the show]' },
+  {
+    year: 2024,
+    title: "Ghosts of Hillbert's Hotel",
+    about: "The ghosts of Hilbert's Hotel and their mortal caretakers gather in a historic Colorado mountain town to sing, dance, and celebrate the return of longer days, while trying to save the property from a new owner planning to tear it down.",
+    video: 'https://www.youtube.com/watch?v=j2pCv1gL_3U',
+  },
+  {
+    year: 2023,
+    title: 'The Tower of London',
+    about: 'Olde England, plus Scrooge, Sweeney Todd, King Charles III, and five Spice Girls.',
+    video: 'https://www.youtube.com/watch?v=cojp6trJHOY',
+  },
 ];
