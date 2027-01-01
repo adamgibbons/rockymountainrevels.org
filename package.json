@@ -13,6 +13,10 @@
     "check": "astro check",
     "images": "node scripts/images.mjs",
     "images:check": "node scripts/images.mjs --check",
+    "images:download": "scripts/deploy.sh --download",
+    "setup:aws": "scripts/setup-aws.sh",
+    "deploy": "scripts/deploy.sh",
+    "deploy:images": "scripts/deploy.sh --images",
     "astro": "astro"
   },
   "dependencies": {

@@ -12,7 +12,7 @@ export interface Pattern {
 }
 
 export const patterns = {
-  /** The jester’s diamonds. The site footer uses this one. */
+  /** The jester’s diamonds. */
   motley: {
     width: 324,
     ground: 'var(--ink)',
@@ -42,7 +42,7 @@ export const patterns = {
     ground: 'var(--white)',
     art: `<path d="M-72 36 C-48 68 -24 68 0 36 S48 4 72 36 S120 68 144 36 S192 4 216 36" fill="none" stroke="var(--green)" stroke-width="4" /><g transform="translate(16 26) scale(.42)"><g fill="var(--green)"><path d="M46 58 Q41 44 30 49 Q30 37 17 38 Q21 27 5 16 Q23 18 28 9 Q35 21 46 16 Q44 29 57 34 Q48 44 46 58Z" /><path d="M50 58 Q55 44 66 49 Q66 37 79 38 Q75 27 91 16 Q73 18 68 9 Q61 21 54 16 Q52 25 57 34 Q49 44 50 58Z" /></g><g fill="var(--madder)"><circle cx="48" cy="68" r="10" /><circle cx="35" cy="82" r="10" /><circle cx="61" cy="82" r="10" /></g></g><g transform="translate(128 46) rotate(180) scale(.42)"><g fill="var(--green)"><path d="M46 58 Q41 44 30 49 Q30 37 17 38 Q21 27 5 16 Q23 18 28 9 Q35 21 46 16 Q44 29 57 34 Q48 44 46 58Z" /><path d="M50 58 Q55 44 66 49 Q66 37 79 38 Q75 27 91 16 Q73 18 68 9 Q61 21 54 16 Q52 25 57 34 Q49 44 50 58Z" /></g><g fill="var(--madder)"><circle cx="48" cy="68" r="10" /><circle cx="35" cy="82" r="10" /><circle cx="61" cy="82" r="10" /></g></g><path d="M0 1.5 H144 M0 70.5 H144" stroke="var(--ink)" stroke-width="3" />`,
   },
-  /** Stars and moon. Good for evening events. */
+  /** Winter sky: stars and moon. Good for evening events. */
   stars: {
     width: 288,
     ground: 'var(--lapis)',
@@ -60,7 +60,7 @@ export const patterns = {
     ground: 'var(--madder)',
     art: `<path d="M12 60 L60 12" stroke="var(--ink)" stroke-width="13" stroke-linecap="round" /><path d="M12 60 L60 12" stroke="var(--gold)" stroke-width="7" stroke-linecap="round" /><path d="M60 60 L12 12" stroke="var(--ink)" stroke-width="13" stroke-linecap="round" /><path d="M60 60 L12 12" stroke="var(--white)" stroke-width="7" stroke-linecap="round" /><circle cx="84" cy="36" r="10" fill="var(--gold)" stroke="var(--ink)" stroke-width="3" /><path d="M75 35 H93 M84 38 V46" stroke="var(--ink)" stroke-width="3" />`,
   },
-  /** Everyone hand in hand. Made for Join in and auditions. */
+  /** Everyone hand in hand. Made for Join Us and auditions. */
   dancers: {
     width: 192,
     ground: 'var(--ink)',

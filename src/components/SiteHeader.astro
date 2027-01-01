@@ -40,7 +40,7 @@ const current = (link: string) => (path === link ? 'page' : path.startsWith(link
     </div>
     <nav id="main-menu" aria-label="Main">
       {nav.map((item) => (
-        <a class="item" href={item.href} aria-current={current(item.href)}>
+        <a class:list={['item', { dev: item.href === '/styleguide/' }]} href={item.href} aria-current={current(item.href)}>
           <span class="label">
             {item.label}
             {current(item.href) && (
@@ -153,6 +153,13 @@ const current = (link: string) => (path === link ? 'page' : path.startsWith(link
 
     .wide-button {
       margin-top: -4px;
+    }
+
+    // The dev-only link has no room beside the others until here.
+    @include below(1040px) {
+      .dev {
+        display: none;
+      }
     }
   }
 

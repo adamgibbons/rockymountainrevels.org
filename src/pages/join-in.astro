@@ -1,6 +1,5 @@
 ---
 import Button from '../components/Button.astro';
-import FramedCard from '../components/FramedCard.astro';
 import PageTitle from '../components/PageTitle.astro';
 import RevelsYear from '../components/RevelsYear.astro';
 import { links } from '../data/site';
@@ -9,14 +8,14 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base
-  title="Join in"
+  title="Join Us"
   description="Audition for Rocky Mountain Revels. Professional artists and neighbors share our stage."
-  footer={{ pattern: 'dancers' }}
 >
   <PageTitle
-    title="Join in"
-    intro="Professional artists and neighbors share our stage. There’s a place in the line for you."
-    ground="gold"
+    title="Join Us"
+    intro="Professional artists and neighbors share our stage to sing, dance, act, and be merry."
+    photo="2026/dancers-pipes"
+    focus="76% 40%"
     links={[
       { label: 'Auditions', href: '#auditions' },
       { label: 'The Revels year', href: '#year' },
@@ -27,22 +26,21 @@ import Base from '../layouts/Base.astro';
     <div class="words">
       <h2>Auditions</h2>
       <p>
-        Auditions are in the spring. The date for {currentShow.year + 1} isn’t set yet: join the mailing list and you’ll hear as
-        soon as it is.
+        We'll hold auditions in May {currentShow.year + 1}. Date and location will be announced soon. 
+        Join the mailing list to be notified when we make that announcement.
       </p>
       <Button href={links.mailingList}>Join the mailing list</Button>
     </div>
-    <FramedCard title="Last time, May 9" kind="audition" as="h3">
-      <p><strong>1 to 4 pm</strong><br />Trinity Lutheran Church<br />2200 Broadway, Boulder</p>
-      <p>We were casting <em>{currentShow.title}</em>.</p>
-    </FramedCard>
+    {/* <FramedCard title="May 2027" kind="audition" as="h3">
+      <p>Boulder, Colorado</p>
+    </FramedCard> */}
   </section>
 
   <section id="year" class="year">
     <div class="year-wrap">
       <div class="year-intro">
         <h2>The Revels year</h2>
-        <p>A Revels takes most of a year to make. This is roughly how it goes.</p>
+        {/* <p>A Revels takes most of a year to make. This is roughly how it goes.</p> */}
       </div>
       <RevelsYear />
     </div>

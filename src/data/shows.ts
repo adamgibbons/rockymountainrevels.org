@@ -33,5 +33,22 @@ export const show2025 = {
   // The show before the current one. Its video is the best answer to "What is a Revels?"
   title: 'The Extremely Wonderful New York Holiday Show',
   year: 2025,
+  about: 'A 1940s-style radio show.',
   video: 'https://www.youtube.com/watch?v=SrmjhFh__Hk',
 };
+
+export interface PastShow {
+  year: number;
+  title: string;
+  about: string;
+  /** Leave out if there is no video. */
+  video?: string;
+}
+
+/** Newest first. */
+export const pastShows: PastShow[] = [
+  show2025,
+  // TODO: placeholders. Fill these in, or delete them, before the site goes live.
+  { year: 2024, title: '[Show title]', about: '[One line about the show]' },
+  { year: 2023, title: '[Show title]', about: '[One line about the show]' },
+];

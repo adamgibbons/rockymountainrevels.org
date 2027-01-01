@@ -9,7 +9,7 @@ The repo started with only a README and CLAUDE.md. The [design canvas](https://c
 Decisions made:
 - **Scope:** home, Shows, Join in, Our story, 404.
 - **Home page:** both versions built, chosen by one `season` setting, starting at "after the show".
-- **AWS:** no deploy tooling this round, but the output must suit it.
+- **AWS:** deploy scripts added 2026-12-30, following the reference. The domain moves later.
 - **Photos:** kept out of git and uploaded to S3 separately from the site.
 - **Old URLs:** decided at cutover; documented in the README only.
 
@@ -72,7 +72,7 @@ src/pages/styleguide/[...page].astro   dev only, in the same way
 - **Values are copied from the design files**, not approximated: `clamp()` sizes, padding, 3px ink borders, square corners. Tokens: green `#0E522D`, gold `#F5C52B`, madder `#C0272D`, lapis `#1C3D70`, ink `#231F20`, leaf `#EAF1E8`.
 - **SiteHeader:** the design swaps layouts by script at 860px; use a CSS media query instead. The logo is the horizontal one (added 2026-12-30), so the header is shorter than drawn; phones under 375px wide keep the stacked logo. "Menu"/"Close" is a real button with `aria-expanded`. As in the reference's `Base.astro`, the menu collapses only once script runs, so links work without JS. A red diamond marks the current section.
 - **Button:** gold and framed variants; hover/pressed is green with white text; focus is a 4px lapis outline offset 4px (white or gold on dark grounds).
-- **PatternBand:** all nine patterns, with a `pattern` prop; the footer uses `motley` at 56px. Pattern IDs are unique per use.
+- **PatternBand:** all nine patterns, with a `pattern` prop; none is used on the site's pages now, only in the styleguide (the footer's was removed 2026-12-30). Pattern IDs are unique per use.
 - **Dancers:** inline SVG with the `winter`/`spring` palettes.
 - **PerformanceList:** states `open`, `few`, `soldOut`, `past`, always written in words. `past` shows no ticket link.
 - **Season setting:** `season: 'show' | 'after'` drives the home page, the header button (label, short label, link) and whether Shows sells tickets. The other two seasons in the styleguide aren't drawn, so they aren't built.
@@ -150,11 +150,12 @@ No commits unless asked.
 - [ ] CLAUDE.md: replace the placeholder Status section
 - [ ] List the facts still missing from the inner pages
 
-## Later: photos on S3
+## Deploy to S3 and CloudFront
 
-To write along with the site's deploy script, when AWS is set up:
+- [x] `scripts/setup-aws.sh`: private bucket, CloudFront distribution, index-rewrite function, 404 page
+- [x] `scripts/deploy.sh`: `deploy`, `deploy:images` (which also backs up the originals) and `images:download`.
+- [x] Choose the AWS account and fill in `.env.local`
+- [x] Run `setup:aws`, `deploy:images` and `deploy`, then check the site at its cloudfront.net address: https://d2cx5pfd6y0xs.cloudfront.net/ (2026-12-30)
+- [ ] Fill in or delete the 2024 and 2023 placeholder shows in `src/data/shows.ts`
 
-- [ ] `npm run deploy:images`: runs `images:check`, then uploads `images/photos/` to `images/photos/` under the site's prefix, cached for a day. It never deletes.
-- [ ] The site deploy excludes `images/*`, so its `--delete` can't remove photos, and runs `images:check` first
-- [ ] Back up `images/originals/` to a part of the bucket CloudFront doesn't serve, since git no longer does
-- [ ] A command to download the originals on a new machine
+Later, to move rockymountainrevels.org over: a certificate in us-east-1, the domain on the distribution, and DNS. The domain's DNS is at r4l.com, and its email records must keep working.

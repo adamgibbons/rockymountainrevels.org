@@ -5,7 +5,7 @@ import PageTitle from '../components/PageTitle.astro';
 import PerformanceList from '../components/PerformanceList.astro';
 import Photo from '../components/Photo.astro';
 import { season } from '../data/site';
-import { currentShow, show2025 } from '../data/shows';
+import { currentShow, pastShows } from '../data/shows';
 import Base from '../layouts/Base.astro';
 
 const over = season === 'after';
@@ -40,6 +40,7 @@ const { title, year, cities, dates, performances } = currentShow;
   <section id="story" class="story">
     <div class="story-wrap">
       <div class="photos">
+        <Photo class="wide" name="2026/dancers-pipes" sizes="(width < 1000px) 90vw, 720px" />
         <Photo name="2026/pair-in-spotlight" sizes="(width < 1000px) 44vw, 350px" />
         <Photo name="2026/tankard-and-laughter" sizes="(width < 1000px) 44vw, 350px" />
       </div>
@@ -55,10 +56,19 @@ const { title, year, cities, dates, performances } = currentShow;
 
   <section id="past-shows" class="past">
     <h2>Past shows</h2>
-    <FramedCard title={String(show2025.year)} kind="news" as="h3">
-      <p class="past-title"><strong>{show2025.title}</strong><br />A 1940s-style radio show.</p>
-      <a href={show2025.video}>Watch the {show2025.year} show</a>
-    </FramedCard>
+    <ol role="list">
+      {pastShows.map(({ year, title, about, video }) => (
+        <li>
+          <svg class="marker" aria-hidden="true" width="28" height="36" viewBox="0 0 28 36">
+            <path d="M14 3 L25.5 18 L14 33 L2.5 18Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="3" />
+          </svg>
+          <FramedCard title={String(year)} kind="news" as="h3">
+            <p class="past-title"><strong>{title}</strong><br />{about}</p>
+            {video && <a href={video}>Watch the {year} show</a>}
+          </FramedCard>
+        </li>
+      ))}
+    </ol>
   </section>
 
   <JoinBand />
@@ -111,21 +121,25 @@ const { title, year, cities, dates, performances } = currentShow;
   }
 
   .photos {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     flex: 2 1 min(560px, 100%);
     gap: clamp(12px, 2vw, 28px);
     min-width: 0;
 
     img {
       display: block;
-      flex: 1 1 0;
       box-sizing: border-box;
-      width: 0;
-      min-width: 0;
+      width: 100%;
       height: auto;
       aspect-ratio: 0.9;
       border: $ink-line;
       object-fit: cover;
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+      aspect-ratio: 1.663;
     }
   }
 
@@ -140,24 +154,112 @@ const { title, year, cities, dates, performances } = currentShow;
     }
   }
 
+  // A timeline: the axis runs down the left on phones and down the middle on wide screens, where
+  // the shows alternate sides, starting on the right beside the heading.
   .past {
     @include wrap;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 56px 72px;
+    display: grid;
+    gap: 56px;
     padding-block: 104px;
 
-    h2 {
-      flex: 1 1 min(320px, 100%);
+    ol {
+      position: relative;
+      display: grid;
+      gap: 64px;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 var(--axis);
+        width: 3px;
+        margin-left: -1.5px;
+        background: $ink;
+      }
     }
 
-    > :global(.card) {
-      flex: 2 1 min(480px, 100%);
+    li {
+      position: relative;
+      min-width: 0;
+
+      // The branch from the axis to the card.
+      &::before {
+        content: '';
+        position: absolute;
+        top: 58px;
+        width: var(--branch);
+        height: 3px;
+        background: $ink;
+      }
     }
 
     a {
       font-weight: 700;
       line-height: 44px;
+    }
+
+    @include below($bp-header) {
+      --axis: 14px;
+      --branch: 30px;
+
+      li {
+        padding-left: 44px;
+
+        &::before {
+          left: var(--axis);
+        }
+      }
+    }
+
+    @include from($bp-header) {
+      --axis: 50%;
+      --branch: 56px;
+
+      h2,
+      ol {
+        grid-area: 1 / 1;
+      }
+
+      h2 {
+        justify-self: start;
+        max-width: calc(50% - var(--branch));
+      }
+
+      li {
+        width: calc(50% - var(--branch));
+
+        &:nth-child(odd) {
+          justify-self: end;
+
+          &::before {
+            right: 100%;
+          }
+        }
+
+        &:nth-child(even)::before {
+          left: 100%;
+        }
+      }
+    }
+  }
+
+  .marker {
+    position: absolute;
+    z-index: 1;
+    top: 41px;
+    left: 0;
+
+    @include from($bp-header) {
+      li:nth-child(odd) & {
+        left: calc(-1 * var(--branch) - 14px);
+      }
+
+      li:nth-child(even) & {
+        left: calc(100% + var(--branch) - 14px);
+      }
     }
   }
 

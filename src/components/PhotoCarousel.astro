@@ -1,0 +1,199 @@
+---
+/**
+ * The show photos in one strip across the full width of the screen, a slide at a time. Swipe, scroll
+ * or use the arrows; without script it still scrolls. It never moves by itself.
+ *
+ * Wide screens show the slides in `wide`; smaller ones show the pairs in `narrow`. Both must list the
+ * same photos. A photo's share of its slide follows from its shape, so slides whose shapes add up to
+ * about the same total are hardly cropped.
+ */
+import { photos, type PhotoName } from '../data/photos';
+import Photo from './Photo.astro';
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+
+const wide: PhotoName[][] = [
+  ['2026/sword-dance-star', '2026/holding-hands-singing', '2026/bromley-dancers', '2026/stick-dancers'],
+  ['2026/brownies-dancers', '2026/young-players', '2026/balulalow-singers'],
+  ['2026/pair-in-spotlight', '2026/tankard-and-laughter', '2026/morris-dancers-ii'],
+];
+const narrow: PhotoName[][] = [
+  ['2026/sword-dance-star', '2026/holding-hands-singing'],
+  ['2026/bromley-dancers', '2026/balulalow-singers'],
+  ['2026/brownies-dancers', '2026/young-players'],
+  ['2026/pair-in-spotlight', '2026/tankard-and-laughter'],
+  ['2026/stick-dancers', '2026/morris-dancers-ii'],
+];
+
+const shape = (name: PhotoName) => photos[name].width / photos[name].height;
+const total = (slide: PhotoName[]) => slide.reduce((sum, name) => sum + shape(name), 0);
+/** The strip's own shape: the average slide's. */
+const average = (slides: PhotoName[][]) => (total(slides.flat()) / slides.length).toFixed(3);
+
+function place(name: PhotoName, slides: PhotoName[][]) {
+  const slide = slides.find((names) => names.includes(name));
+  if (!slide) throw new Error(`PhotoCarousel: ${name} is in one layout but not the other`);
+  return {
+    order: slides.flat().indexOf(name),
+    share: ((100 * shape(name)) / total(slide)).toFixed(3),
+    snap: slide[0] === name ? 'start' : 'none', // each slide's first photo is where scrolling stops
+  };
+}
+const tiles = wide.flat().map((name) => {
+  const [w, n] = [place(name, wide), place(name, narrow)];
+  return {
+    name,
+    style:
+      `--wide-order: ${w.order}; --wide-share: ${w.share}%; --wide-snap: ${w.snap}; ` +
+      `--narrow-order: ${n.order}; --narrow-share: ${n.share}%; --narrow-snap: ${n.snap}`,
+    sizes: `(width < 860px) ${n.share}vw, ${w.share}vw`,
+  };
+});
+---
+
+<div class="carousel" style={`--wide-shape: ${average(wide)}; --narrow-shape: ${average(narrow)}`}>
+  <div class="strip" role="region" aria-label={label} tabindex="0">
+    {tiles.map((tile) => <Photo {...tile} />)}
+  </div>
+  <div class="controls" hidden>
+    <button type="button" data-step="-1" aria-label="Previous photos">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M21 12H4M11 4l-8 8 8 8" /></svg>
+    </button>
+    <p role="status"></p>
+    <button type="button" data-step="1" aria-label="Next photos">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8" /></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  for (const carousel of document.querySelectorAll<HTMLElement>('.carousel')) {
+    const strip = carousel.querySelector<HTMLElement>('.strip')!;
+    const controls = carousel.querySelector<HTMLElement>('.controls')!;
+    const status = controls.querySelector('p')!;
+    const slideCount = () => Math.max(1, Math.round(strip.scrollWidth / strip.clientWidth));
+    const current = () => Math.round(strip.scrollLeft / strip.clientWidth);
+
+    const update = () => {
+      const text = `${current() + 1} of ${slideCount()}`;
+      if (status.textContent !== text) status.textContent = text;
+    };
+    controls.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLElement>('[data-step]');
+      if (!button) return;
+      const count = slideCount();
+      const next = (current() + Number(button.dataset.step) + count) % count; // past the end, start again
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      strip.scrollTo({ left: next * strip.clientWidth, behavior: still ? 'instant' : 'smooth' });
+    });
+    strip.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(strip);
+    controls.hidden = false;
+
+    // Photos on later slides would otherwise only start loading once they slide into view.
+    new IntersectionObserver(
+      (entries, observer) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        for (const img of strip.querySelectorAll('img')) img.loading = 'eager';
+        observer.disconnect();
+      },
+      { rootMargin: '400px' },
+    ).observe(carousel);
+  }
+</script>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  .strip {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    aspect-ratio: var(--shape);
+    border-block: $ink-line;
+    background: $ink;
+
+    // Drawn inside, or the edges of the screen would hide it.
+    &:focus-visible {
+      outline-offset: -4px;
+      outline-color: $gold;
+    }
+
+    img {
+      flex: none;
+      order: var(--order);
+      box-sizing: border-box;
+      width: var(--share);
+      height: 100%;
+      border-right: $ink-line;
+      object-fit: cover;
+      object-position: 50% 20%; // faces are near the top
+      scroll-snap-align: var(--snap);
+      scroll-snap-stop: always;
+    }
+
+    @include below($bp-header) {
+      --shape: var(--narrow-shape);
+
+      img {
+        --order: var(--narrow-order);
+        --share: var(--narrow-share);
+        --snap: var(--narrow-snap);
+      }
+    }
+
+    @include from($bp-header) {
+      --shape: var(--wide-shape);
+
+      img {
+        --order: var(--wide-order);
+        --share: var(--wide-share);
+        --snap: var(--wide-snap);
+      }
+    }
+  }
+
+  .controls:not([hidden]) {
+    @include wrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding-top: 24px;
+  }
+
+  p {
+    min-width: 4em;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: $ink-line;
+    background: $white;
+    color: $ink;
+    cursor: pointer;
+
+    &:hover,
+    &:active {
+      background: $green;
+      color: $white;
+    }
+  }
+
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+  }
+</style>

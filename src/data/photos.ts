@@ -41,6 +41,36 @@ export const photos = {
     height: 1800,
     alt: 'In green light, a line of dancers crowned with leaves, bells at their knees, cross sticks above their heads',
   },
+  '2026/holding-hands-singing': {
+    width: 2400,
+    height: 1649,
+    alt: 'The cast in tartan skirts, kilts and mob caps, arms crossed and hands joined, singing out to the audience',
+  },
+  '2026/bromley-dancers': {
+    width: 1881,
+    height: 2400,
+    alt: 'In deep blue light, two lines of dancers hold antlers to their heads, facing each other across the stage',
+  },
+  '2026/brownies-dancers': {
+    width: 2400,
+    height: 1587,
+    alt: 'Six dancers in knee breeches and red caps swing sticks in the air, in purple and blue light under a starry backdrop',
+  },
+  '2026/balulalow-singers': {
+    width: 2400,
+    height: 1576,
+    alt: 'Five singers, young and grown, stand in a pool of blue light in tartan, with the rest of the cast in shadow behind them',
+  },
+  '2026/morris-dancers-ii': {
+    width: 2400,
+    height: 1307,
+    alt: 'Four dancers in long tartan skirts step together with sticks raised, beside a row of lit trees',
+  },
+  '2026/dancers-pipes': {
+    width: 2400,
+    height: 1443,
+    alt: 'Two dancers in tartan skirts and laced bodices step out with hands on hips, one foot pointed, while a piper in a tall feather bonnet plays behind them',
+  },
 } satisfies Record<string, { width: number; height: number; alt: string }>;
 
 export type PhotoName = keyof typeof photos;

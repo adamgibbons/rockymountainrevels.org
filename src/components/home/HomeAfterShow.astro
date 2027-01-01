@@ -1,18 +1,18 @@
 ---
-/** Home from the last performance until the next show takes over: a thank you, and what comes next. */
+/** Home from the last performance until the next show takes over: a thank you, and photos from the show. */
 import { links } from '../../data/site';
 import { currentShow, show2025 } from '../../data/shows';
 import Button from '../Button.astro';
 import FramedCard from '../FramedCard.astro';
 import JoinBand from '../JoinBand.astro';
 import Photo from '../Photo.astro';
-import RevelsYear from '../RevelsYear.astro';
+import PhotoCarousel from '../PhotoCarousel.astro';
 ---
 
 <section class="hero">
   <div class="stage">
     {/* Cropped to its height on phones, so it is drawn wider than the screen. */}
-    <Photo name="2026/storyteller-and-cast" sizes="max(100vw, 776px)" priority />
+    <Photo name="2026/storyteller-and-cast" sizes="max(100vw, 684px)" priority />
   </div>
   <div class="hero-wrap">
     <div class="thanks">
@@ -26,26 +26,8 @@ import RevelsYear from '../RevelsYear.astro';
 </section>
 
 <section class="gallery">
-  <h2>From the show</h2>
-  <div class="row">
-    <Photo name="2026/sword-dance-star" style="flex-grow: 9; aspect-ratio: 0.9" sizes="(width < 548px) 90vw, (width < 1280px) 44vw, 562px" />
-    <Photo name="2026/pair-in-spotlight" style="flex-grow: 9; aspect-ratio: 0.9" sizes="(width < 548px) 90vw, (width < 1280px) 44vw, 562px" />
-  </div>
-  <div class="row">
-    <Photo name="2026/young-players" style="flex-grow: 7.89; aspect-ratio: 0.789" sizes="(width < 548px) 90vw, (width < 860px) 44vw, 368px" />
-    <Photo name="2026/tankard-and-laughter" style="flex-grow: 9.71; aspect-ratio: 0.971" sizes="(width < 548px) 90vw, (width < 860px) 50vw, 453px" />
-    <Photo name="2026/stick-dancers" style="flex-grow: 5.89; aspect-ratio: 0.589" sizes="(width < 860px) 90vw, 275px" />
-  </div>
-</section>
-
-<section class="next">
-  <div class="next-wrap">
-    <div class="next-intro">
-      <h2>What's next</h2>
-      <p>Dates for the {currentShow.year + 1} Revels are still to come.</p>
-    </div>
-    <RevelsYear />
-  </div>
+  <div class="gallery-title"><h2>From the show</h2></div>
+  <PhotoCarousel label="Photos from the show" />
 </section>
 
 <section class="cards">
@@ -75,7 +57,7 @@ import RevelsYear from '../RevelsYear.astro';
     img {
       display: block;
       width: 100%;
-      height: clamp(340px, 43.9vw, 820px);
+      height: clamp(300px, 36vw, 660px);
       object-fit: cover;
       object-position: 69% 0;
     }
@@ -98,6 +80,7 @@ import RevelsYear from '../RevelsYear.astro';
 
   .hero-wrap {
     @include wrap;
+    padding-bottom: clamp(48px, 6vw, 88px);
   }
 
   .thanks {
@@ -127,60 +110,21 @@ import RevelsYear from '../RevelsYear.astro';
   }
 
   .gallery {
-    @include wrap;
-    display: flex;
-    flex-direction: column;
-    gap: 36px;
-    padding-block: 88px 104px;
-  }
-
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 28px;
-
-    & + & {
-      margin-top: -8px;
-    }
-
-    // Each photo grows in proportion to its shape, so a row's photos end up the same height.
-    img {
-      display: block;
-      flex-basis: 0;
-      box-sizing: border-box;
-      width: 0;
-      min-width: min(240px, 100%);
-      height: auto;
-      border: $ink-line;
-      object-fit: cover;
-    }
-  }
-
-  .next {
     @include ground($leaf);
+    padding-block: clamp(48px, 6vw, 88px) clamp(40px, 4vw, 56px);
   }
 
-  .next-wrap {
+  .gallery-title {
     @include wrap;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-    padding-block: 88px 96px;
-  }
-
-  .next-intro {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px 72px;
+    position: relative;
+    z-index: 1;
 
     h2 {
-      flex: 1 1 min(380px, 100%);
-    }
-
-    p {
-      flex: 2 1 min(480px, 100%);
-      font-size: rem(24);
-      line-height: 1.4;
+      width: fit-content;
+      margin-bottom: -3px; // A tab on the photos' top line, clear of the faces.
+      padding: 14px 28px 18px;
+      border: $ink-line;
+      background: $white;
     }
   }
 
