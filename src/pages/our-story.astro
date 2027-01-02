@@ -1,12 +1,12 @@
 ---
-import Button from '../components/Button.astro';
-import FramedCard from '../components/FramedCard.astro';
-import GreatInitial from '../components/GreatInitial.astro';
-import JoinBand from '../components/JoinBand.astro';
-import PageTitle from '../components/PageTitle.astro';
-import Photo from '../components/Photo.astro';
-import { links, site } from '../data/site';
-import Base from '../layouts/Base.astro';
+import Button from "../components/Button.astro";
+import FramedCard from "../components/FramedCard.astro";
+import GreatInitial from "../components/GreatInitial.astro";
+import JoinBand from "../components/JoinBand.astro";
+import PageTitle from "../components/PageTitle.astro";
+import Photo from "../components/Photo.astro";
+import { links, site } from "../data/site";
+import Base from "../layouts/Base.astro";
 ---
 
 <Base
@@ -17,37 +17,56 @@ import Base from '../layouts/Base.astro';
     title="Our Story"
     intro="Rocky Mountain Revels has been welcoming Yule along the Colorado Front Range since 2000."
     photo="cast-with-troll"
-    focus="50% 71%"
+    focus="50% max(100%, min(100vw, 2000px) * -0.073)"
     shape={2.4}
     links={[
-      { label: 'How we began', href: '#beginnings' },
-      { label: 'The origin of Revels', href: '#revels' },
-      { label: 'Contact', href: '#contact' },
+      { label: "How we began", href: "#beginnings" },
+      { label: "The origin of Revels", href: "#revels" },
+      { label: "Contact", href: "#contact" },
     ]}
   />
 
   <section class="opening">
-    <GreatInitial letter="E">ach December, Rocky Mountain Revels creates a fully staged holiday production that honors cultural traditions from around the world, complete with music, dance, storytelling, and audience participation.</GreatInitial>
+    <GreatInitial letter="E">
+      ach December, Rocky Mountain Revels creates a fully staged holiday
+      production that honors cultural traditions from around the world, complete
+      with music, dance, storytelling, and audience participation.
+    </GreatInitial>
   </section>
 
   <section class="history">
     <div class="history-wrap">
       <div class="words">
         <div id="beginnings">
-          <h2>How we began</h2>
+          <h2>About Rocky Mountain Revels</h2>
           <p>
-            Rocky Mountain Revels was founded in 2000 by Steve Weinstein, Karen Romeo, and Rick Romeo, who were inspired after seeing
-            other Revels shows. It has grown into a multigenerational ensemble that blends professional artists, community
-            performers, and audiences of all ages. It performs holiday productions in Boulder and Denver every December.
+            Rocky Mountain Revels has been a cherished part of Boulder’s arts
+            community for more than two decades, bringing people together
+            through music, story, and seasonal celebration. Founded in 2000 by
+            Steve Weinstein, Karen Romeo, and Rick Romeo, who were inspired
+            after seeing other Revels shows, RMR has grown into a
+            multigenerational ensemble that blends professional artists,
+            community performers, and audiences of all ages. Each December,
+            Revels creates a fully staged holiday production that honors
+            cultural traditions from around the world—complete with music,
+            dance, storytelling, and the signature audience sing-alongs our
+            community has come to love.
           </p>
-        </div>
-        <div id="revels">
-          <h2>The origin of Revels</h2>
           <p>
-            Revels began in Cambridge, Massachusetts, in 1971. It is now a national organization with chapters across the country, all
-            dedicated to celebrating the seasons and bringing people together through the performing arts.
+            Revels itself began in Cambridge, Massachusetts in 1971 and has
+            since grown into a national organization with chapters across the
+            country, all dedicated to celebrating seasonal rituals and fostering
+            community through the performing arts. Rocky Mountain Revels is
+            proud to carry that legacy forward here in Boulder, offering both a
+            joyful holiday tradition and an inclusive creative home for
+            performers, volunteers, and families. With our newly refreshed
+            production model and reserved-seat ticketing this year, we’re
+            excited to welcome both long-time supporters and new audience
+            members to experience the magic.
           </p>
-          <a href={links.nationalRevels}>Read about the national Revels</a>
+          <p>
+            <a href={links.nationalRevels}>Read about the national Revels</a>
+          </p>
         </div>
       </div>
       <Photo name="rms" sizes="(width < 1000px) 90vw, 560px" />
@@ -57,12 +76,25 @@ import Base from '../layouts/Base.astro';
   <section id="contact" class="contact">
     <FramedCard title="Contact">
       <p>Email is the best way to reach us.</p>
-      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-      <p>{site.name}<br />{site.address[0]}<br />{site.address[1]}</p>
+      <p>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <p>
+        {site.name}
+        <br />
+        {site.address[0]}
+        <br />
+        {site.address[1]}
+      </p>
     </FramedCard>
     <FramedCard title="Support us">
-      <p>We’re a 501(c)(3) nonprofit dedicated to art and celebration. A gift helps us make the next show.</p>
-      <Button variant="framed" href="/donate/">Donate</Button>
+      <p>
+        We’re a 501(c)(3) nonprofit dedicated to art and celebration. A gift
+        helps us make the next show.
+      </p>
+      <Button variant="framed" href="/donate/">
+        Donate
+      </Button>
     </FramedCard>
   </section>
 
@@ -70,7 +102,7 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <style lang="scss">
-  @use '../styles/abstracts' as *;
+  @use "../styles/abstracts" as *;
 
   .opening {
     @include wrap;
@@ -111,6 +143,11 @@ import Base from '../layouts/Base.astro';
   .words {
     display: grid;
     gap: 48px;
+
+    // Room above the heading when a link in the header scrolls to it.
+    > div {
+      scroll-margin-top: 48px;
+    }
   }
 
   h2 {

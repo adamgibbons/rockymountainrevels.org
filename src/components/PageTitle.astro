@@ -12,7 +12,8 @@ interface Props {
   ground?: 'green' | 'lapis' | 'madder' | 'gold';
   /** Replaces the ground. On wide screens the words go over the bottom of it. */
   photo?: PhotoName;
-  /** Which part of the photo to keep where it is cropped, as an object-position value. */
+  /** Which part of the photo to keep where it is cropped, as an object-position value. A share of the
+   *  width, as on Our Story, trims the same strip off the top at every size. */
   focus?: string;
   /** Crops the photo to this width / height at every screen size. */
   shape?: number;
@@ -28,7 +29,7 @@ const { title, intro, ground = 'green', photo, focus = '50% 50%', shape, light =
 ---
 
 <header class:list={photo ? ['pictured', { light, shaped: shape }] : ground}>
-  {photo && <Photo name={photo} sizes="100vw" style={`object-position: ${focus}${shape ? `; aspect-ratio: ${shape}` : ''}`} priority />}
+  {photo && <Photo name={photo} sizes="min(100vw, 2000px)" style={`object-position: ${focus}${shape ? `; aspect-ratio: ${shape}` : ''}`} priority />}
   {parent && (
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <ol role="list">
@@ -97,11 +98,16 @@ const { title, intro, ground = 'green', photo, focus = '50% 50%', shape, light =
   }
 
   .pictured {
+    // Past these a hero stops growing, so it never fills the window or crops into the people.
+    --max-height: 700px;
+    --max-width: 2000px;
+
     @include ground($ink, $white, $gold);
 
     img {
       display: block;
-      width: 100%;
+      width: min(100%, var(--max-width));
+      margin-inline: auto;
       height: auto;
       object-fit: cover;
     }
@@ -128,7 +134,7 @@ const { title, intro, ground = 'green', photo, focus = '50% 50%', shape, light =
       }
 
       img {
-        height: clamp(420px, 47vw, 860px);
+        height: clamp(420px, 47vw, var(--max-height));
       }
 
       // Darkens the stage floor behind the words.
@@ -142,6 +148,7 @@ const { title, intro, ground = 'green', photo, focus = '50% 50%', shape, light =
       &.shaped img {
         height: auto;
         min-height: 380px;
+        max-height: var(--max-height);
       }
 
       &.light::after {
@@ -156,6 +163,13 @@ const { title, intro, ground = 'green', photo, focus = '50% 50%', shape, light =
         grid-template-rows: 1fr auto; // a long intro must not push the title up
         row-gap: 8px;
       }
+    }
+  }
+
+  // Beside a photo at its widest, its edges fade into the ground.
+  @media (width > 2000px) {
+    .pictured img {
+      mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
     }
   }
 
