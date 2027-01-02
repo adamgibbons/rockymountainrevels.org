@@ -6,6 +6,7 @@
  */
 import { photos, type PhotoName } from '../data/photos';
 import Photo from './Photo.astro';
+import PhotoCredit from './PhotoCredit.astro';
 
 interface Props {
   label: string;
@@ -14,24 +15,34 @@ const { label } = Astro.props;
 
 // Wide and tall photos take turns, so a wide one usually has tall ones beside it.
 const order: PhotoName[] = [
-  '2026/holding-hands-singing',
+  '2026/full-cast',
   '2026/sword-dance-star',
-  '2026/brownies-dancers',
+  '2026/holding-hands-singing',
   '2026/tankard-and-laughter',
-  '2026/balulalow-singers',
+  '2026/brownies-dancers',
   '2026/bromley-dancers',
-  '2026/morris-dancers-ii',
+  '2026/balulalow-singers',
   '2026/young-players',
+  '2026/morris-dancers-ii',
   '2026/pair-in-spotlight',
   '2026/stick-dancers',
 ];
+// Very wide photos, enlarged to fill a slide of this shape (width / height), with the sides cropped.
+const crops: Partial<Record<PhotoName, { shape: number; focus: string }>> = {
+  '2026/full-cast': { shape: 1.5, focus: '53% 50%' },
+};
+
 const slides = order.map((name) => {
-  const shape = (photos[name].width / photos[name].height).toFixed(3);
+  const crop = crops[name];
+  const natural = photos[name].width / photos[name].height;
+  const shape = (crop?.shape ?? natural).toFixed(3);
+  const zoom = crop ? (natural / crop.shape).toFixed(3) : 1;
   return {
     name,
-    style: `--shape: ${shape}`,
+    style: `--shape: ${shape}${crop ? `; object-position: ${crop.focus}` : ''}`,
     // The same sums as --width below.
-    sizes: `(width < 860px) min(78vw, ${shape} * 72vw), min(62vw, ${shape} * 44vw, ${shape} * 640px)`,
+    // A cropped photo is wider than its slide, so it needs a larger file.
+    sizes: `(width < 860px) calc(${zoom} * min(78vw, ${shape} * 72vw)), calc(${zoom} * min(62vw, ${shape} * 44vw, ${shape} * 640px))`,
   };
 });
 ---
@@ -49,6 +60,7 @@ const slides = order.map((name) => {
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8" /></svg>
     </button>
   </div>
+  <PhotoCredit centered />
 </div>
 
 <script>
@@ -124,7 +136,7 @@ const slides = order.map((name) => {
   @use '../styles/abstracts' as *;
 
   .strip {
-    // The room a photo may take: as large as fits, in its own shape, never cropped.
+    // The room a photo may take: as large as fits, in its own shape.
     --max-width: 62vw;
     --height: min(44vw, 640px);
     --gap: clamp(12px, 2.5vw, 40px);
@@ -158,6 +170,8 @@ const slides = order.map((name) => {
     width: var(--width);
     max-width: none;
     height: auto;
+    aspect-ratio: var(--shape);
+    object-fit: cover; // only crops the photos in `crops`
     box-shadow: 0 10px 32px 4px rgb(0 0 0 / 0.85); // strong, to show on the dark ground
     scroll-snap-align: center;
   }

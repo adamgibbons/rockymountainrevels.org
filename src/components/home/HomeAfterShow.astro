@@ -62,19 +62,27 @@ import PhotoCarousel from '../PhotoCarousel.astro';
       object-position: 69% 0;
     }
 
-    // Darkens the stage floor behind the white frame.
+    // Darkens the top edge, and the stage floor behind the white frame.
     &::after {
       content: '';
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: linear-gradient(
-        to top,
-        rgb(20 16 18 / 0.95) 0%,
-        rgb(20 16 18 / 0.72) 30%,
-        rgb(20 16 18 / 0.3) 60%,
-        rgb(20 16 18 / 0) 92%
-      );
+      background:
+        linear-gradient(
+          to bottom,
+          rgb(20 16 18 / 0.95) 0%,
+          rgb(20 16 18 / 0.6) 12%,
+          rgb(20 16 18 / 0.22) 26%,
+          rgb(20 16 18 / 0) 42%
+        ),
+        linear-gradient(
+          to top,
+          rgb(20 16 18 / 0.95) 0%,
+          rgb(20 16 18 / 0.72) 30%,
+          rgb(20 16 18 / 0.3) 60%,
+          rgb(20 16 18 / 0) 92%
+        );
     }
   }
 

@@ -16,6 +16,9 @@ import Base from '../layouts/Base.astro';
   <PageTitle
     title="Our Story"
     intro="Rocky Mountain Revels has been welcoming Yule along the Colorado Front Range since 2000."
+    photo="cast-with-troll"
+    focus="50% 71%"
+    shape={2.4}
     links={[
       { label: 'How we began', href: '#beginnings' },
       { label: 'The origin of Revels', href: '#revels' },
@@ -24,8 +27,7 @@ import Base from '../layouts/Base.astro';
   />
 
   <section class="opening">
-    <GreatInitial letter="E">ach December, Revels creates a fully staged holiday production that honors cultural traditions from around the world, complete with music, dance, storytelling, and audience participation.</GreatInitial>
-    <Photo name="2023/D77A4297_DxO" sizes="(width < 1280px) 90vw, 1152px" />
+    <GreatInitial letter="E">ach December, Rocky Mountain Revels creates a fully staged holiday production that honors cultural traditions from around the world, complete with music, dance, storytelling, and audience participation.</GreatInitial>
   </section>
 
   <section class="history">
@@ -72,15 +74,6 @@ import Base from '../layouts/Base.astro';
   .opening {
     @include wrap;
     padding-block: 88px 96px;
-
-    img {
-      display: block;
-      box-sizing: border-box;
-      width: 100%;
-      height: auto;
-      margin-top: 64px;
-      border: $ink-line;
-    }
   }
 
   .history {

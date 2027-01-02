@@ -1,7 +1,7 @@
 ---
 /**
  * For people who scrolled looking for something: every main link again, how to reach a person, and
- * the mailing list.
+ * the mailing list. The copyright year is the year of the last deploy.
  */
 import logo from '../assets/logo/logo-white.svg';
 import { links, nav, site } from '../data/site';
@@ -23,6 +23,10 @@ import Button from './Button.astro';
       <h2>Stay in touch</h2>
       <p>Audition dates, ticket sales and news, by email.</p>
       <Button href={links.mailingList}>Join the mailing list</Button>
+    </div>
+    <div class="legal">
+      <p>© {new Date().getFullYear()} {site.name}</p>
+      <p>{site.photoCredit}</p>
     </div>
   </div>
 </footer>
@@ -83,6 +87,15 @@ import Button from './Button.astro';
 
   .email {
     line-height: 44px;
+  }
+
+  // A last line across the whole footer.
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: 4px 32px;
   }
 
   nav a,

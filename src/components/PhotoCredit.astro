@@ -1,0 +1,23 @@
+---
+/** The photographer's credit, below the slideshow and every gallery. */
+import { site } from '../data/site';
+
+interface Props {
+  centered?: boolean;
+}
+const { centered = false } = Astro.props;
+---
+
+<p class:list={{ centered }}>{site.photoCredit}</p>
+
+<style lang="scss">
+  p {
+    padding-top: 20px;
+    font-style: italic;
+  }
+
+  .centered {
+    padding-inline: 20px;
+    text-align: center;
+  }
+</style>

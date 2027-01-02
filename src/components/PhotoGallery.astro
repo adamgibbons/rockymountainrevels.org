@@ -2,6 +2,7 @@
 /** Photos in rows across the page column, each in its own shape, never cropped. Any number of them. */
 import { photos, type PhotoName } from '../data/photos';
 import Photo from './Photo.astro';
+import PhotoCredit from './PhotoCredit.astro';
 
 interface Props {
   names: PhotoName[];
@@ -10,10 +11,13 @@ const { names } = Astro.props;
 const shape = (name: PhotoName) => (photos[name].width / photos[name].height).toFixed(3);
 ---
 
-<div class="gallery">
-  {names.map((name) => (
-    <Photo name={name} style={`--shape: ${shape(name)}`} sizes={`(width < 700px) 90vw, ${Math.round(Number(shape(name)) * 400)}px`} />
-  ))}
+<div>
+  <div class="gallery">
+    {names.map((name) => (
+      <Photo name={name} style={`--shape: ${shape(name)}`} sizes={`(width < 700px) 90vw, ${Math.round(Number(shape(name)) * 400)}px`} />
+    ))}
+  </div>
+  <PhotoCredit />
 </div>
 
 <style lang="scss">

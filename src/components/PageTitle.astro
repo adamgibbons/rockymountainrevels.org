@@ -1,19 +1,34 @@
 ---
-/** The colored opening of an inner page, with plain links to its parts or sibling pages. */
+/**
+ * The opening of an inner page, with plain links to its parts or sibling pages. On a flat color, or
+ * with `photo`, across the foot of a photo (below it on smaller screens).
+ */
+import type { PhotoName } from '../data/photos';
+import Photo from './Photo.astro';
+
 interface Props {
   title: string;
   intro: string;
   ground?: 'green' | 'lapis' | 'madder' | 'gold';
+  /** Replaces the ground. On wide screens the words go over the bottom of it. */
+  photo?: PhotoName;
+  /** Which part of the photo to keep where it is cropped, as an object-position value. */
+  focus?: string;
+  /** Crops the photo to this width / height at every screen size. */
+  shape?: number;
+  /** The photo is light where the words go, so darken it more. */
+  light?: boolean;
   links?: { label: string; href: string }[];
   /** A breadcrumb above the title: the page this one belongs to, and a short name for this one. */
   parent?: { label: string; href: string; here: string };
   /** The title takes the full width, with the intro below it: for long titles. */
   stacked?: boolean;
 }
-const { title, intro, ground = 'green', links = [], parent, stacked = false } = Astro.props;
+const { title, intro, ground = 'green', photo, focus = '50% 50%', shape, light = false, links = [], parent, stacked = false } = Astro.props;
 ---
 
-<header class={ground}>
+<header class:list={photo ? ['pictured', { light, shaped: shape }] : ground}>
+  {photo && <Photo name={photo} sizes="100vw" style={`object-position: ${focus}${shape ? `; aspect-ratio: ${shape}` : ''}`} priority />}
   {parent && (
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <ol role="list">
@@ -79,6 +94,68 @@ const { title, intro, ground = 'green', links = [], parent, stacked = false } = 
   p {
     font-size: rem(26);
     line-height: 1.35;
+  }
+
+  .pictured {
+    @include ground($ink, $white, $gold);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    // Where the intro tucks under the title, the words go below the photo.
+    @include below($bp-header) {
+      .inner {
+        padding-block: 32px 48px;
+      }
+    }
+
+    @include from($bp-header) {
+      position: relative;
+
+      // Smaller on the narrower of these screens, to stay clear of the faces.
+      h1 {
+        align-self: end;
+        font-size: clamp(#{rem(60)}, 12vw - 43px, #{rem(116)});
+      }
+
+      p {
+        font-size: clamp(#{rem(20)}, 2.2vw, #{rem(26)});
+      }
+
+      img {
+        height: clamp(420px, 47vw, 860px);
+      }
+
+      // Darkens the stage floor behind the words.
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgb(20 16 18 / 0.92) 0%, rgb(20 16 18 / 0.78) 20%, rgb(20 16 18 / 0) 42%);
+      }
+
+      &.shaped img {
+        height: auto;
+        min-height: 380px;
+      }
+
+      &.light::after {
+        background: linear-gradient(to top, rgb(20 16 18 / 0.94) 0%, rgb(20 16 18 / 0.8) 34%, rgb(20 16 18 / 0) 66%);
+      }
+
+      .inner {
+        position: absolute;
+        z-index: 1;
+        inset: auto 0 0;
+        padding-block: 0 24px;
+        grid-template-rows: 1fr auto; // a long intro must not push the title up
+        row-gap: 8px;
+      }
+    }
   }
 
   .links {

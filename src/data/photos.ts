@@ -196,7 +196,7 @@ export const photos = {
     height: 1268,
     alt: 'Five singers in jewel-colored Tudor gowns and headdresses sing in a line',
   },
-  '2023/D77A3894_DxO': {
+  '2023/lord-of-the-dance': {
     width: 2000,
     height: 1297,
     alt: 'Morris dancers in white, with green and gold sashes and bells at their knees, leap and wave handkerchiefs',
@@ -225,6 +225,76 @@ export const photos = {
     width: 1200,
     height: 827,
     alt: 'Children in flat caps, shawls and braids, with paper tags around their necks, stand in a crowd; one holds a rag doll and one a toy made of twigs',
+  },
+  '2026/full-cast': {
+    width: 2400,
+    height: 1127,
+    alt: 'The whole 2026 cast and band in kilts, tartan sashes and white shirts, with a fiddler and a bagpiper, in front of lit Christmas trees and a starry backdrop',
+  },
+  '2026/highland-dancers': {
+    width: 2400,
+    height: 1567,
+    alt: 'Two Highland dancers in laced vests and plaid skirts, each with one arm raised, step beside crossed swords laid on the floor while the cast looks on',
+  },
+  '2026/5O2A1584_DxO': {
+    width: 2400,
+    height: 1412,
+    alt: 'A performer in a red tartan skirt stands at the front of the stage, with the cast in a line behind',
+  },
+  '2026/5O2A1610_DxO': {
+    width: 2078,
+    height: 2400,
+    alt: 'Three performers, two in kilts and one in a ruffled cap, puzzle over sheets of paper together',
+  },
+  '2026/5O2A1616_DxO': {
+    width: 2400,
+    height: 1311,
+    alt: 'Three dancers in red caps lunge and crouch with curved sticks under deep blue and red light',
+  },
+  '2026/5O2A1652_DxO': {
+    width: 1591,
+    height: 2400,
+    alt: 'Two tall animal puppets, a dark long-eared creature and a white unicorn, in costumes of long ragged strips',
+  },
+  '2026/5O2A1666_DxO': {
+    width: 2400,
+    height: 2246,
+    alt: 'Dancers in leafy crowns and ragged skirts leap in a circle under green light, clashing sticks overhead',
+  },
+  '2026/5O2A1692_DxO': {
+    width: 2289,
+    height: 2400,
+    alt: 'A performer in a kilt strikes a wide stance while the cast behind holds up hand-lettered score cards',
+  },
+  '2026/5O2A1770_DxO': {
+    width: 2400,
+    height: 1394,
+    alt: 'The cast cheers and raises cups in a toast around three performers in tartan',
+  },
+  '2026/5O2A1843_DxO': {
+    width: 2400,
+    height: 2331,
+    alt: 'A performer in a kilt and plaid sash points an enormous sword across the stage',
+  },
+  '2026/5O2A1851_DxO': {
+    width: 1114,
+    height: 2400,
+    alt: 'A performer in a dark suit and bow tie stands with chin in hand, thinking',
+  },
+  '2026/5O2A1873_DxO': {
+    width: 1313,
+    height: 2400,
+    alt: 'A performer in a shiny purple jumpsuit, gold belt and gold boots sings out, hands open',
+  },
+  '2026/5O2A1894_DxO': {
+    width: 1989,
+    height: 2400,
+    alt: 'A performer in a wide-brimmed hat, green cloak and striped scarf stands over a leather bag, while another holds a broom and a third lies curled on the floor',
+  },
+  'cast-with-troll': {
+    width: 2000,
+    height: 1014,
+    alt: 'The whole cast, children seated in front, in embroidered vests, aprons and wool caps, gathered around a giant troll puppet and a shaggy white fox puppet',
   },
 } satisfies Record<string, { width: number; height: number; alt: string }>;
 

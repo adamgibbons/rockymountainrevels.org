@@ -14,6 +14,8 @@ export const site = {
     'Rocky Mountain Revels stages a holiday production in Denver and Boulder each December, with music, dance, storytelling, and songs the whole audience sings together.',
   email: 'info@rockymountainrevels.org',
   address: ['PO Box 3094', 'Boulder, CO 80307'],
+  /** In the footer, and below the slideshow and galleries. */
+  photoCredit: 'Photos courtesy of Alastair Norcross',
 };
 
 export const links = {
