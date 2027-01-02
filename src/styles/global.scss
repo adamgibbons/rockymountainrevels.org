@@ -9,6 +9,11 @@
   --focus: #{$lapis};
 }
 
+html {
+  // No zooming on a double tap: quick taps are for buttons. Pinching still zooms.
+  touch-action: manipulation;
+}
+
 body {
   margin: 0;
   background: $white;

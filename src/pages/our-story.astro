@@ -32,24 +32,25 @@ import Base from '../layouts/Base.astro';
 
   <section class="history">
     <div class="history-wrap">
-      <div id="beginnings">
-        <h2>How we began</h2>
-        <p>
-          Rocky Mountain Revels was founded in 2000 by Steve Weinstein, Karen Romeo, and Rick Romeo, who were inspired after seeing
-          other Revels shows. It has grown into a multigenerational ensemble that blends professional artists, community
-          performers, and audiences of all ages. It performs holiday productions in Boulder and Denver every December.
-        </p>
+      <div class="words">
+        <div id="beginnings">
+          <h2>How we began</h2>
+          <p>
+            Rocky Mountain Revels was founded in 2000 by Steve Weinstein, Karen Romeo, and Rick Romeo, who were inspired after seeing
+            other Revels shows. It has grown into a multigenerational ensemble that blends professional artists, community
+            performers, and audiences of all ages. It performs holiday productions in Boulder and Denver every December.
+          </p>
+        </div>
+        <div id="revels">
+          <h2>The origin of Revels</h2>
+          <p>
+            Revels began in Cambridge, Massachusetts, in 1971. It is now a national organization with chapters across the country, all
+            dedicated to celebrating the seasons and bringing people together through the performing arts.
+          </p>
+          <a href={links.nationalRevels}>Read about the national Revels</a>
+        </div>
       </div>
       <Photo name="rms" sizes="(width < 1000px) 90vw, 560px" />
-      <div id="revels">
-        <h2>The origin of Revels</h2>
-        <p>
-          Revels began in Cambridge, Massachusetts, in 1971. It is now a national organization with chapters across the country, all
-          dedicated to celebrating the seasons and bringing people together through the performing arts.
-        </p>
-        <a href={links.nationalRevels}>Read about the national Revels</a>
-      </div>
-      <Photo name="who-are-we" sizes="(width < 1000px) 90vw, 560px" />
     </div>
   </section>
 
@@ -88,10 +89,6 @@ import Base from '../layouts/Base.astro';
     gap: 48px 72px;
     padding-block: 88px 96px;
 
-    @include from($bp-header) {
-      row-gap: 72px;
-    }
-
     img {
       display: block;
       box-sizing: border-box;
@@ -109,6 +106,11 @@ import Base from '../layouts/Base.astro';
       font-weight: 700;
       line-height: 44px;
     }
+  }
+
+  .words {
+    display: grid;
+    gap: 48px;
   }
 
   h2 {
