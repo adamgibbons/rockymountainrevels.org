@@ -55,8 +55,8 @@ export interface PastShow {
   year: number;
   title: string;
   description: string;
-  /** YouTube links, in order. Empty if there is no video. */
-  videos: string[];
+  /** YouTube videos, in order, each with the caption shown below it. Empty if there is no video. */
+  videos: { url: string; caption: string }[];
   /** Photos from src/data/photos.ts, in order. While it is empty, the page has no photo section. */
   gallery: PhotoName[];
 }
@@ -66,7 +66,7 @@ export const show2025 = {
   year: 2025,
   title: 'The Extremely Wonderful New York Holiday Show',
   description: 'A 1940s-style radio show.',
-  videos: ['https://www.youtube.com/watch?v=SrmjhFh__Hk'],
+  videos: [{ url: 'https://www.youtube.com/watch?v=SrmjhFh__Hk', caption: 'Full show' }],
   gallery: [
     '2025/5O2A8970_DxO',
     '2025/5O2A9212_DxO',
@@ -88,7 +88,10 @@ export const pastShows: PastShow[] = [
     year: 2024,
     title: "The Ghosts of Hilbert's Hotel",
     description: "The ghosts of Hilbert's Hotel and their mortal caretakers gather in a historic Colorado mountain town to sing, dance, and celebrate the return of longer days, while trying to save the property from a new owner planning to tear it down.",
-    videos: ['https://www.youtube.com/watch?v=0uK5VXAd11g', 'https://www.youtube.com/watch?v=1M6v1YYeW74'],
+    videos: [
+      { url: 'https://www.youtube.com/watch?v=0uK5VXAd11g', caption: 'Act 1' },
+      { url: 'https://www.youtube.com/watch?v=1M6v1YYeW74', caption: 'Act 2' },
+    ],
     gallery: [
       '2024/5O2A9186_DxO',
       '2024/5O2A0029_DxO',
@@ -106,7 +109,7 @@ export const pastShows: PastShow[] = [
     year: 2023,
     title: 'The Tower of London',
     description: 'Olde England, plus Scrooge, Sweeney Todd, King Charles III, and five Spice Girls.',
-    videos: ['https://www.youtube.com/watch?v=cojp6trJHOY'],
+    videos: [{ url: 'https://www.youtube.com/watch?v=cojp6trJHOY', caption: 'Full show' }],
     gallery: [
       '2023/D77A4297_DxO',
       '2023/D77A3494_DxO',

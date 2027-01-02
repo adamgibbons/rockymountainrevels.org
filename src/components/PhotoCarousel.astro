@@ -81,7 +81,7 @@ const slides = order.map((name) => {
       const slide = event.target as HTMLElement;
       if (slide.dataset.place === 'wing') show(slides.indexOf(slide as HTMLImageElement));
     });
-    strip.addEventListener('keydown', (event) => {
+    carousel.addEventListener('keydown', (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
       if (!step) return;
@@ -104,6 +104,8 @@ const slides = order.map((name) => {
     show(0);
     strip.scrollLeft = 0;
     strip.classList.add('staged');
+    // The Tab key goes to the buttons, which show their focus; a click here still turns on the arrow keys.
+    strip.tabIndex = -1;
     controls.hidden = false;
 
     // Otherwise a photo would only start loading once it steps on stage.
@@ -156,6 +158,7 @@ const slides = order.map((name) => {
     width: var(--width);
     max-width: none;
     height: auto;
+    box-shadow: 0 10px 32px 4px rgb(0 0 0 / 0.85); // strong, to show on the dark ground
     scroll-snap-align: center;
   }
 
@@ -165,6 +168,7 @@ const slides = order.map((name) => {
 
     display: grid;
     overflow: clip;
+    outline: none;
     touch-action: pan-y pinch-zoom;
 
     img {

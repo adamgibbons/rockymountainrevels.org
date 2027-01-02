@@ -29,8 +29,11 @@ const { title, year, description, videos, gallery } = Astro.props.show;
     </div>
     {videos.length > 0 && (
       <div class="videos">
-        {videos.map((url, i) => (
-          <Video url={url} title={videos.length > 1 ? `${title}, part ${i + 1} of ${videos.length}` : title} />
+        {videos.map(({ url, caption }) => (
+          <figure>
+            <Video url={url} title={`${title}: ${caption}`} />
+            <figcaption>{caption}</figcaption>
+          </figure>
         ))}
       </div>
     )}
@@ -79,6 +82,15 @@ const { title, year, description, videos, gallery } = Astro.props.show;
     align-content: start;
     gap: 32px;
     min-width: 0;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figcaption {
+    padding-top: 10px;
+    font-weight: 700;
   }
 
   .photos {

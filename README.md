@@ -23,7 +23,7 @@ To replace a photo, give the new one a new name, or browsers may keep showing th
 
 ## To add or change a past show
 
-Past shows are in `pastShows` in `src/data/shows.ts`, newest first. Each has a year, title, description, YouTube links and a gallery, and gets its own page at `/shows/<year>/`.
+Past shows are in `pastShows` in `src/data/shows.ts`, newest first. Each has a year, title, description, YouTube videos with captions (such as “Full show” or “Act 1”) and a gallery, and gets its own page at `/shows/<year>/`.
 
 The current show gets its page too, once `season` in `src/data/site.ts` is `'after'`. Its description, videos and gallery are in `currentShow`. When the next show replaces it there, move it to the top of `pastShows`.
 
@@ -42,3 +42,11 @@ The site is served from a private S3 bucket, `rockymountainrevels-org`, through 
 | `npm run images:download` | Fetches the original photos onto a new machine. Then run `npm run images`. |
 
 Add `-- --dry-run` to list what would change without changing it. After adding photos, run `deploy:images` before `deploy`.
+
+### The preview address
+
+https://next.rockymountainrevels.org/ shows the same site as https://d2cx5pfd6y0xs.cloudfront.net/. It was set up by hand, not by `setup:aws`:
+
+- DNS, at Register4Less: a CNAME from `next` to `d2cx5pfd6y0xs.cloudfront.net`, and the `_4725c5ac….next` CNAME that proves the domain to AWS. Keep both: AWS renews the certificate through the second.
+- An AWS certificate (ACM, us-east-1) and the name `next.rockymountainrevels.org`, on the CloudFront distribution.
+- A CloudFront response headers policy, `rockymountainrevels-preview-noindex`, that keeps the site out of search results. **Remove it from the distribution when rockymountainrevels.org moves here,** or the real site will drop out of search.

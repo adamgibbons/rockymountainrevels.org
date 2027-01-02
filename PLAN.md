@@ -160,4 +160,4 @@ No commits unless asked.
 - [x] Fill in the 2024 and 2023 shows in `src/data/shows.ts`
 - [x] Add photos to the past shows' galleries
 
-Later, to move rockymountainrevels.org over: a certificate in us-east-1, the domain on the distribution, and DNS. The domain's DNS is at r4l.com, and its email records must keep working.
+Later, to move rockymountainrevels.org over: a certificate in us-east-1, the domain on the distribution, and DNS. The domain's DNS is at r4l.com, and its email records must keep working. Take the `rockymountainrevels-preview-noindex` headers policy off the distribution at the same time, or search engines will skip the real site.
